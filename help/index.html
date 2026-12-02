@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>MotherBoard Help</title>
+    <style>
+      :root {
+        --bg: #fbf7ee;
+        --surface: #fffdf8;
+        --surface-2: #f1eedf;
+        --ink: #2f3a2c;
+        --ink-soft: #5c6650;
+        --line: #ded8c2;
+        --accent: #6e7f57;
+        --accent-ink: #55663f;
+        --accent-soft: #e7ebd8;
+        --gold: #c9a24b;
+        --gold-soft: #e9d9a8;
+        --slot-bg: #fffdf8;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c2018;
+          --surface: #262b20;
+          --surface-2: #2f3527;
+          --ink: #ede8d8;
+          --ink-soft: #bfc4ac;
+          --line: #454c38;
+          --accent: #a9bc8a;
+          --accent-ink: #c2d3a3;
+          --accent-soft: #333b28;
+          --gold: #d9b96a;
+          --gold-soft: #8a743c;
+          --slot-bg: #262b20;
+          color-scheme: dark;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: auto; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 {
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+      a { color: var(--accent-ink); }
+      a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      .wrap {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 1.25rem 4rem;
+      }
+
+      /* Header */
+      header.site {
+        padding: 2.5rem 0 1.75rem;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .brand .mark {
+        flex: none;
+        width: 3.25rem;
+        height: 3.25rem;
+      }
+      .mark .house {
+        fill: none;
+        stroke: var(--accent-ink);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .mark .heart { fill: var(--gold); }
+      .mark .node { fill: var(--gold); }
+      .brand h1 {
+        font-size: 2.375rem;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      .brand p {
+        margin: 0.3rem 0 0;
+        font-size: 1.125rem;
+        color: var(--ink-soft);
+      }
+      .brand p.verse {
+        font-size: 0.95rem;
+        font-style: italic;
+        margin-top: 0.35rem;
+      }
+
+      /* Gold circuit traces */
+      .trace {
+        margin-top: 0.85rem;
+      }
+      .trace-svg {
+        display: block;
+        width: 100%;
+        height: 20px;
+      }
+      .trace-svg path {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 1.5;
+        opacity: 0.6;
+      }
+      .trace-svg circle { fill: var(--gold); opacity: 0.8; }
+      .trace-svg circle.node-o {
+        fill: var(--bg);
+        stroke: var(--gold);
+        stroke-width: 1.5;
+      }
+      .trace-foot { margin: 0 0 0.85rem; }
+      .board-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.55rem 1.15rem;
+        background: var(--accent);
+        color: #fff8f0;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .board-link { color: #232a18; }
+      }
+      .board-link:hover { filter: brightness(1.07); }
+
+      /* Ask the Helper */
+      section.helper {
+        position: relative;
+        margin: 2rem 0 0;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1.5rem 1.5rem 1.75rem;
+      }
+      .hub {
+        position: absolute;
+        top: 0.6rem;
+        right: 0.9rem;
+        width: 8.75rem;
+        height: 5.6rem;
+        pointer-events: none;
+      }
+      .hub path {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 1.5;
+        opacity: 0.5;
+      }
+      .hub circle { fill: var(--gold); opacity: 0.7; }
+      .hub circle.hub-core { opacity: 0.9; }
+      @media (max-width: 40rem) {
+        .hub { display: none; }
+      }
+      section.helper h2 {
+        font-size: 1.5rem;
+        margin: 0 0 0.35rem;
+      }
+      section.helper p {
+        margin: 0 0 1.1rem;
+        color: var(--ink-soft);
+      }
+      #helper-embed-slot {
+        border: 2px dashed var(--line);
+        border-radius: 12px;
+        background: var(--slot-bg);
+        min-height: 10rem;
+        padding: 1rem;
+      }
+      #helper-embed-slot > div {
+        width: 100%;
+      }
+
+      /* Layout: TOC + manual */
+      .layout {
+        display: block;
+        margin-top: 2.25rem;
+      }
+
+      /* Mobile TOC: a plain contents card at the top, no script needed */
+      nav.toc-mobile {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        padding: 0.9rem 0.5rem 0.75rem;
+      }
+      nav.toc-mobile h2 {
+        font-size: 1.05rem;
+        font-family: inherit;
+        font-weight: 700;
+        margin: 0 0 0.5rem 0.6rem;
+        color: var(--ink-soft);
+      }
+
+      aside.toc-desktop { display: none; }
+
+      .toc-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .toc-list li { margin: 0; }
+      .toc-list a {
+        display: flex;
+        align-items: center;
+        min-height: 2.25rem;
+        padding: 0.3rem 0.6rem;
+        border-radius: 8px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.98rem;
+      }
+      .toc-list a:hover { background: var(--accent-soft); }
+
+      @media (min-width: 56rem) {
+        nav.toc-mobile { display: none; }
+        .layout {
+          display: grid;
+          grid-template-columns: 15.5rem minmax(0, 1fr);
+          gap: 3rem;
+          align-items: start;
+        }
+        aside.toc-desktop {
+          display: block;
+          position: sticky;
+          top: 1.5rem;
+        }
+        aside.toc-desktop h2 {
+          font-size: 1.05rem;
+          font-family: inherit;
+          font-weight: 700;
+          margin: 0 0 0.6rem 0.6rem;
+          color: var(--ink-soft);
+        }
+      }
+
+      /* Manual sections */
+      main.manual { min-width: 0; }
+      main.manual section {
+        padding: 1.75rem 0 2rem;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 4.5rem;
+      }
+      main.manual section:first-child { padding-top: 0.25rem; }
+      main.manual section:last-of-type { border-bottom: none; }
+      main.manual h2 {
+        font-size: 1.65rem;
+        margin: 0 0 0.8rem;
+      }
+      main.manual p { margin: 0 0 0.9rem; }
+      main.manual p:last-child { margin-bottom: 0; }
+      main.manual ul, main.manual ol {
+        margin: 0 0 0.9rem;
+        padding-left: 1.4rem;
+      }
+      main.manual li { margin-bottom: 0.45rem; }
+      main.manual li:last-child { margin-bottom: 0; }
+      main.manual li > ul { margin-top: 0.45rem; margin-bottom: 0; }
+      main.manual strong { font-weight: 650; }
+      .quote-note {
+        background: var(--surface-2);
+        border-radius: 10px;
+        padding: 0.85rem 1.1rem;
+        margin: 0 0 0.9rem;
+        font-style: italic;
+      }
+      dl.trouble { margin: 0; }
+      dl.trouble dt { font-weight: 650; margin-top: 1.1rem; }
+      dl.trouble dt:first-child { margin-top: 0; }
+      dl.trouble dd { margin: 0.2rem 0 0; color: var(--ink); }
+
+      footer.page-foot {
+        margin-top: 2.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 2rem;
+        justify-content: space-between;
+      }
+      footer.page-foot a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="site">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path class="house" d="M7 23 L24 9 L41 23 M12.5 19.5 V39 H35.5 V19.5" />
+            <path class="heart" transform="translate(14.4 17.5) scale(0.8)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            <circle class="node" cx="24" cy="9" r="1.9" />
+          </svg>
+          <div>
+            <h1>MotherBoard</h1>
+            <p>Help and user manual</p>
+            <p class="verse">&ldquo;She looketh well to the ways of her household.&rdquo; &mdash; Proverbs 31:27</p>
+          </div>
+        </div>
+        <a class="board-link" href="https://mothering.app/">Open your board</a>
+      </header>
+
+      <div class="trace" aria-hidden="true">
+        <svg class="trace-svg" viewBox="0 0 1440 20" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <path d="M-4 10 H240 l12 -6 H470 l12 6 H700 l12 -6 H940 l12 6 H1200 l12 -6 H1444" />
+          <path d="M340 10 v6 H420" />
+          <path d="M1080 10 v6 h70" />
+          <circle cx="240" cy="10" r="3" />
+          <circle cx="482" cy="10" r="3" />
+          <circle class="node-o" cx="712" cy="4" r="3" />
+          <circle cx="952" cy="10" r="3" />
+          <circle cx="420" cy="16" r="2.5" />
+          <circle class="node-o" cx="1150" cy="16" r="2.5" />
+        </svg>
+      </div>
+
+      <section class="helper" aria-labelledby="ask-the-helper">
+        <svg class="hub" viewBox="0 0 140 90" aria-hidden="true" focusable="false">
+          <path d="M18 72 L58 22 M18 72 L104 12 M18 72 L128 46 M18 72 L84 68" />
+          <circle class="hub-core" cx="18" cy="72" r="4" />
+          <circle cx="58" cy="22" r="2.6" />
+          <circle cx="104" cy="12" r="2.6" />
+          <circle cx="128" cy="46" r="2.6" />
+          <circle cx="84" cy="68" r="2.6" />
+        </svg>
+        <h2 id="ask-the-helper">Ask the Helper</h2>
+        <p>Questions? The MotherBoard Helper answers from this manual.</p>
+        <div id="helper-embed-slot">
+          <script src="https://studio.mothering.app/api/embed/bundle.js" defer></script>
+          <div id="deployment-663f7ff1-7ade-42e9-8b26-11a8ae6a2655"></div>
+        </div>
+      </section>
+
+      <div class="layout">
+
+        <nav class="toc-mobile" aria-label="Manual contents">
+          <h2>Contents</h2>
+          <ul class="toc-list">
+              <li><a href="#what-wright-board-is">What MotherBoard is</a></li>
+              <li><a href="#getting-started">Getting started</a></li>
+              <li><a href="#the-five-tabs">The five tabs</a></li>
+              <li><a href="#chores-and-coins">Chores and coins</a></li>
+              <li><a href="#calendar">Calendar</a></li>
+              <li><a href="#meals">Meals</a></li>
+              <li><a href="#vision-and-display">Vision and Display</a></li>
+              <li><a href="#family-sync">Family Sync</a></li>
+              <li><a href="#parent-pin">Parent PIN</a></li>
+              <li><a href="#medicines">Medicines</a></li>
+              <li><a href="#lists">Lists</a></li>
+              <li><a href="#more-features">More features</a></li>
+              <li><a href="#trial-and-unlocking">Trial and unlocking</a></li>
+              <li><a href="#troubleshooting">Troubleshooting</a></li>
+              <li><a href="#what-the-helper-can-and-cannot-do">What the Helper can and cannot do</a></li>
+            </ul>
+        </nav>
+
+        <aside class="toc-desktop">
+          <h2>Contents</h2>
+          <nav aria-label="Manual contents">
+            <ul class="toc-list">
+              <li><a href="#what-wright-board-is">What MotherBoard is</a></li>
+              <li><a href="#getting-started">Getting started</a></li>
+              <li><a href="#the-five-tabs">The five tabs</a></li>
+              <li><a href="#chores-and-coins">Chores and coins</a></li>
+              <li><a href="#calendar">Calendar</a></li>
+              <li><a href="#meals">Meals</a></li>
+              <li><a href="#vision-and-display">Vision and Display</a></li>
+              <li><a href="#family-sync">Family Sync</a></li>
+              <li><a href="#parent-pin">Parent PIN</a></li>
+              <li><a href="#medicines">Medicines</a></li>
+              <li><a href="#lists">Lists</a></li>
+              <li><a href="#more-features">More features</a></li>
+              <li><a href="#trial-and-unlocking">Trial and unlocking</a></li>
+              <li><a href="#troubleshooting">Troubleshooting</a></li>
+              <li><a href="#what-the-helper-can-and-cannot-do">What the Helper can and cannot do</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <main class="manual">
+
+          <section id="what-wright-board-is">
+            <h2>What MotherBoard is</h2>
+            <p>MotherBoard is a family command center that runs in a web browser at mothering.app. One board holds your family's vision, calendar, chores and coins, meals, medicines, lists and more. It works on a kitchen screen, a tablet, or a phone. There is nothing to install: open the page and it is your board. Your board is saved on each device and, with Family Sync on, shared with your other devices.</p>
+          </section>
+
+          <section id="getting-started">
+            <h2>Getting started</h2>
+            <ol>
+              <li>Open mothering.app.</li>
+              <li>The first-run guide asks how you want to begin:
+                <ul>
+                  <li><strong>Start fresh:</strong> name your household and add your people.</li>
+                  <li><strong>Bring in the sample family:</strong> explore a ready-made board first, then make it yours.</li>
+                  <li><strong>Join a family with a code:</strong> if your family already has a board, enter the family code (see Family Sync).</li>
+                </ul>
+              </li>
+              <li>Adding people is role-first: pick Adult, Teen, Child, or Pet for each person, and the board sets sensible starting permissions for that role.</li>
+              <li>After setup, the Board shows a "Get started" checklist of seven steps. Work through it at your own pace; it tracks itself.</li>
+            </ol>
+          </section>
+
+          <section id="the-five-tabs">
+            <h2>The five tabs</h2>
+            <ul>
+              <li><strong>Board:</strong> today at a glance. Vision, today's schedule, tonight's dinner, weather for your ZIP code, and quick cards.</li>
+              <li><strong>Calendar:</strong> month, week and day views of events and dated jobs, plus connected calendars.</li>
+              <li><strong>Chores:</strong> the family chore list, completions, coins and rewards.</li>
+              <li><strong>Meals:</strong> the week plan, recipes, and the shopping list they build.</li>
+              <li><strong>More:</strong> everything else in one menu: Vision, Lists, Medicines, Play, Display, Settings, and more.</li>
+            </ul>
+          </section>
+
+          <section id="chores-and-coins">
+            <h2>Chores and coins</h2>
+            <ul>
+              <li>A chore is either Together (one shared checklist item the family completes once) or per-person (each assigned person has their own copy to complete).</li>
+              <li>A Together chore does not need anyone assigned. A per-person chore needs at least one person.</li>
+              <li>Completing a chore with a coin value adds those coins to each assigned person's balance and writes a line in the coin ledger (for example, "Chore: Water the plants, +5").</li>
+              <li>Parents can give or take coins from Settings &gt; Coins, with a reason. Adjustments are PIN-protected (see Parent PIN) and always show in the ledger.</li>
+              <li>Set a reward goal and pin it; celebrations appear when chores are completed and when goals are reached.</li>
+              <li>Routines are reusable chore templates. Streaks track day-after-day follow-through.</li>
+              <li>Duties are standing responsibilities, separate from dated chores.</li>
+              <li>Discipline, in MotherBoard, is a parent taking coins away with a written reason, through the same PIN-protected coin controls. There are no strikes or behaviour logs.</li>
+            </ul>
+          </section>
+
+          <section id="calendar">
+            <h2>Calendar</h2>
+            <ul>
+              <li>Add events and dated jobs from the Calendar tab. Jobs are dated tasks; events are appointments.</li>
+              <li>Connected calendars: you can connect outside calendars by their iCal (.ics) feed link. Connected calendars are read-only on the board; edit those events in the calendar they came from.</li>
+              <li>To connect a Google Calendar: in Google Calendar settings, open the settings for the calendar, find "Integrate calendar", and copy the public address in iCal format (or the secret address if the calendar is private). Paste it into MotherBoard under Calendar &gt; Connected calendars, give it a name and a colour, and tap Add.</li>
+              <li>Each feed can be filtered to certain people with the filter chips.</li>
+              <li>Feeds refresh on their own and with the Refresh button. If a feed shows "Could not update", the board keeps showing the last copy it saved and tries again later. Check that the link is still correct and still published.</li>
+            </ul>
+          </section>
+
+          <section id="meals">
+            <h2>Meals</h2>
+            <ul>
+              <li>The Meals tab is tap-to-plan: tap a day, pick a recipe or type a meal, and it lands on the plan and on the Board's "tonight's dinner" card.</li>
+              <li>Recipes can add their ingredients to the shopping list, and amounts combine when several recipes need the same thing.</li>
+              <li>Each person can have meal notes (likes, dislikes, allergies) on their profile, shown where meals are planned.</li>
+              <li>Lists have a "Use soon" template for food that needs eating first.</li>
+            </ul>
+          </section>
+
+          <section id="vision-and-display">
+            <h2>Vision and Display</h2>
+            <ul>
+              <li>The Vision area holds your family's mission and a digital vision board.</li>
+              <li>Display mode turns the board into a rotating family display: your vision, vision cards, a "Vision + today" summary (today's schedule, tonight's dinner, the shopping list), and a clock that stays on screen.</li>
+              <li>Tap anywhere on the display to return to the Board, in any phase.</li>
+              <li>A Sabbath banner appears from Friday sundown to Saturday sundown.</li>
+              <li>Privacy Mode hides sensitive amounts and details when the board is on show.</li>
+            </ul>
+          </section>
+
+          <section id="family-sync">
+            <h2>Family Sync</h2>
+            <ul>
+              <li>Family Sync keeps one board the same on every device: kitchen screen, phones, tablets.</li>
+              <li>Turn it on in Settings &gt; Family Sync. The board creates a family code made of three words and four numbers, like marble-timber-iris-2416.</li>
+              <li>Write the code down and keep it safe. The code IS the key to your board: anyone with the code can join the board, and there is no password on top of it.</li>
+              <li>On another device, choose Join a family and enter the code. The app warns you that the device's current board will be replaced by the family board; confirm to join.</li>
+              <li>The first sync after the service has been quiet can take up to a minute. That is normal; the board will show "Sync pending" and then "Synced".</li>
+              <li>When two devices change the same board while apart, the newer saved board wins, and the device that was overwritten is told so, in plain words:</li>
+            </ul>
+            <p class="quote-note">"Another device saved a newer board, so this device loaded that version. Your unsaved changes were kept as a backup."</p>
+            <ul>
+              <li>Nothing is lost in that moment: the overwritten copy is kept under Settings &gt; Your data &gt; Conflict backups. Restoring a backup replaces the board on that device and pushes it to the family board at the next sync, on top of whatever the server has. Restoring is a deliberate overwrite, so restore only when you mean it.</li>
+            </ul>
+          </section>
+
+          <section id="parent-pin">
+            <h2>Parent PIN</h2>
+            <ul>
+              <li>Parents can set a 4-digit PIN in Settings. The PIN is stored only as a salted hash; nobody, including the seller, can read it back.</li>
+              <li>The PIN protects Settings, coin give/take adjustments, Discipline, and switching into a parent view.</li>
+              <li>Entering the PIN once unlocks parent controls for that session. The lock in the header shows the state; tap it to re-lock.</li>
+              <li>Removing the PIN requires entering the current PIN.</li>
+              <li>Choose a PIN your family can remember and keep a copy somewhere safe.</li>
+            </ul>
+          </section>
+
+          <section id="medicines">
+            <h2>Medicines</h2>
+            <ul>
+              <li>Medicines hold each person's medicine schedule, dose times, and a stock count.</li>
+              <li>The board warns when stock runs low so you can reorder before it runs out.</li>
+            </ul>
+          </section>
+
+          <section id="lists">
+            <h2>Lists</h2>
+            <ul>
+              <li>Lists can be shown as a board or a checklist. A list can be private to one person or shared.</li>
+              <li>Templates speed up common lists, including the "Use soon" food list.</li>
+            </ul>
+          </section>
+
+          <section id="more-features">
+            <h2>More features</h2>
+            <ul>
+              <li><strong>Profiles:</strong> each person has a profile, and a Caregiver Card gathers what a sitter or grandparent needs in one place.</li>
+              <li><strong>Board Helper:</strong> family members can send requests to an approval inbox that a parent approves or declines.</li>
+              <li><strong>Evening check-in:</strong> a short feelings check-in for the family at the end of the day.</li>
+              <li><strong>Two homes:</strong> a handover list helps children and parents track what travels between two homes.</li>
+              <li><strong>Play:</strong> a prize wheel and timers, for chores, turns and family fun.</li>
+              <li><strong>Bills &amp; Debts:</strong> a simple tracker for what the household owes and when it is due.</li>
+              <li><strong>Weather:</strong> the Board's weather card uses your ZIP code.</li>
+            </ul>
+          </section>
+
+          <section id="trial-and-unlocking">
+            <h2>Trial and unlocking</h2>
+            <ul>
+              <li>MotherBoard starts with a free trial of 5 calendar days from the first time you open it.</li>
+              <li>After the trial, one one-time payment unlocks the board for good: $23 at the founding launch price, $38 at the regular price. There is no subscription and no monthly fee.</li>
+              <li>To unlock: pay through the seller's payment link (in Settings, or ask the seller), then enter the unlock code you receive in Settings. The board unlocks immediately and stays unlocked on every synced device.</li>
+              <li>A board that already holds your family's saved data is treated as the owner's board and never locks.</li>
+              <li>If the unlock area says "Ask the seller for the payment link", contact the seller and they will send it.</li>
+            </ul>
+          </section>
+
+          <section id="troubleshooting">
+            <h2>Troubleshooting</h2>
+            <dl class="trouble">
+              <dt>Sync seems stuck on "Sync pending"</dt>
+              <dd>Wait a full minute first; the sync service naps when idle and the first sync after a quiet spell is slow. Check the device is online. It settles to "Synced" on its own.</dd>
+              <dt>A calendar feed says "Could not update"</dt>
+              <dd>The board is showing the last saved copy. Check the feed link is correct and still published in the source calendar, then tap Refresh.</dd>
+              <dt>A change I made disappeared</dt>
+              <dd>Another device probably saved a newer board. Your copy is not lost; look in Settings &gt; Your data &gt; Conflict backups and restore it if it is the one you want.</dd>
+              <dt>The board asks for a PIN and I am a parent</dt>
+              <dd>Enter the family PIN once and parent controls stay open for the session.</dd>
+              <dt>Still stuck</dt>
+              <dd>Ask the MotherBoard Helper on this page, or contact the seller.</dd>
+            </dl>
+          </section>
+
+          <section id="what-the-helper-can-and-cannot-do">
+            <h2>What the Helper can and cannot do</h2>
+            <p>The MotherBoard Helper answers questions from this manual only. It does not take payments, does not hand out unlock codes, and cannot see or change your family's board. If it does not know an answer, it says so and points you to the seller.</p>
+          </section>
+
+          <div class="trace trace-foot" aria-hidden="true">
+            <svg class="trace-svg" viewBox="0 0 1440 20" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <path d="M-4 10 H240 l12 -6 H470 l12 6 H700 l12 -6 H940 l12 6 H1200 l12 -6 H1444" />
+              <path d="M340 10 v6 H420" />
+              <path d="M1080 10 v6 h70" />
+              <circle cx="240" cy="10" r="3" />
+              <circle cx="482" cy="10" r="3" />
+              <circle class="node-o" cx="712" cy="4" r="3" />
+              <circle cx="952" cy="10" r="3" />
+              <circle cx="420" cy="16" r="2.5" />
+              <circle class="node-o" cx="1150" cy="16" r="2.5" />
+            </svg>
+          </div>
+
+          <footer class="page-foot">
+            <span>Manual last updated December 2, 2026.</span>
+            <a href="https://mothering.app/">Open your board</a>
+          </footer>
+
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

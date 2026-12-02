@@ -5,24 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Wright Board Founders Edition</title>
+    <title>MotherBoard — Founders Edition</title>
     <style>
       :root{
-        --bg:#f6f1e7; --bg2:#efe6d4; --card:#fffdf8; --card2:#fbf5e8;
-        --ink:#2b2118; --ink2:#5d4f3d; --line:#e2d5bd;
-        --accent:#b3541e; --accent2:#7a4a21; --good:#2e7d46; --bad:#b3382c;
-        --gold:#c9920e; --shadow:0 2px 10px rgba(80,55,20,.10);
+        --bg:#fdfaf1; --bg2:#f3eddb; --card:#fffef9; --card2:#faf5e7;
+        --ink:#31413a; --ink2:#67755f; --line:#e6dcbf;
+        --accent:#55753c; --accent2:#96762a; --good:#5c8a4e; --bad:#b5502f;
+        --gold:#c39a3f; --shadow:0 2px 10px rgba(90,80,40,.08);
         --radius:14px;
         color-scheme:light;
       }
       @media (prefers-color-scheme: dark){
         :root{
-          --bg:#171310; --bg2:#201a15; --card:#262019; --card2:#2d251c;
-          --ink:#f2e9da; --ink2:#c9b99c; --line:#453827;
-          --accent:#e08a4c; --accent2:#d9a05f; --good:#6fce8b; --bad:#ff8a7a;
-          --gold:#e5b93f; --shadow:0 2px 10px rgba(0,0,0,.4);
+          --bg:#1e2620; --bg2:#26302a; --card:#2a352d; --card2:#303c33;
+          --ink:#f1f4e4; --ink2:#c2cdb2; --line:#47563f;
+          --accent:#a7c489; --accent2:#dcbc66; --good:#8fce7d; --bad:#ff9d85;
+          --gold:#dcbc66; --shadow:0 2px 10px rgba(0,0,0,.4);
           color-scheme:dark;
         }
+        button.primary{color:#22301a}
+        .feelbtn.on{color:#22301a}
+        .tabbadge{color:#22301a}
+        nav.tabs button.on .tabbadge{color:#22301a}
+        .hcell.on,.titem.done .box,.mealsaved{color:#22301a}
+        #trialPill .trialpill{color:#22301a}
       }
       *{box-sizing:border-box}
       html{-webkit-text-size-adjust:100%}
@@ -51,8 +57,22 @@
       /* header */
       header.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--line)}
       .topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.55rem 14px;max-width:1180px;margin:0 auto}
-      .brand{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;letter-spacing:.2px}
+      .brand{font-family:Georgia,serif;font-weight:700;font-size:1.3rem;letter-spacing:.2px;color:var(--ink)}
       .brand small{display:block;font-family:inherit;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+      .brandwrap{display:flex;align-items:center;gap:.55rem}
+      .brandwrap .logo{flex:0 0 auto}
+      .prov{display:none}
+      @media(min-width:1080px){.prov{display:block;font-family:Georgia,serif;font-style:italic;color:var(--accent2);font-size:.84rem;line-height:1.3;max-width:22rem;margin-left:.4rem}}
+      /* gold circuit-trace bands: the hint of circuitry along header and footer edges */
+      .traceband{height:14px;line-height:0;opacity:.65;pointer-events:none}
+      .traceband svg{width:100%;height:14px;display:block}
+      .traceband.foot{margin-top:30px}
+      .verseline{text-align:center;font-family:Georgia,serif;font-style:italic;color:var(--accent2);margin:10px 0 0;font-size:.95rem}
+      /* pastel feature tiles in the More menu, echoing the concept tiles */
+      .mmenu .mitem:nth-child(4n+1){background:color-mix(in srgb,#7ba05b 15%, var(--card))}
+      .mmenu .mitem:nth-child(4n+2){background:color-mix(in srgb,#7fa8c9 16%, var(--card))}
+      .mmenu .mitem:nth-child(4n+3){background:color-mix(in srgb,#d9a83f 16%, var(--card))}
+      .mmenu .mitem:nth-child(4n){background:color-mix(in srgb,#d98a63 15%, var(--card))}
       .spacer{flex:1}
       .viewer{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
       .viewer select{width:auto;min-width:8.5rem}
@@ -99,7 +119,7 @@
       .tag.warn{background:#f7e3b0;color:#5c4300;border-color:#d9b84a}
       @media (prefers-color-scheme: dark){.tag.warn{background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
       /* vision */
-      .visionbanner{background:linear-gradient(120deg,#5b3a17,#8a5a1e 55%,#b3541e);color:#fff7e8;border-radius:var(--radius);
+      .visionbanner{background:linear-gradient(120deg,#476b3f,#6f9455 55%,#b08a3e);color:#fdfdf0;border-radius:var(--radius);
         padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
       .visionbanner .frame{font-style:italic;opacity:.92}
       .visionbanner h2{font-size:1.5rem;margin:.3rem 0}
@@ -140,7 +160,7 @@
       .timernum{font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums;font-family:Georgia,serif}
       /* display / privacy / lock overlays */
       .overlay{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;
-        text-align:center;padding:24px;background:#14100c;color:#f5ecd9;overflow:hidden}
+        text-align:center;padding:24px;background:#1d2620;color:#f2f0dd;overflow:hidden}
       .overlay .above{width:100%;max-width:60rem;margin:0 auto}
       .overlay.show{display:flex}
       .overlay .clock{font-size:min(18vw,7rem);font-weight:700;font-family:Georgia,serif;line-height:1}
@@ -148,11 +168,11 @@
       .overlay img.wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
       .overlay .above{position:relative;z-index:2}
       .overlay .exitrow{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:3;flex-wrap:wrap}
-      .overlay .exitrow button{background:rgba(20,16,12,.65);color:#f5ecd9;border-color:rgba(245,236,217,.4)}
+      .overlay .exitrow button{background:rgba(24,34,27,.65);color:#f2f0dd;border-color:rgba(242,240,221,.4)}
       .overlay .sleepclock{position:absolute;top:16px;right:22px;z-index:3;font-family:Georgia,serif;font-weight:700;
         font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1;color:#f5ecd9;text-shadow:0 2px 12px rgba(0,0,0,.7);letter-spacing:.02em}
       /* celebration */
-      #celebrate{z-index:120;background:rgba(20,16,12,.35)}
+      #celebrate{z-index:120;background:rgba(24,34,27,.35)}
       #celebrate .pop{background:var(--card);color:var(--ink);border-radius:20px;padding:28px 34px;box-shadow:var(--shadow);position:relative}
       .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
       .confetti i{position:absolute;top:-12px;width:9px;height:15px;border-radius:2px;animation:fall 1.8s ease-in forwards}
@@ -160,7 +180,7 @@
       @media (prefers-reduced-motion: reduce){.confetti i{animation:none;display:none}}
       /* forms in dialogs */
       dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:min(560px,94vw);width:100%;padding:0}
-      dialog::backdrop{background:rgba(20,14,6,.5)}
+      dialog::backdrop{background:rgba(24,30,20,.5)}
       .dlgbody{padding:18px;max-height:82vh;overflow:auto}
       .err{color:var(--bad);font-weight:700}
       .okmsg{color:var(--good);font-weight:700}
@@ -170,7 +190,7 @@
       .hcell.on{background:var(--good);color:#fff;border-color:var(--good)}
       .strike-paused{background:#f7e3b0;border:1px solid #d9b84a;color:#5c4300;border-radius:10px;padding:.5rem .7rem;font-weight:700}
       @media (prefers-color-scheme: dark){.strike-paused{background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
-      .banner-sabbath{background:linear-gradient(90deg,#33415e,#5b4a7a);color:#eef;padding:12px 16px;border-radius:var(--radius);font-family:Georgia,serif}
+      .banner-sabbath{background:linear-gradient(90deg,#3c4f43,#5f7f5a);color:#eef3e2;padding:12px 16px;border-radius:var(--radius);font-family:Georgia,serif}
       .banner-trial{background:#f7e3b0;color:#5c4300;border:1px solid #d9b84a;border-radius:var(--radius);padding:10px 14px;font-weight:700}
       @media (prefers-color-scheme: dark){.banner-trial{background:#4a3a10;color:#ffd970}}
       .kbd{font-family:ui-monospace,Menlo,monospace;background:var(--bg2);padding:.05rem .35rem;border-radius:5px}
@@ -221,12 +241,12 @@
       .seg input{width:1.1rem;height:1.1rem;min-height:0}
       .seg:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
       /* slim vision strip + sample banner */
-      .visionstrip{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:linear-gradient(120deg,#5b3a17,#8a5a1e 55%,#b3541e);color:#fff7e8;border-radius:var(--radius);padding:.65rem .9rem;min-height:2.75rem;border:none;box-shadow:var(--shadow)}
+      .visionstrip{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:linear-gradient(120deg,#476b3f,#6f9455 55%,#b08a3e);color:#fdfdf0;border-radius:var(--radius);padding:.65rem .9rem;min-height:2.75rem;border:none;box-shadow:var(--shadow)}
       .visionstrip .vs-text{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Georgia,serif}
       .samplebanner{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:#f7e3b0;color:#5c4300;border:1px solid #d9b84a;border-radius:var(--radius);padding:.55rem .8rem;margin-bottom:12px;font-weight:700}
       @media (prefers-color-scheme: dark){.samplebanner{background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
       .moregroup{font-size:1.05rem;margin:16px 0 2px;color:var(--ink2)}
-      .disphint{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;z-index:4;background:rgba(20,16,12,.78);color:#f5ecd9;border:1px solid rgba(245,236,217,.4);border-radius:999px;padding:.6rem 1rem;font-weight:700;transition:opacity .8s ease;max-width:92vw;text-align:center}
+      .disphint{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;z-index:4;background:rgba(24,34,27,.78);color:#f2f0dd;border:1px solid rgba(242,240,221,.4);border-radius:999px;padding:.6rem 1rem;font-weight:700;transition:opacity .8s ease;max-width:92vw;text-align:center}
       .disphint.fade{opacity:0;pointer-events:none}
       .mealsaved{position:fixed;right:16px;bottom:96px;z-index:80;background:var(--good);color:#fff;border-radius:999px;padding:.55rem .95rem;font-weight:800;box-shadow:var(--shadow);display:none}
       .choresummary{font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;margin:.6rem 0}
@@ -251,7 +271,11 @@
   <body>
     <header class="top" id="topbar">
       <div class="topbar">
-        <div class="brand">Wright Board<small>Founders Edition</small></div>
+        <div class="brandwrap">
+          <svg class="logo" width="40" height="37" viewBox="0 0 48 44" aria-hidden="true"><path d="M5 21 L24 5 L43 21" fill="none" stroke="#c39a3f" stroke-width="3" stroke-linecap="round"/><path d="M11.5 19.5 V39 H36.5 V19.5" fill="none" stroke="#c39a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 33.6c-4.9-3.5-7-5.9-7-8.7a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 2.8-2.1 5.2-7 8.7z" fill="#c39a3f"/></svg>
+          <div class="brand">MotherBoard<small>Founders Edition</small></div>
+        </div>
+        <span class="prov">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</span>
         <div class="spacer"></div>
         <span id="trialPill"></span>
         <button id="syncBtn" type="button" class="syncbtn" title="Family sync — tap to open sync settings"><span class="syncdot off" id="syncDot"></span><span id="syncLbl" style="font-size:.85rem">Sync off</span></button>
@@ -264,6 +288,7 @@
         <button id="displayBtn" type="button">Display</button>
       </div>
       <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+      <div class="traceband" aria-hidden="true"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" focusable="false"><g fill="none" stroke="#c39a3f" stroke-width="1.5"><path d="M-4 10 H150 l12 -6 h140"/><path d="M336 12 H520 l12 -4 h150"/><path d="M716 4 H898 l12 6 h150"/><path d="M1094 6 H1204"/></g><g fill="#c39a3f"><circle cx="318" cy="4" r="2.6"/><circle cx="698" cy="8" r="2.6"/><circle cx="1076" cy="10" r="2.6"/></g></svg></div>
     </header>
 
     <div id="syncNotice" role="status"></div>
@@ -290,9 +315,11 @@
     </div>
 
     <!-- Lock screen -->
-    <div class="overlay" id="lockOverlay" style="background:#171208">
+    <div class="overlay" id="lockOverlay" style="background:#1e2620">
       <div class="above" style="max-width:640px;width:100%">
-        <div class="tiny" style="letter-spacing:.15em;text-transform:uppercase;color:#d9c9a3">Wright Board · Founders Edition</div>
+        <svg width="300" height="86" viewBox="0 0 300 86" aria-hidden="true" style="max-width:78vw;height:auto"><g fill="none" stroke="#c39a3f" stroke-width="1.4" opacity=".8"><path d="M126 43 H84 l-12 -12 H34"/><path d="M126 55 H92 l-10 10 H44"/><path d="M174 43 H216 l12 -12 h38"/><path d="M174 55 H208 l10 10 h38"/></g><g fill="#c39a3f"><circle cx="30" cy="31" r="3"/><circle cx="40" cy="65" r="3"/><circle cx="270" cy="31" r="3"/><circle cx="260" cy="65" r="3"/></g><path d="M122 36 L150 12 L178 36" fill="none" stroke="#c39a3f" stroke-width="3" stroke-linecap="round"/><path d="M131 33.5 V74 H169 V33.5" fill="none" stroke="#c39a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 63.6c-5.9-4.2-8.4-7.1-8.4-10.4a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 3.3-2.5 6.2-8.4 10.4z" fill="#c39a3f"/></svg>
+        <div class="tiny" style="letter-spacing:.15em;text-transform:uppercase;color:#d9c9a3">MotherBoard · Founders Edition</div>
+        <div style="font-family:Georgia,serif;font-style:italic;color:#cdbd93;margin-top:6px">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</div>
         <div id="lockVision" style="min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:.4rem;margin:14px 0"></div>
         <h2 style="font-size:1.7rem">Your free trial has ended</h2>
         <p style="color:#e8dcc2">Your family's board is <strong>safe and never deleted</strong> — every chore, routine, recipe and vision card is still here, waiting for you. Unlock once and it is yours for good.</p>
@@ -328,6 +355,8 @@
     const fmtDateLong=ds=>parseD(ds).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const escA=esc;
+    /* Soft gold circuit traces, echoed at the foot of the Board */
+    const TRACE_SVG='<svg viewBox="0 0 1200 14" preserveAspectRatio="none" focusable="false"><g fill="none" stroke="#c39a3f" stroke-width="1.5"><path d="M-4 10 H150 l12 -6 h140"/><path d="M336 12 H520 l12 -4 h150"/><path d="M716 4 H898 l12 6 h150"/><path d="M1094 6 H1204"/></g><g fill="#c39a3f"><circle cx="318" cy="4" r="2.6"/><circle cx="698" cy="8" r="2.6"/><circle cx="1076" cy="10" r="2.6"/></g></svg>';
     const money=n=>'$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2});
     const DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     const DOWS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -351,11 +380,11 @@
       const T=todayStr();
       const P=(name,nick,role,age,color,care)=>({id:uid(),name,nickname:nick,role,age,color,avatar:'',care:care||'',pinnedReward:''});
       const alex=P('Alex','', 'parent',38,'#2f6f4e','');
-      const jordan=P('Jordan','', 'parent',36,'#b3541e','');
+      const jordan=P('Jordan','', 'parent',36,'#c07a45','');
       const maya=P('Maya','', 'child',9,'#a83a6b','Peanut allergy — EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.');
       const eli=P('Eli','', 'child',6,'#2b5ea7','Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.');
       const noa=P('Noa','', 'child',1,'#7a4a9e','Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.');
-      const biscuit=P('Biscuit','', 'pet',4,'#8a5a1e','Fed twice a day. Vet: Happy Paws Clinic, 555-0119.');
+      const biscuit=P('Biscuit','', 'pet',4,'#a8853f','Fed twice a day. Vet: Happy Paws Clinic, 555-0119.');
       const people=[alex,jordan,maya,eli,noa,biscuit];
       const rTreat={id:uid(),name:'Ice-cream trip',cost:30};
       const rMovie={id:uid(),name:'Family movie night pick',cost:20};
@@ -381,7 +410,7 @@
             {id:uid(),title:'A garden & family land someday',caption:'Land to grow food, host friends, and teach the kids where dinner comes from.',color:'#2f6f4e',img:'',progress:25},
             {id:uid(),title:'Faith at the centre',caption:'Prayer, Scripture and worship woven into ordinary days.',color:'#5b4a7a',img:'',progress:60},
             {id:uid(),title:'Learning together',caption:'Curious kids, real skills, and books on every table.',color:'#2b5ea7',img:'',progress:45},
-            {id:uid(),title:'Strong, healthy bodies',caption:'Good food, fresh air, and rest we actually take.',color:'#b3541e',img:'',progress:35},
+            {id:uid(),title:'Strong, healthy bodies',caption:'Good food, fresh air, and rest we actually take.',color:'#c07a45',img:'',progress:35},
             {id:uid(),title:'Becoming debt-free',caption:'Every small payment is a step toward freedom.',color:'#a83a6b',img:'',progress:40}
           ],
           cleared:false
@@ -625,7 +654,7 @@
     function celebrate(title,msg,emoji){
       $('#celTitle').textContent=title; $('#celMsg').textContent=msg||''; $('#celEmoji').textContent=emoji||'🎉';
       const cf=$('#confetti'); cf.innerHTML='';
-      const cols=['#b3541e','#2f6f4e','#c9920e','#a83a6b','#2b5ea7'];
+      const cols=['#c07a45','#2f6f4e','#c39a3f','#a83a6b','#2b5ea7'];
       for(let i=0;i<26;i++){const el=document.createElement('i');el.style.left=(Math.random()*100)+'%';el.style.background=cols[i%cols.length];el.style.animationDelay=(Math.random()*0.5)+'s';cf.appendChild(el);}
       $('#celebrate').classList.add('show');
       clearTimeout(celTimer); celTimer=setTimeout(()=>$('#celebrate').classList.remove('show'),2600);
@@ -693,7 +722,7 @@
     function exportJSON(){
       const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
       const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-      a.download='wright-board-export.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+      a.download='motherboard-export.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
     }
 
     /* =============== FAMILY SYNC ===============
@@ -1144,7 +1173,7 @@
     }
     function readRoleKey(name){ const el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:'adult'; }
     const STARTER_CHORES=['Make the bed','Dishes after dinner','Take out the trash','Feed the pet','Tidy the living room'];
-    const MEMBER_COLORS=['#2f6f4e','#b3541e','#a83a6b','#2b5ea7','#7a4a9e','#8a5a1e','#33415e','#c9920e'];
+    const MEMBER_COLORS=['#2f6f4e','#c07a45','#a83a6b','#2b5ea7','#7a4a9e','#a8853f','#33415e','#c39a3f'];
     let setupFlow=null;   /* session-only progress, kept when the flow is exited mid-way */
     function openSetupFlow(){
       if(!setupFlow) setupFlow={step:1,name:DB.settings.householdName||'',zip:DB.settings.zip||'',members:[],chores:STARTER_CHORES.map(()=>true)};
@@ -1432,7 +1461,8 @@
           DB.handover.map(x=>'<label class="inline"><input type="checkbox" data-hand="'+x.id+'"'+(x.done?' checked':'')+'> <span'+(x.done?' style="text-decoration:line-through;opacity:.6"':'')+'>'+esc(x.text)+'</span></label>').join('')+
           '<div class="row" style="margin-top:.4rem"><input id="handNew" class="grow" placeholder="Add something that travels…"><button type="button" data-act="handadd">Add</button></div></div>';
       }
-      h+='<p class="footer-note">Wright Board · Founders Edition — '+(syncOn()?'your family\u2019s data lives on this device and syncs to your family board when sync is on.':'your family\u2019s data lives on this device only — family sync is off.')+' Download a backup any time from Settings.</p>';
+      h+='<div class="traceband foot" aria-hidden="true">'+TRACE_SVG+'</div><p class="verseline">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p>';
+      h+='<p class="footer-note">MotherBoard · Founders Edition — '+(syncOn()?'your family\u2019s data lives on this device and syncs to your family board when sync is on.':'your family\u2019s data lives on this device only — family sync is off.')+' Download a backup any time from Settings.</p>';
       app.innerHTML=h; wireBoard(app);
     }
     function renderBoardExtras(){
@@ -1753,7 +1783,7 @@
         if(applyFilter&&calPersonFilter!=='all'&&f.person&&f.person!==calPersonFilter) return;
         (feedCache[f.id]||[]).forEach(ev=>{
           icsExpandEvent(ev,rangeStart,rangeEnd).forEach(o=>{
-            out.push({feedId:f.id,feedName:f.name,color:f.color||'#7a4a21',person:f.person||'',title:o.title,location:o.location||'',date:o.date,time:o.time||'',allDay:!!o.allDay});
+            out.push({feedId:f.id,feedName:f.name,color:f.color||'#96762a',person:f.person||'',title:o.title,location:o.location||'',date:o.date,time:o.time||'',allDay:!!o.allDay});
           });
         });
       });
@@ -1849,7 +1879,7 @@
       h+='<div class="card" style="margin-top:14px"><h2>Connected calendars</h2><p class="muted">Bring in a calendar from somewhere else — Google Calendar\u2019s \u201cSecret address in iCal format\u201d, an Outlook published ICS link, an iCloud public calendar, or a school or club feed like TeamSnap. Its events appear here and on today\u2019s Board in the feed\u2019s colour, marked with its name, and stay read-only — changes happen in that calendar. The feed list syncs with your family board; each device fetches its own copy of the events.</p>';
       if(!feeds.length) h+='<p class="muted">No calendars connected yet — add the first one below.</p>';
       feeds.forEach(f=>{ const fp=f.person?person(f.person):null;
-        h+='<div class="personrow"><span class="dot" style="background:'+(f.color||'#7a4a21')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(f.name)+'</strong>'+(fp?' <span class="tiny">· '+esc(fp.name)+'\u2019s calendar</span>':'')+'<div class="tiny" style="word-break:break-all">'+esc(f.url)+'</div>'+feedStatusHTML(f)+'</div><button type="button" class="small" data-feed-refresh="'+f.id+'">Refresh</button><button type="button" class="small danger" data-feed-del="'+f.id+'">Remove</button></div>'; });
+        h+='<div class="personrow"><span class="dot" style="background:'+(f.color||'#96762a')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(f.name)+'</strong>'+(fp?' <span class="tiny">· '+esc(fp.name)+'\u2019s calendar</span>':'')+'<div class="tiny" style="word-break:break-all">'+esc(f.url)+'</div>'+feedStatusHTML(f)+'</div><button type="button" class="small" data-feed-refresh="'+f.id+'">Refresh</button><button type="button" class="small danger" data-feed-del="'+f.id+'">Remove</button></div>'; });
       h+='<h3 style="margin-top:.9rem">Add a calendar feed</h3>'+
         '<label>Feed name</label><input id="feedName" placeholder="e.g. School calendar" value="'+escA(feedNameDraft)+'">'+
         '<label>iCal link</label><input id="feedUrl" placeholder="https://…/basic.ics" autocapitalize="none" autocomplete="off" value="'+escA(feedUrlDraft)+'">'+
@@ -1921,8 +1951,8 @@
     }
     function calItems(ds){
       const out=[];
-      DB.events.filter(e=>e.date===ds&&calPersonMatch(e.person)).forEach(e=>{const p=person(e.person);out.push({title:e.title+(e.time?' '+e.time:''),color:p?p.color:'#7a4a21'});});
-      DB.chores.filter(c=>(c.date===ds||(c.days&&c.days.length&&c.days.includes(parseD(ds).getDay())))&&calChoreMatch(c)).forEach(c=>out.push({title:'🧺 '+c.title,color:'#c9920e'}));
+      DB.events.filter(e=>e.date===ds&&calPersonMatch(e.person)).forEach(e=>{const p=person(e.person);out.push({title:e.title+(e.time?' '+e.time:''),color:p?p.color:'#96762a'});});
+      DB.chores.filter(c=>(c.date===ds||(c.days&&c.days.length&&c.days.includes(parseD(ds).getDay())))&&calChoreMatch(c)).forEach(c=>out.push({title:'🧺 '+c.title,color:'#c39a3f'}));
       feedOccurrences(ds,ds,true).forEach(o=>out.push({title:o.title,color:o.color,feed:true}));
       return out;
     }
@@ -2640,7 +2670,7 @@
       /* cards */
       h+='<div class="row" style="margin-top:16px"><h2 class="grow" style="font-size:1.25rem">Vision board</h2><button type="button" class="primary" id="vcAdd">+ Add card</button></div><div class="grid cols3 cols2">';
       V.cards.forEach((c,i)=>{
-        h+='<div class="vcard" style="background:'+escA(c.color||'#7a4a21')+'">'+(c.img?'<img src="'+escA(c.img)+'" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:8px">':'')+
+        h+='<div class="vcard" style="background:'+escA(c.color||'#96762a')+'">'+(c.img?'<img src="'+escA(c.img)+'" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:8px">':'')+
           '<h3>'+esc(c.title)+'</h3><div style="opacity:.93">'+esc(c.caption)+'</div>'+
           (c.progress!=null&&c.progress!==''?'<div class="bar"><i style="width:'+c.progress+'%"></i></div><div class="tiny" style="color:#fff;opacity:.85">'+c.progress+'% of the way</div>':'')+
           '<div class="row" style="margin-top:auto"><button type="button" class="small" data-vc-edit="'+c.id+'">Edit</button><button type="button" class="small" data-vc-up="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button type="button" class="small" data-vc-down="'+i+'" '+(i===V.cards.length-1?'disabled':'')+'>↓</button><button type="button" class="small danger" data-vc-del="'+c.id+'">Delete</button></div></div>';
@@ -2661,7 +2691,7 @@
     }
     function visionCardDialog(c){
       const isNew=!c; c=c||{title:'',caption:'',color:'#2f6f4e',img:'',progress:''};
-      const cols=['#2f6f4e','#5b4a7a','#2b5ea7','#b3541e','#a83a6b','#7a4a21','#33415e','#8a5a1e'];
+      const cols=['#2f6f4e','#5b4a7a','#2b5ea7','#c07a45','#a83a6b','#96762a','#33415e','#a8853f'];
       openDlg(dlgHead(isNew?'Add vision card':'Edit vision card')+
         '<label>Title</label><input id="vcTitle" value="'+escA(c.title)+'">'+
         '<label>What are you believing & working for?</label><textarea id="vcCap">'+esc(c.caption)+'</textarea>'+
@@ -2799,7 +2829,7 @@
     function drawWheel(){
       const cv=$('#wheel'); if(!cv)return;
       const ctx=cv.getContext('2d'); const opts=wheelOptions&&wheelOptions.length?wheelOptions:['Add options'];
-      const cols=['#b3541e','#2f6f4e','#2b5ea7','#a83a6b','#c9920e','#5b4a7a'];
+      const cols=['#c07a45','#2f6f4e','#2b5ea7','#a83a6b','#c39a3f','#5b4a7a'];
       const R=cv.width/2; ctx.clearRect(0,0,cv.width,cv.height);
       opts.forEach((o,i)=>{
         const a0=wheelAngle+i*2*Math.PI/opts.length, a1=wheelAngle+(i+1)*2*Math.PI/opts.length;
@@ -3062,7 +3092,7 @@
         '<h3>Conflict backups</h3>'+conflictBackupsHTML()+
         '<h3>Start over</h3><p class="muted">Wipe this device\u2019s board and reseed the clean demo family. Export first if you want a backup.</p><button type="button" class="danger" id="dtReset">Reset everything on this device</button>'+setGroupClose();
       /* help */
-      h+='<section class="setgroup"><a class="setrow" href="https://mothering.app/help/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="setrow-main"><span class="setrow-title">Help &amp; manual</span><span class="setrow-sub">Guides, how-tos, and the Wright Board Helper</span></span><span class="setchev" aria-hidden="true">›</span></a></section>';
+      h+='<section class="setgroup"><a class="setrow" href="https://mothering.app/help/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="setrow-main"><span class="setrow-title">Help &amp; manual</span><span class="setrow-sub">Guides, how-tos, and the MotherBoard Helper</span></span><span class="setchev" aria-hidden="true">›</span></a></section>';
       h+='<p id="setNoMatch" class="muted" style="display:none;margin-top:12px">No settings match that search.</p>';
       app.innerHTML=h; wireSettings(app); wireSettingsChrome(app);
     }
@@ -3200,7 +3230,7 @@
       $('#dtImport').addEventListener('change',e=>{
         const f=e.target.files[0]; if(!f)return;
         const r=new FileReader();
-        r.onload=()=>{try{const data=JSON.parse(r.result); if(!data||!Array.isArray(data.people))throw new Error('shape'); DB=migrate(data); save(); $('#dtMsg').innerHTML='<span class="okmsg">Imported — welcome back.</span>'; setTimeout(render,700);}catch(err){$('#dtMsg').innerHTML='<span class="err">That file didn\u2019t look like a Wright Board export. Nothing was changed.</span>';}};
+        r.onload=()=>{try{const data=JSON.parse(r.result); if(!data||!Array.isArray(data.people))throw new Error('shape'); DB=migrate(data); save(); $('#dtMsg').innerHTML='<span class="okmsg">Imported — welcome back.</span>'; setTimeout(render,700);}catch(err){$('#dtMsg').innerHTML='<span class="err">That file didn\u2019t look like a MotherBoard export. Nothing was changed.</span>';}};
         r.readAsText(f);
       });
       $('#dtReset').addEventListener('click',()=>{

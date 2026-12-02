@@ -7,47 +7,68 @@
     <link rel="icon" href="data:," />
     <title>MotherBoard — Founders Edition</title>
     <style>
+      /* MotherBoard palette — pinned by the Circuit Logo Concepts sheet
+         (Light & Airy): Warm White #FDFBF7, Sky Blue #DCECF5, Butter
+         Yellow #FBE8A8, Soft Peach #F5D8C7, gold #C5A46D, a muted sage
+         (swatch ~#98B08C, deepened a step where text sits on it) and the
+         deep forest green #46583F for headings and the wordmark. Tiles
+         and card bands cycle sky, butter, peach, pale sage. */
       :root{
-        --bg:#fdfaf1; --bg2:#f3eddb; --card:#fffef9; --card2:#faf5e7;
-        --ink:#31413a; --ink2:#67755f; --line:#e6dcbf;
-        --accent:#55753c; --accent2:#96762a; --good:#5c8a4e; --bad:#b5502f;
-        --gold:#c39a3f; --shadow:0 2px 10px rgba(90,80,40,.08);
-        --radius:14px;
+        --bg:#fdfbf7; --bg2:#f4efe1; --card:#fffefa; --card2:#faf5e8;
+        --ink:#46583f; --ink2:#68755f; --line:#e6dcc2;
+        --accent:#6d8c5f; --accent-deep:#4e6b43; --accent2:#a8842f; --good:#63924e; --bad:#bc5a38;
+        --gold:#c5a46d; --trace:#c5a46d;
+        --sage:#e4ecdb; --sky:#dcecf5; --butter:#fbe8a8; --peach:#f5d8c7; --rose:#f5d8c7;
+        --tagink:#4e6b43;
+        --shadow:0 6px 24px rgba(101,90,40,.08),0 1px 3px rgba(101,90,40,.05);
+        --radius:18px;
         color-scheme:light;
       }
       @media (prefers-color-scheme: dark){
         :root{
-          --bg:#1e2620; --bg2:#26302a; --card:#2a352d; --card2:#303c33;
-          --ink:#f1f4e4; --ink2:#c2cdb2; --line:#47563f;
-          --accent:#a7c489; --accent2:#dcbc66; --good:#8fce7d; --bad:#ff9d85;
-          --gold:#dcbc66; --shadow:0 2px 10px rgba(0,0,0,.4);
+          /* after dark, the Concepts dashboard: deep blue-green ground,
+             cream type, sage and gold kept, washes deepened */
+          --bg:#12242e; --bg2:#1a303d; --card:#1e3542; --card2:#24404f;
+          --ink:#f4efdc; --ink2:#bccbb2; --line:#33505c;
+          --accent:#a9c98d; --accent-deep:#c4e0aa; --accent2:#e3c878; --good:#9ccb85; --bad:#ffa183;
+          --gold:#e3c878; --trace:#c5a46d;
+          --sage:#2b4530; --sky:#27455c; --butter:#4d421f; --peach:#51351f; --rose:#4e2f26;
+          --tagink:#c4e0aa;
+          --shadow:0 6px 24px rgba(0,0,0,.45);
           color-scheme:dark;
         }
-        button.primary{color:#22301a}
-        .feelbtn.on{color:#22301a}
-        .tabbadge{color:#22301a}
-        nav.tabs button.on .tabbadge{color:#22301a}
-        .hcell.on,.titem.done .box,.mealsaved{color:#22301a}
-        #trialPill .trialpill{color:#22301a}
+        button.primary{color:#1d2b16}
+        .feelbtn.on{color:#1d2b16}
+        .tabbadge{color:#1d2b16}
+        nav.tabs button.on .tabbadge{color:#f7ecc8}
+        .hcell.on,.titem.done .box,.mealsaved{color:#1d2b16}
+        #trialPill .trialpill{color:#241a02}
       }
       *{box-sizing:border-box}
       html{-webkit-text-size-adjust:100%}
-      body{margin:0;background:var(--bg);color:var(--ink);
+      body{margin:0;color:var(--ink);
+        background:
+          radial-gradient(560px 300px at 96% -40px, rgba(197,164,109,.13), rgba(197,164,109,0) 70%),
+          radial-gradient(640px 340px at -120px 12%, rgba(152,176,140,.10), rgba(152,176,140,0) 70%),
+          var(--bg);
+        background-attachment:fixed;
         font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
         font-size:16px;line-height:1.45}
       h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
       button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font:inherit}
       button,select,input,textarea{min-height:2.75rem}
       button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
-        border-radius:10px;padding:.45rem .8rem;font-weight:600}
-      button:hover{border-color:var(--accent)}
+        border-radius:12px;padding:.45rem .8rem;font-weight:600}
+      button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--sage) 45%, var(--card))}
       button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+      button.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
       button.ghost{background:transparent}
       button.small{min-height:2.75rem;padding:.45rem .6rem;font-size:.85rem;border-radius:8px}
       button.danger{color:var(--bad);border-color:var(--bad)}
       button:disabled{opacity:.45;cursor:not-allowed}
       input,select,textarea{border:1px solid var(--line);background:var(--card);color:var(--ink);
-        border-radius:10px;padding:.45rem .6rem;width:100%}
+        border-radius:12px;padding:.45rem .6rem;width:100%}
+      input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
       textarea{min-height:4.5rem;resize:vertical}
       label{display:block;font-size:.85rem;font-weight:700;color:var(--ink2);margin:.55rem 0 .2rem}
       label.inline{display:flex;align-items:center;gap:.5rem;font-size:1rem;color:var(--ink);font-weight:600;min-height:2.75rem;padding:.2rem 0}
@@ -55,51 +76,65 @@
       a{color:var(--accent)}
       .wrap{max-width:1180px;margin:0 auto;padding:0 14px 90px}
       /* header */
-      header.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--line)}
-      .topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.55rem 14px;max-width:1180px;margin:0 auto}
-      .brand{font-family:Georgia,serif;font-weight:700;font-size:1.3rem;letter-spacing:.2px;color:var(--ink)}
-      .brand small{display:block;font-family:inherit;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
-      .brandwrap{display:flex;align-items:center;gap:.55rem}
+      header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--card) 88%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(101,90,40,.06)}
+      .topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem 14px .35rem;max-width:1180px;margin:0 auto;position:relative}
+      .brand{font-family:Georgia,serif;font-weight:700;font-size:1.45rem;letter-spacing:.2px;color:var(--ink);line-height:1.05}
+      /* the hand-drawn gold stroke under "Board" in the Light and Airy wordmark */
+      .brand .uswash{background:linear-gradient(transparent 64%, rgba(197,164,109,.55) 64%, rgba(197,164,109,.55) 90%, transparent 90%);border-radius:2px;padding:0 .04em}
+      .brand small{display:block;font-family:inherit;font-size:.66rem;font-weight:700;letter-spacing:.2em;color:var(--accent-deep);text-transform:uppercase;margin-top:.18rem}
+      .brandwrap{display:flex;align-items:center;gap:.6rem;position:relative;z-index:1}
       .brandwrap .logo{flex:0 0 auto}
+      .leafsprig{position:absolute;left:-16px;top:-8px;opacity:.5;pointer-events:none}
+      @media(max-width:700px){.leafsprig{display:none}}
       .prov{display:none}
       @media(min-width:1080px){.prov{display:block;font-family:Georgia,serif;font-style:italic;color:var(--accent2);font-size:.84rem;line-height:1.3;max-width:22rem;margin-left:.4rem}}
-      /* gold circuit-trace bands: the hint of circuitry along header and footer edges */
-      .traceband{height:14px;line-height:0;opacity:.65;pointer-events:none}
+      /* soft-gold circuit traces on cream: the hint of circuitry, kept quiet */
+      .traceband{height:14px;line-height:0;opacity:.5;pointer-events:none}
       .traceband svg{width:100%;height:14px;display:block}
       .traceband.foot{margin-top:30px}
       .verseline{text-align:center;font-family:Georgia,serif;font-style:italic;color:var(--accent2);margin:10px 0 0;font-size:.95rem}
-      /* pastel feature tiles in the More menu, echoing the concept tiles */
-      .mmenu .mitem:nth-child(4n+1){background:color-mix(in srgb,#7ba05b 15%, var(--card))}
-      .mmenu .mitem:nth-child(4n+2){background:color-mix(in srgb,#7fa8c9 16%, var(--card))}
-      .mmenu .mitem:nth-child(4n+3){background:color-mix(in srgb,#d9a83f 16%, var(--card))}
-      .mmenu .mitem:nth-child(4n){background:color-mix(in srgb,#d98a63 15%, var(--card))}
+      /* pastel feature tiles in the More menu — the sheet's cycle:
+         sky, butter, peach, pale sage */
+      .mmenu .mitem{border-radius:16px;border-color:transparent;min-height:3.6rem}
+      .mmenu .mitem:nth-child(4n+1){background:var(--sky)}
+      .mmenu .mitem:nth-child(4n+2){background:var(--butter)}
+      .mmenu .mitem:nth-child(4n+3){background:var(--peach)}
+      .mmenu .mitem:nth-child(4n){background:var(--sage)}
       .spacer{flex:1}
       .viewer{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
       .viewer select{width:auto;min-width:8.5rem}
       .trialpill{background:var(--gold);color:#241a02;border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.85rem}
-      nav.tabs{display:flex;gap:.35rem;flex-wrap:wrap;padding:0 14px .6rem;max-width:1180px;margin:0 auto}
-      nav.tabs button{border-radius:999px;padding:.55rem .9rem;background:var(--card);min-height:2.75rem;display:inline-flex;align-items:center;gap:.35rem}
-      nav.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      nav.tabs{display:flex;gap:.35rem;flex-wrap:wrap;padding:.15rem 14px .55rem;max-width:1180px;margin:0 auto}
+      nav.tabs button{border-radius:999px;padding:.55rem .95rem;background:var(--card);min-height:2.75rem;display:inline-flex;align-items:center;gap:.35rem}
+      nav.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+      nav.tabs button.on:hover{background:var(--accent-deep)}
       .tabbadge{background:var(--accent);color:#fff;border-radius:999px;min-width:1.35rem;height:1.35rem;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;padding:0 .3rem}
-      nav.tabs button.on .tabbadge{background:var(--gold);color:#241a02}
+      nav.tabs button.on .tabbadge{background:var(--butter);color:#5c4300}
       /* layout */
       .grid{display:grid;gap:14px}
       .cols2{grid-template-columns:1fr}
       @media(min-width:760px){.cols2{grid-template-columns:1fr 1fr}}
       @media(min-width:1020px){.cols3{grid-template-columns:1fr 1fr 1fr}}
-      .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+      .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
       .card h2{font-size:1.2rem;margin-bottom:.4rem}
       .card h3{font-size:1.02rem;margin:.6rem 0 .3rem}
+      /* pastel header bands, like the dashboard concept: a card whose first
+         child is its heading gets a tinted band across the top, cycling the
+         sheet's sky, butter, peach and pale sage; standalone cards rest on sky. */
+      .card>h2:first-child{background:var(--sky);margin:-16px -16px 12px;padding:11px 16px;border-bottom:1px solid var(--line);border-radius:17px 17px 0 0;font-size:1.12rem}
+      .grid>.card:nth-child(4n+2)>h2:first-child{background:var(--butter)}
+      .grid>.card:nth-child(4n+3)>h2:first-child{background:var(--peach)}
+      .grid>.card:nth-child(4n)>h2:first-child{background:var(--sage)}
       .muted{color:var(--ink2);font-size:.9rem}
       .tiny{font-size:.78rem;color:var(--ink2)}
       .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
       .row>*{flex:0 1 auto}
       .grow{flex:1 1 10rem}
-      .secttl{font-size:1.45rem;margin:18px 0 4px}
+      .secttl{font-size:1.55rem;margin:20px 0 4px;color:var(--ink)}
       .sub{color:var(--ink2);margin:0 0 12px}
       /* people */
       .avatar{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-        color:#fff;font-weight:800;font-size:1rem;flex:0 0 auto;overflow:hidden;border:2px solid rgba(0,0,0,.12)}
+        color:#fff;font-weight:800;font-size:1rem;flex:0 0 auto;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(101,90,40,.18)}
       .avatar img{width:100%;height:100%;object-fit:cover}
       .avatar.sm{width:32px;height:32px;font-size:.8rem}
       .avatar.lg{width:64px;height:64px;font-size:1.5rem}
@@ -108,38 +143,43 @@
       .personrow:last-child{border-bottom:none}
       /* today strip items */
       .titem{display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;background:var(--card2);
-        border:1px solid var(--line);border-radius:10px;padding:.5rem .6rem;margin:.3rem 0;min-height:3rem}
-      .titem .box{width:1.7rem;height:1.7rem;border-radius:7px;border:2px solid var(--ink2);flex:0 0 auto;
+        border:1px solid var(--line);border-radius:12px;padding:.5rem .6rem;margin:.3rem 0;min-height:3rem}
+      .titem .box{width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid var(--ink2);flex:0 0 auto;
         display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
       .titem.done{opacity:.62}
       .titem.done .box{background:var(--good);border-color:var(--good)}
       .titem.done .tt{text-decoration:line-through}
-      .tag{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--bg2);
-        border:1px solid var(--line);border-radius:999px;padding:.12rem .5rem;color:var(--ink2)}
+      .tag{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--sage);
+        border:1px solid transparent;border-radius:999px;padding:.12rem .5rem;color:var(--tagink)}
       .tag.warn{background:#f7e3b0;color:#5c4300;border-color:#d9b84a}
       @media (prefers-color-scheme: dark){.tag.warn{background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
       /* vision */
-      .visionbanner{background:linear-gradient(120deg,#476b3f,#6f9455 55%,#b08a3e);color:#fdfdf0;border-radius:var(--radius);
-        padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-      .visionbanner .frame{font-style:italic;opacity:.92}
+      /* the Family Vision card in the concepts: a soft sunrise wash —
+         sage mist into butter into peach — with forest type on top */
+      .visionbanner{background:
+          radial-gradient(420px 190px at 88% 118%, rgba(197,164,109,.5), rgba(197,164,109,0) 65%),
+          linear-gradient(120deg,#e4ecdb,#fcefbe 55%,#f7e3d0);
+        color:#46583f;border:1px solid var(--line);border-radius:var(--radius);
+        padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+      .visionbanner .frame{font-style:italic;color:#a8842f;font-weight:700}
       .visionbanner h2{font-size:1.5rem;margin:.3rem 0}
       .vcard{border-radius:var(--radius);padding:14px;color:#fff;min-height:120px;display:flex;flex-direction:column;gap:.35rem;box-shadow:var(--shadow)}
       .vcard h3{font-size:1.15rem}
-      .bar{height:12px;background:rgba(127,110,80,.25);border-radius:999px;overflow:hidden}
-      .bar>i{display:block;height:100%;background:var(--good);border-radius:999px}
+      .bar{height:12px;background:color-mix(in srgb,var(--ink) 13%, transparent);border-radius:999px;overflow:hidden}
+      .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--good),#8fb573);border-radius:999px}
       .vcard .bar{background:rgba(255,255,255,.3)} .vcard .bar>i{background:#fff}
       /* calendar */
       .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
       .caldow{font-size:.75rem;font-weight:800;text-align:center;color:var(--ink2);padding:.2rem 0}
-      .calday{border:1px solid var(--line);border-radius:8px;min-height:74px;padding:4px;background:var(--card);cursor:pointer;text-align:left;width:100%}
-      .calday.today{outline:2px solid var(--accent)}
-      .calday.sel{outline:2px solid var(--ink)}
+      .calday{border:1px solid var(--line);border-radius:10px;min-height:74px;padding:4px;background:var(--card);cursor:pointer;text-align:left;width:100%}
+      .calday.today{outline:2px solid var(--accent);background:color-mix(in srgb,var(--sage) 40%, var(--card))}
+      .calday.sel{outline:2px solid var(--gold)}
       .calday .n{font-weight:800;font-size:.85rem}
       .calday .ev{font-size:.68rem;border-radius:4px;color:#fff;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .calday .more{font-size:.65rem;color:var(--ink2)}
       /* calendar person filter chips + connected calendar feeds */
       .pchip{border-radius:999px;padding:.5rem .85rem;min-height:2.75rem;display:inline-flex;align-items:center;gap:.4rem}
-      .pchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .pchip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
       .feedswatch{width:2.4rem;height:2.4rem;min-height:2.4rem;border-radius:50%;border:2px solid var(--line);padding:0;flex:0 0 auto}
       .feedswatch.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
       .weekrow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
@@ -160,7 +200,7 @@
       .timernum{font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums;font-family:Georgia,serif}
       /* display / privacy / lock overlays */
       .overlay{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;
-        text-align:center;padding:24px;background:#1d2620;color:#f2f0dd;overflow:hidden}
+        text-align:center;padding:24px;background:#16261e;color:#f2f0dd;overflow:hidden}
       .overlay .above{width:100%;max-width:60rem;margin:0 auto}
       .overlay.show{display:flex}
       .overlay .clock{font-size:min(18vw,7rem);font-weight:700;font-family:Georgia,serif;line-height:1}
@@ -179,8 +219,8 @@
       @keyframes fall{to{transform:translateY(340px) rotate(560deg);opacity:.15}}
       @media (prefers-reduced-motion: reduce){.confetti i{animation:none;display:none}}
       /* forms in dialogs */
-      dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:min(560px,94vw);width:100%;padding:0}
-      dialog::backdrop{background:rgba(24,30,20,.5)}
+      dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);max-width:min(560px,94vw);width:100%;padding:0;box-shadow:var(--shadow)}
+      dialog::backdrop{background:rgba(46,56,40,.45)}
       .dlgbody{padding:18px;max-height:82vh;overflow:auto}
       .err{color:var(--bad);font-weight:700}
       .okmsg{color:var(--good);font-weight:700}
@@ -190,9 +230,9 @@
       .hcell.on{background:var(--good);color:#fff;border-color:var(--good)}
       .strike-paused{background:#f7e3b0;border:1px solid #d9b84a;color:#5c4300;border-radius:10px;padding:.5rem .7rem;font-weight:700}
       @media (prefers-color-scheme: dark){.strike-paused{background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
-      .banner-sabbath{background:linear-gradient(90deg,#3c4f43,#5f7f5a);color:#eef3e2;padding:12px 16px;border-radius:var(--radius);font-family:Georgia,serif}
+      .banner-sabbath{background:linear-gradient(90deg,var(--butter),#f3e5b8);color:#5c4a12;border:1px solid #d9b84a;padding:12px 16px;border-radius:var(--radius);font-family:Georgia,serif}
       .banner-trial{background:#f7e3b0;color:#5c4300;border:1px solid #d9b84a;border-radius:var(--radius);padding:10px 14px;font-weight:700}
-      @media (prefers-color-scheme: dark){.banner-trial{background:#4a3a10;color:#ffd970}}
+      @media (prefers-color-scheme: dark){.banner-trial{background:#4a3a10;color:#ffd970}.banner-sabbath{background:linear-gradient(90deg,#4d421f,#463a1a);color:#f3df9e}}
       .kbd{font-family:ui-monospace,Menlo,monospace;background:var(--bg2);padding:.05rem .35rem;border-radius:5px}
       .footer-note{margin-top:26px;color:var(--ink2);font-size:.82rem;text-align:center}
       .spin{transition:transform .2s}
@@ -239,11 +279,11 @@
       .segrow{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}
       .seg{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.55rem .8rem;min-height:2.75rem;font-weight:700;cursor:pointer;font-size:.95rem;color:var(--ink)}
       .seg input{width:1.1rem;height:1.1rem;min-height:0}
-      .seg:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .seg:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
       /* slim vision strip + sample banner */
-      .visionstrip{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:linear-gradient(120deg,#476b3f,#6f9455 55%,#b08a3e);color:#fdfdf0;border-radius:var(--radius);padding:.65rem .9rem;min-height:2.75rem;border:none;box-shadow:var(--shadow)}
+      .visionstrip{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:linear-gradient(120deg,#e4ecdb,#fcefbe 55%,#f7e3d0);color:#46583f;border-radius:var(--radius);padding:.65rem .9rem;min-height:2.75rem;border:1px solid var(--line);box-shadow:var(--shadow)}
       .visionstrip .vs-text{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Georgia,serif}
-      .samplebanner{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:#f7e3b0;color:#5c4300;border:1px solid #d9b84a;border-radius:var(--radius);padding:.55rem .8rem;margin-bottom:12px;font-weight:700}
+      .samplebanner{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--butter);color:#5c4300;border:1px solid #d9b84a;border-radius:var(--radius);padding:.55rem .8rem;margin-bottom:12px;font-weight:700}
       @media (prefers-color-scheme: dark){.samplebanner{background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
       .moregroup{font-size:1.05rem;margin:16px 0 2px;color:var(--ink2)}
       .disphint{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;z-index:4;background:rgba(24,34,27,.78);color:#f2f0dd;border:1px solid rgba(242,240,221,.4);border-radius:999px;padding:.6rem 1rem;font-weight:700;transition:opacity .8s ease;max-width:92vw;text-align:center}
@@ -272,8 +312,9 @@
     <header class="top" id="topbar">
       <div class="topbar">
         <div class="brandwrap">
-          <svg class="logo" width="40" height="37" viewBox="0 0 48 44" aria-hidden="true"><path d="M5 21 L24 5 L43 21" fill="none" stroke="#c39a3f" stroke-width="3" stroke-linecap="round"/><path d="M11.5 19.5 V39 H36.5 V19.5" fill="none" stroke="#c39a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 33.6c-4.9-3.5-7-5.9-7-8.7a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 2.8-2.1 5.2-7 8.7z" fill="#c39a3f"/></svg>
-          <div class="brand">MotherBoard<small>Founders Edition</small></div>
+          <svg class="leafsprig" width="86" height="52" viewBox="0 0 86 52" aria-hidden="true"><g fill="none" stroke="#98b08c" stroke-width="1.6" stroke-linecap="round"><path d="M4 48 C22 34 44 22 80 6"/><path d="M20 36 q-9 -2 -12 -10 q9 1 12 10"/><path d="M36 27 q-9 -3 -11 -12 q9 2 11 12"/><path d="M53 18 q-8 -4 -9 -13 q8 3 9 13"/></g></svg>
+          <svg class="logo" width="42" height="39" viewBox="0 0 48 44" aria-hidden="true"><g fill="none" stroke="#98b08c" stroke-width="1.2" stroke-linecap="round"><path d="M24 22.4 V16.6"/><path d="M19.6 24.2 L16.9 21.5"/><path d="M17.4 28 H14.8"/><path d="M30.6 28 H33.2"/><path d="M24 33.4 V35.6"/></g><g fill="#c5a46d"><circle cx="24" cy="15" r="1.6"/><circle cx="15.9" cy="20.5" r="1.5"/><circle cx="13.4" cy="28" r="1.5"/><circle cx="34.6" cy="28" r="1.5"/><circle cx="24" cy="36.9" r="1.3"/></g><path d="M33.5 12.2 V8 H36.5 V15.2" fill="none" stroke="#7c9a74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 21 L24 5 L43 21" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round"/><path d="M11.5 19.5 V39 H36.5 V19.5" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 33.6c-4.9-3.5-7-5.9-7-8.7a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 2.8-2.1 5.2-7 8.7z" fill="#fbedbe" stroke="#c5a46d" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <div class="brand">Mother<span class="uswash">Board</span><small>Founders Edition</small></div>
         </div>
         <span class="prov">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</span>
         <div class="spacer"></div>
@@ -288,7 +329,7 @@
         <button id="displayBtn" type="button">Display</button>
       </div>
       <nav class="tabs" id="tabs" aria-label="Sections"></nav>
-      <div class="traceband" aria-hidden="true"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" focusable="false"><g fill="none" stroke="#c39a3f" stroke-width="1.5"><path d="M-4 10 H150 l12 -6 h140"/><path d="M336 12 H520 l12 -4 h150"/><path d="M716 4 H898 l12 6 h150"/><path d="M1094 6 H1204"/></g><g fill="#c39a3f"><circle cx="318" cy="4" r="2.6"/><circle cx="698" cy="8" r="2.6"/><circle cx="1076" cy="10" r="2.6"/></g></svg></div>
+      <div class="traceband" aria-hidden="true"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" focusable="false"><g fill="none" stroke="#c5a46d" stroke-width="1.5"><path d="M-4 10 H150 l12 -6 h140"/><path d="M336 12 H520 l12 -4 h150"/><path d="M716 4 H898 l12 6 h150"/><path d="M1094 6 H1204"/></g><g fill="#c5a46d"><circle cx="318" cy="4" r="2.6"/><circle cx="698" cy="8" r="2.6"/><circle cx="1076" cy="10" r="2.6"/></g></svg></div>
     </header>
 
     <div id="syncNotice" role="status"></div>
@@ -314,28 +355,29 @@
       <div class="exitrow" id="dispExit"></div>
     </div>
 
-    <!-- Lock screen -->
-    <div class="overlay" id="lockOverlay" style="background:#1e2620">
+    <!-- Lock screen — Light and Airy: cream ground, sage and gold, the
+         house-with-heart mark with its connector lines radiating out -->
+    <div class="overlay" id="lockOverlay" style="background:radial-gradient(560px 300px at 92% -40px, rgba(197,164,109,.16), rgba(197,164,109,0) 70%),radial-gradient(640px 340px at -120px 20%, rgba(152,176,140,.12), rgba(152,176,140,0) 70%),#fdfbf7;color:#46583f">
       <div class="above" style="max-width:640px;width:100%">
-        <svg width="300" height="86" viewBox="0 0 300 86" aria-hidden="true" style="max-width:78vw;height:auto"><g fill="none" stroke="#c39a3f" stroke-width="1.4" opacity=".8"><path d="M126 43 H84 l-12 -12 H34"/><path d="M126 55 H92 l-10 10 H44"/><path d="M174 43 H216 l12 -12 h38"/><path d="M174 55 H208 l10 10 h38"/></g><g fill="#c39a3f"><circle cx="30" cy="31" r="3"/><circle cx="40" cy="65" r="3"/><circle cx="270" cy="31" r="3"/><circle cx="260" cy="65" r="3"/></g><path d="M122 36 L150 12 L178 36" fill="none" stroke="#c39a3f" stroke-width="3" stroke-linecap="round"/><path d="M131 33.5 V74 H169 V33.5" fill="none" stroke="#c39a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 63.6c-5.9-4.2-8.4-7.1-8.4-10.4a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 3.3-2.5 6.2-8.4 10.4z" fill="#c39a3f"/></svg>
-        <div class="tiny" style="letter-spacing:.15em;text-transform:uppercase;color:#d9c9a3">MotherBoard · Founders Edition</div>
-        <div style="font-family:Georgia,serif;font-style:italic;color:#cdbd93;margin-top:6px">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</div>
+        <svg width="300" height="86" viewBox="0 0 300 86" aria-hidden="true" style="max-width:78vw;height:auto"><g fill="none" stroke="#c5a46d" stroke-width="1.4" opacity=".85"><path d="M126 43 H84 l-12 -12 H34"/><path d="M126 55 H92 l-10 10 H44"/><path d="M174 43 H216 l12 -12 h38"/><path d="M174 55 H208 l10 10 h38"/></g><g fill="#c5a46d"><circle cx="30" cy="31" r="3"/><circle cx="40" cy="65" r="3"/><circle cx="270" cy="31" r="3"/><circle cx="260" cy="65" r="3"/></g><g fill="none" stroke="#98b08c" stroke-width="1.3" stroke-linecap="round"><path d="M150 49.4 V42"/><path d="M142.8 52.2 L137.6 48"/><path d="M142 57 H136"/><path d="M158 57 H164"/><path d="M150 64.4 V68.6"/></g><g fill="#c5a46d"><circle cx="150" cy="39.8" r="2.2"/><circle cx="135.8" cy="46.4" r="2"/><circle cx="133.6" cy="57" r="2"/><circle cx="166.4" cy="57" r="2"/><circle cx="150" cy="70.8" r="2"/></g><path d="M122 36 L150 12 L178 36" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round"/><path d="M131 33.5 V74 H169 V33.5" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 63.6c-5.9-4.2-8.4-7.1-8.4-10.4a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 3.3-2.5 6.2-8.4 10.4z" fill="#fbedbe" stroke="#c5a46d" stroke-width="2" stroke-linejoin="round"/></svg>
+        <div class="tiny" style="letter-spacing:.18em;text-transform:uppercase;color:#4e6b43;font-weight:800">MotherBoard · Founders Edition</div>
+        <div style="font-family:Georgia,serif;font-style:italic;color:#a8842f;margin-top:6px">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</div>
         <div id="lockVision" style="min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:.4rem;margin:14px 0"></div>
         <h2 style="font-size:1.7rem">Your free trial has ended</h2>
-        <p style="color:#e8dcc2">Your family's board is <strong>safe and never deleted</strong> — every chore, routine, recipe and vision card is still here, waiting for you. Unlock once and it is yours for good.</p>
+        <p style="color:#4c5c4c">Your family's board is <strong>safe and never deleted</strong> — every chore, routine, recipe and vision card is still here, waiting for you. Unlock once and it is yours for good.</p>
         <div class="row" style="justify-content:center;margin:14px 0">
-          <div style="border:1px solid #8a6d1f;border-radius:12px;padding:12px 18px"><div class="tiny">FOUNDING LAUNCH</div><div style="font-size:1.8rem;font-weight:900">$23</div><div class="tiny">one-time</div></div>
-          <div style="border:1px solid #6b5a3a;border-radius:12px;padding:12px 18px"><div class="tiny">REGULAR</div><div style="font-size:1.8rem;font-weight:900">$38</div><div class="tiny">one-time</div></div>
+          <div style="background:#fffefa;border:2px solid #c5a46d;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px rgba(101,90,40,.1)"><div class="tiny" style="color:#a8842f;font-weight:800">FOUNDING LAUNCH</div><div style="font-size:1.8rem;font-weight:900">$23</div><div class="tiny">one-time</div></div>
+          <div style="background:#fffefa;border:1px solid #e6dcc2;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px rgba(101,90,40,.08)"><div class="tiny" style="font-weight:800">REGULAR</div><div style="font-size:1.8rem;font-weight:900">$38</div><div class="tiny">one-time</div></div>
         </div>
         <div id="lockPayBtns" class="row" style="justify-content:center"></div>
-        <label style="color:#d9c9a3;text-align:left">Unlock code from the seller</label>
+        <label style="color:#4e6b43;text-align:left">Unlock code from the seller</label>
         <div class="row">
-          <input id="lockCode" class="grow" placeholder="Enter your unlock code" autocomplete="off" style="background:#fff;color:#222" />
+          <input id="lockCode" class="grow" placeholder="Enter your unlock code" autocomplete="off" style="background:#fffefa;color:#46583f;border-color:#e6dcc2" />
           <button class="primary" id="lockUnlockBtn" type="button">Unlock</button>
         </div>
         <p id="lockErr" class="err" style="min-height:1.2em"></p>
-        <button id="lockExport" type="button" style="background:transparent;color:#f5ecd9;border-color:#8a7a55">Export my data</button>
-        <div style="margin-top:14px"><a href="https://mothering.app/help/" target="_blank" rel="noopener" style="color:#d9c9a3;text-decoration:underline;font-size:.92rem">Help &amp; manual</a></div>
+        <button id="lockExport" type="button" style="background:transparent;color:#46583f;border-color:#cbbd93">Export my data</button>
+        <div style="margin-top:14px"><a href="https://mothering.app/help/" target="_blank" rel="noopener" style="color:#a8842f;text-decoration:underline;font-size:.92rem">Help &amp; manual</a></div>
       </div>
     </div>
 
@@ -356,7 +398,7 @@
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const escA=esc;
     /* Soft gold circuit traces, echoed at the foot of the Board */
-    const TRACE_SVG='<svg viewBox="0 0 1200 14" preserveAspectRatio="none" focusable="false"><g fill="none" stroke="#c39a3f" stroke-width="1.5"><path d="M-4 10 H150 l12 -6 h140"/><path d="M336 12 H520 l12 -4 h150"/><path d="M716 4 H898 l12 6 h150"/><path d="M1094 6 H1204"/></g><g fill="#c39a3f"><circle cx="318" cy="4" r="2.6"/><circle cx="698" cy="8" r="2.6"/><circle cx="1076" cy="10" r="2.6"/></g></svg>';
+    const TRACE_SVG='<svg viewBox="0 0 1200 14" preserveAspectRatio="none" focusable="false"><g fill="none" stroke="#c5a46d" stroke-width="1.5"><path d="M-4 10 H150 l12 -6 h140"/><path d="M336 12 H520 l12 -4 h150"/><path d="M716 4 H898 l12 6 h150"/><path d="M1094 6 H1204"/></g><g fill="#c5a46d"><circle cx="318" cy="4" r="2.6"/><circle cx="698" cy="8" r="2.6"/><circle cx="1076" cy="10" r="2.6"/></g></svg>';
     const money=n=>'$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2});
     const DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     const DOWS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -379,12 +421,12 @@
     function seedData(){
       const T=todayStr();
       const P=(name,nick,role,age,color,care)=>({id:uid(),name,nickname:nick,role,age,color,avatar:'',care:care||'',pinnedReward:''});
-      const alex=P('Alex','', 'parent',38,'#2f6f4e','');
-      const jordan=P('Jordan','', 'parent',36,'#c07a45','');
-      const maya=P('Maya','', 'child',9,'#a83a6b','Peanut allergy — EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.');
-      const eli=P('Eli','', 'child',6,'#2b5ea7','Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.');
-      const noa=P('Noa','', 'child',1,'#7a4a9e','Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.');
-      const biscuit=P('Biscuit','', 'pet',4,'#a8853f','Fed twice a day. Vet: Happy Paws Clinic, 555-0119.');
+      const alex=P('Alex','', 'parent',38,'#5f7f52','');
+      const jordan=P('Jordan','', 'parent',36,'#c07a4a','');
+      const maya=P('Maya','', 'child',9,'#b85c7e','Peanut allergy — EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.');
+      const eli=P('Eli','', 'child',6,'#5b84ad','Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.');
+      const noa=P('Noa','', 'child',1,'#8d76a8','Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.');
+      const biscuit=P('Biscuit','', 'pet',4,'#b08d3e','Fed twice a day. Vet: Happy Paws Clinic, 555-0119.');
       const people=[alex,jordan,maya,eli,noa,biscuit];
       const rTreat={id:uid(),name:'Ice-cream trip',cost:30};
       const rMovie={id:uid(),name:'Family movie night pick',cost:20};
@@ -407,11 +449,11 @@
             {id:uid(),name:'Become debt-free',cur:40,goal:100,unit:'% of the way'}
           ],
           cards:[
-            {id:uid(),title:'A garden & family land someday',caption:'Land to grow food, host friends, and teach the kids where dinner comes from.',color:'#2f6f4e',img:'',progress:25},
-            {id:uid(),title:'Faith at the centre',caption:'Prayer, Scripture and worship woven into ordinary days.',color:'#5b4a7a',img:'',progress:60},
-            {id:uid(),title:'Learning together',caption:'Curious kids, real skills, and books on every table.',color:'#2b5ea7',img:'',progress:45},
-            {id:uid(),title:'Strong, healthy bodies',caption:'Good food, fresh air, and rest we actually take.',color:'#c07a45',img:'',progress:35},
-            {id:uid(),title:'Becoming debt-free',caption:'Every small payment is a step toward freedom.',color:'#a83a6b',img:'',progress:40}
+            {id:uid(),title:'A garden & family land someday',caption:'Land to grow food, host friends, and teach the kids where dinner comes from.',color:'#5f7f52',img:'',progress:25},
+            {id:uid(),title:'Faith at the centre',caption:'Prayer, Scripture and worship woven into ordinary days.',color:'#8d76a8',img:'',progress:60},
+            {id:uid(),title:'Learning together',caption:'Curious kids, real skills, and books on every table.',color:'#5b84ad',img:'',progress:45},
+            {id:uid(),title:'Strong, healthy bodies',caption:'Good food, fresh air, and rest we actually take.',color:'#c07a4a',img:'',progress:35},
+            {id:uid(),title:'Becoming debt-free',caption:'Every small payment is a step toward freedom.',color:'#b85c7e',img:'',progress:40}
           ],
           cleared:false
         },
@@ -654,7 +696,7 @@
     function celebrate(title,msg,emoji){
       $('#celTitle').textContent=title; $('#celMsg').textContent=msg||''; $('#celEmoji').textContent=emoji||'🎉';
       const cf=$('#confetti'); cf.innerHTML='';
-      const cols=['#c07a45','#2f6f4e','#c39a3f','#a83a6b','#2b5ea7'];
+      const cols=['#c07a4a','#5f7f52','#c5a46d','#b85c7e','#5b84ad'];
       for(let i=0;i<26;i++){const el=document.createElement('i');el.style.left=(Math.random()*100)+'%';el.style.background=cols[i%cols.length];el.style.animationDelay=(Math.random()*0.5)+'s';cf.appendChild(el);}
       $('#celebrate').classList.add('show');
       clearTimeout(celTimer); celTimer=setTimeout(()=>$('#celebrate').classList.remove('show'),2600);
@@ -694,17 +736,17 @@
       let i=0;
       const paint=()=>{
         const el=$('#lockVision');
-        if(DB.vision.mission){ el.innerHTML='<div class="frame" style="font-style:italic;color:#d9c9a3">'+esc(DB.vision.framing)+'</div><div class="big" style="font-size:1.5rem">'+esc(DB.vision.mission)+'</div>'; }
+        if(DB.vision.mission){ el.innerHTML='<div class="frame" style="font-style:italic;color:#a8842f">'+esc(DB.vision.framing)+'</div><div class="big" style="font-size:1.5rem">'+esc(DB.vision.mission)+'</div>'; }
         if(cards.length){ const c=cards[i%cards.length]; i++;
-          el.innerHTML+='<div style="margin-top:10px;border:1px solid #6b5a3a;border-radius:12px;padding:10px 14px"><strong>'+esc(c.title)+'</strong><div class="tiny" style="color:#d9c9a3">'+esc(c.caption)+'</div></div>'; }
+          el.innerHTML+='<div style="margin-top:10px;background:#fffefa;border:1px solid #e6dcc2;border-radius:14px;padding:10px 14px;box-shadow:0 4px 16px rgba(101,90,40,.08)"><strong>'+esc(c.title)+'</strong><div class="tiny" style="color:#68755f">'+esc(c.caption)+'</div></div>'; }
       };
       paint(); clearInterval(lockVisTimer); lockVisTimer=setInterval(paint,5000);
       const pay=$('#lockPayBtns');
       if(DB.license.paymentLink){
         pay.innerHTML='<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button class="primary" type="button">Pay $23 — founding launch (one-time)</button></a>'+
-                      '<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button type="button" style="background:transparent;color:#f5ecd9;border-color:#8a7a55">Pay $38 — regular (one-time)</button></a>';
+                      '<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button type="button" style="background:#fffefa;color:#46583f;border-color:#cbbd93">Pay $38 — regular (one-time)</button></a>';
       }else{
-        pay.innerHTML='<button type="button" disabled style="background:transparent;color:#f5ecd9;border-color:#8a7a55">Ask the seller for the payment link</button>';
+        pay.innerHTML='<button type="button" disabled style="background:transparent;color:#68755f;border-color:#cbbd93">Ask the seller for the payment link</button>';
       }
       document.querySelectorAll('header.top, main#app').forEach(el=>{el.style.pointerEvents='none';el.style.filter='blur(2px)';});
     }
@@ -1173,7 +1215,7 @@
     }
     function readRoleKey(name){ const el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:'adult'; }
     const STARTER_CHORES=['Make the bed','Dishes after dinner','Take out the trash','Feed the pet','Tidy the living room'];
-    const MEMBER_COLORS=['#2f6f4e','#c07a45','#a83a6b','#2b5ea7','#7a4a9e','#a8853f','#33415e','#c39a3f'];
+    const MEMBER_COLORS=['#5f7f52','#c07a4a','#b85c7e','#5b84ad','#8d76a8','#b08d3e','#5d7a72','#c5a46d'];
     let setupFlow=null;   /* session-only progress, kept when the flow is exited mid-way */
     function openSetupFlow(){
       if(!setupFlow) setupFlow={step:1,name:DB.settings.householdName||'',zip:DB.settings.zip||'',members:[],chores:STARTER_CHORES.map(()=>true)};
@@ -1534,7 +1576,7 @@
     function calFeeds(){ return (DB.settings&&Array.isArray(DB.settings.calFeeds))?DB.settings.calFeeds:[]; }
     let feedBusy=false;          /* a fetch round is in flight */
     let calFeedLastTry=0;        /* last time the Calendar view kicked off a fetch round */
-    let feedColorSel='#2b5ea7';  /* session-only: colour picked in the add-a-feed form */
+    let feedColorSel='#5b84ad';  /* session-only: colour picked in the add-a-feed form */
     let feedNameDraft='';        /* session-only: add-a-feed form field drafts, kept across re-renders and colour picks */
     let feedUrlDraft='';
     let feedPersonDraft='';
@@ -1783,7 +1825,7 @@
         if(applyFilter&&calPersonFilter!=='all'&&f.person&&f.person!==calPersonFilter) return;
         (feedCache[f.id]||[]).forEach(ev=>{
           icsExpandEvent(ev,rangeStart,rangeEnd).forEach(o=>{
-            out.push({feedId:f.id,feedName:f.name,color:f.color||'#96762a',person:f.person||'',title:o.title,location:o.location||'',date:o.date,time:o.time||'',allDay:!!o.allDay});
+            out.push({feedId:f.id,feedName:f.name,color:f.color||'#a8842f',person:f.person||'',title:o.title,location:o.location||'',date:o.date,time:o.time||'',allDay:!!o.allDay});
           });
         });
       });
@@ -1879,7 +1921,7 @@
       h+='<div class="card" style="margin-top:14px"><h2>Connected calendars</h2><p class="muted">Bring in a calendar from somewhere else — Google Calendar\u2019s \u201cSecret address in iCal format\u201d, an Outlook published ICS link, an iCloud public calendar, or a school or club feed like TeamSnap. Its events appear here and on today\u2019s Board in the feed\u2019s colour, marked with its name, and stay read-only — changes happen in that calendar. The feed list syncs with your family board; each device fetches its own copy of the events.</p>';
       if(!feeds.length) h+='<p class="muted">No calendars connected yet — add the first one below.</p>';
       feeds.forEach(f=>{ const fp=f.person?person(f.person):null;
-        h+='<div class="personrow"><span class="dot" style="background:'+(f.color||'#96762a')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(f.name)+'</strong>'+(fp?' <span class="tiny">· '+esc(fp.name)+'\u2019s calendar</span>':'')+'<div class="tiny" style="word-break:break-all">'+esc(f.url)+'</div>'+feedStatusHTML(f)+'</div><button type="button" class="small" data-feed-refresh="'+f.id+'">Refresh</button><button type="button" class="small danger" data-feed-del="'+f.id+'">Remove</button></div>'; });
+        h+='<div class="personrow"><span class="dot" style="background:'+(f.color||'#a8842f')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(f.name)+'</strong>'+(fp?' <span class="tiny">· '+esc(fp.name)+'\u2019s calendar</span>':'')+'<div class="tiny" style="word-break:break-all">'+esc(f.url)+'</div>'+feedStatusHTML(f)+'</div><button type="button" class="small" data-feed-refresh="'+f.id+'">Refresh</button><button type="button" class="small danger" data-feed-del="'+f.id+'">Remove</button></div>'; });
       h+='<h3 style="margin-top:.9rem">Add a calendar feed</h3>'+
         '<label>Feed name</label><input id="feedName" placeholder="e.g. School calendar" value="'+escA(feedNameDraft)+'">'+
         '<label>iCal link</label><input id="feedUrl" placeholder="https://…/basic.ics" autocapitalize="none" autocomplete="off" value="'+escA(feedUrlDraft)+'">'+
@@ -1951,7 +1993,7 @@
     }
     function calItems(ds){
       const out=[];
-      DB.events.filter(e=>e.date===ds&&calPersonMatch(e.person)).forEach(e=>{const p=person(e.person);out.push({title:e.title+(e.time?' '+e.time:''),color:p?p.color:'#96762a'});});
+      DB.events.filter(e=>e.date===ds&&calPersonMatch(e.person)).forEach(e=>{const p=person(e.person);out.push({title:e.title+(e.time?' '+e.time:''),color:p?p.color:'#a8842f'});});
       DB.chores.filter(c=>(c.date===ds||(c.days&&c.days.length&&c.days.includes(parseD(ds).getDay())))&&calChoreMatch(c)).forEach(c=>out.push({title:'🧺 '+c.title,color:'#c39a3f'}));
       feedOccurrences(ds,ds,true).forEach(o=>out.push({title:o.title,color:o.color,feed:true}));
       return out;
@@ -2655,7 +2697,7 @@
       const V=DB.vision;
       let h='<h1 class="secttl">Vision</h1><p class="sub">What this house is working toward — on the wall, in the sleep rotation, in front of the kids every day. Every word here is yours to change.</p>';
       h+='<div class="visionbanner"><div class="frame">'+esc(V.framing)+'</div><h2>'+esc(V.mission||'Write your family mission…')+'</h2><p style="margin:.2rem 0;opacity:.95">'+esc(V.statement)+'</p>'+
-        (V.values.length?'<div class="row" style="margin-top:8px">'+V.values.map(v=>'<span class="tag" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.35);text-transform:none;letter-spacing:0;font-size:.85rem">'+esc(v)+'</span>').join('')+'</div>':'')+'</div>';
+        (V.values.length?'<div class="row" style="margin-top:8px">'+V.values.map(v=>'<span class="tag" style="background:rgba(255,254,250,.75);color:#4e6b43;border-color:rgba(168,132,47,.35);text-transform:none;letter-spacing:0;font-size:.85rem">'+esc(v)+'</span>').join('')+'</div>':'')+'</div>';
       h+='<div class="card" style="margin-top:14px"><h2>Edit the words</h2>'+
         '<label>Framing line</label><input id="vsFrame" value="'+escA(V.framing)+'">'+
         '<label>Family mission</label><textarea id="vsMission">'+esc(V.mission)+'</textarea>'+
@@ -2670,7 +2712,7 @@
       /* cards */
       h+='<div class="row" style="margin-top:16px"><h2 class="grow" style="font-size:1.25rem">Vision board</h2><button type="button" class="primary" id="vcAdd">+ Add card</button></div><div class="grid cols3 cols2">';
       V.cards.forEach((c,i)=>{
-        h+='<div class="vcard" style="background:'+escA(c.color||'#96762a')+'">'+(c.img?'<img src="'+escA(c.img)+'" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:8px">':'')+
+        h+='<div class="vcard" style="background:'+escA(c.color||'#a8842f')+'">'+(c.img?'<img src="'+escA(c.img)+'" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:8px">':'')+
           '<h3>'+esc(c.title)+'</h3><div style="opacity:.93">'+esc(c.caption)+'</div>'+
           (c.progress!=null&&c.progress!==''?'<div class="bar"><i style="width:'+c.progress+'%"></i></div><div class="tiny" style="color:#fff;opacity:.85">'+c.progress+'% of the way</div>':'')+
           '<div class="row" style="margin-top:auto"><button type="button" class="small" data-vc-edit="'+c.id+'">Edit</button><button type="button" class="small" data-vc-up="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button type="button" class="small" data-vc-down="'+i+'" '+(i===V.cards.length-1?'disabled':'')+'>↓</button><button type="button" class="small danger" data-vc-del="'+c.id+'">Delete</button></div></div>';
@@ -2690,8 +2732,8 @@
       app.querySelectorAll('[data-vc-down]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.vcDown;[V.cards[i+1],V.cards[i]]=[V.cards[i],V.cards[i+1]];save();render();}));
     }
     function visionCardDialog(c){
-      const isNew=!c; c=c||{title:'',caption:'',color:'#2f6f4e',img:'',progress:''};
-      const cols=['#2f6f4e','#5b4a7a','#2b5ea7','#c07a45','#a83a6b','#96762a','#33415e','#a8853f'];
+      const isNew=!c; c=c||{title:'',caption:'',color:'#5f7f52',img:'',progress:''};
+      const cols=['#5f7f52','#8d76a8','#5b84ad','#c07a4a','#b85c7e','#a8842f','#5d7a72','#b08d3e'];
       openDlg(dlgHead(isNew?'Add vision card':'Edit vision card')+
         '<label>Title</label><input id="vcTitle" value="'+escA(c.title)+'">'+
         '<label>What are you believing & working for?</label><textarea id="vcCap">'+esc(c.caption)+'</textarea>'+
@@ -2829,7 +2871,7 @@
     function drawWheel(){
       const cv=$('#wheel'); if(!cv)return;
       const ctx=cv.getContext('2d'); const opts=wheelOptions&&wheelOptions.length?wheelOptions:['Add options'];
-      const cols=['#c07a45','#2f6f4e','#2b5ea7','#a83a6b','#c39a3f','#5b4a7a'];
+      const cols=['#c07a4a','#5f7f52','#5b84ad','#b85c7e','#c5a46d','#8d76a8'];
       const R=cv.width/2; ctx.clearRect(0,0,cv.width,cv.height);
       opts.forEach((o,i)=>{
         const a0=wheelAngle+i*2*Math.PI/opts.length, a1=wheelAngle+(i+1)*2*Math.PI/opts.length;
@@ -3097,13 +3139,13 @@
       app.innerHTML=h; wireSettings(app); wireSettingsChrome(app);
     }
     function personDialog(p){
-      const isNew=!p; p=p||{name:'',nickname:'',role:'child',age:'',color:'#2f6f4e',avatar:'',care:''};
+      const isNew=!p; p=p||{name:'',nickname:'',role:'child',age:'',color:'#5f7f52',avatar:'',care:''};
       openDlg(dlgHead(isNew?'Add a person or pet':'Edit '+(p.name||'profile'))+
         '<label>Role — first, because it decides what they see and can do</label>'+rolePickerHTML('pfRole',roleKeyForRole(p.role))+
         '<label>Name</label><input id="pfName" value="'+escA(p.name)+'">'+
         '<label>Nickname (optional)</label><input id="pfNick" value="'+escA(p.nickname||'')+'">'+
         '<div class="row"><div class="grow"><label>Age</label><input id="pfAge" type="number" min="0" value="'+(p.age??'')+'"></div>'+
-        '<div class="grow"><label>Colour</label><input id="pfColor" type="color" value="'+escA(p.color||'#2f6f4e')+'" style="padding:.2rem"></div></div>'+
+        '<div class="grow"><label>Colour</label><input id="pfColor" type="color" value="'+escA(p.color||'#5f7f52')+'" style="padding:.2rem"></div></div>'+
         '<label>Avatar image URL (optional)</label><input id="pfAvatar" value="'+escA(p.avatar||'')+'" placeholder="https://…">'+
         '<label>Caregiver info — allergies, emergency contacts, notes for a sitter</label><textarea id="pfCare">'+esc(p.care||'')+'</textarea>'+
         '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" id="pfSave">Save</button></div>');

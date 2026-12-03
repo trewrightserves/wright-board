@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>MotherBoard — Founders Edition</title>
+    <title>MotherBoard, Founders Edition</title>
     <style>
       /* MotherBoard palette — pinned by the Circuit Logo Concepts sheet
          (Light & Airy): Warm White #FDFBF7, Sky Blue #DCECF5, Butter
@@ -16,10 +16,10 @@
       :root{
         --bg:#fdfbf7; --bg2:#f4efe1; --card:#fffefa; --card2:#faf5e8;
         --ink:#46583f; --ink2:#68755f; --line:#e6dcc2;
-        --accent:#6d8c5f; --accent-deep:#4e6b43; --accent2:#a8842f; --good:#63924e; --bad:#bc5a38;
+        --accent:#6d8c5f; --accent-deep:#46583f; --accent2:#a8842f; --good:#63924e; --bad:#bc5a38;
         --gold:#c5a46d; --trace:#c5a46d;
         --sage:#e4ecdb; --sky:#dcecf5; --butter:#fbe8a8; --peach:#f5d8c7; --rose:#f5d8c7;
-        --tagink:#4e6b43;
+        --tagink:#46583f;
         --shadow:0 2px 8px rgba(101,90,40,.07);
         --radius:18px;
         color-scheme:light;
@@ -57,22 +57,25 @@
       h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
       button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font:inherit}
       button,select,input,textarea{min-height:2.75rem}
+      button,[role="button"],summary,select{min-width:44px;min-height:44px}
+      a[href]{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
+      input[type="checkbox"],input[type="radio"]{min-width:44px;min-height:44px;flex-shrink:0}
       button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
         border-radius:12px;padding:.45rem .8rem;font-weight:600}
       button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--sage) 45%, var(--card))}
       button.primary{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
       button.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
       button.ghost{background:transparent}
-      button.small{min-height:2.75rem;padding:.45rem .6rem;font-size:.85rem;border-radius:8px}
+      button.small{min-height:2.75rem;padding:.45rem .6rem;font-size:.875rem;border-radius:8px}
       button.danger{color:var(--bad);border-color:var(--bad)}
       button:disabled{opacity:.45;cursor:not-allowed}
       input,select,textarea{border:1px solid var(--line);background:var(--card);color:var(--ink);
         border-radius:12px;padding:.45rem .6rem;width:100%}
       input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
       textarea{min-height:4.5rem;resize:vertical}
-      label{display:block;font-size:.85rem;font-weight:700;color:var(--ink2);margin:.55rem 0 .2rem}
+      label{display:block;font-size:.875rem;font-weight:700;color:var(--ink2);margin:.55rem 0 .2rem}
       label.inline{display:flex;align-items:center;gap:.5rem;font-size:1rem;color:var(--ink);font-weight:600;min-height:2.75rem;padding:.2rem 0}
-      label.inline input{width:1.3rem;height:1.3rem;min-height:0}
+      label.inline input{width:1.3rem;height:1.3rem;min-height:44px}
       a{color:var(--accent)}
       .wrap{max-width:1180px;margin:0 auto;padding:0 14px 90px}
       /* header */
@@ -87,7 +90,7 @@
       .leafsprig{position:absolute;left:-16px;top:-8px;opacity:.5;pointer-events:none}
       @media(max-width:700px){.leafsprig{display:none}}
       .prov{display:none}
-      @media(min-width:1080px){.prov{display:block;font-family:Georgia,serif;font-style:italic;color:var(--accent2);font-size:.84rem;line-height:1.3;max-width:22rem;margin-left:.4rem}}
+      @media(min-width:1080px){.prov{display:block;font-family:Georgia,serif;font-style:italic;color:var(--accent2);font-size:.875rem;line-height:1.3;max-width:22rem;margin-left:.4rem}}
       /* soft-gold circuit traces on cream: the hint of circuitry, kept quiet */
       .traceband{height:14px;line-height:0;opacity:.5;pointer-events:none}
       .traceband svg{width:100%;height:14px;display:block}
@@ -103,12 +106,12 @@
       .spacer{flex:1}
       .viewer{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
       .viewer select{width:auto;min-width:8.5rem}
-      .trialpill{background:var(--gold);color:#241a02;border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.85rem}
+      .trialpill{background:var(--gold);color:#241a02;border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.875rem}
       nav.tabs{display:flex;gap:.35rem;flex-wrap:wrap;padding:.15rem 14px .55rem;max-width:1180px;margin:0 auto}
       nav.tabs button{border-radius:999px;padding:.55rem .95rem;background:var(--card);min-height:2.75rem;display:inline-flex;align-items:center;gap:.35rem}
       nav.tabs button.on{background:var(--accent-deep);color:#fff;border-color:var(--accent)}
       nav.tabs button.on:hover{background:var(--accent-deep)}
-      .tabbadge{background:var(--accent-deep);color:#fff;border-radius:999px;min-width:1.35rem;height:1.35rem;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;padding:0 .3rem}
+      .tabbadge{background:var(--accent-deep);color:#fff;border-radius:999px;min-width:1.35rem;height:1.35rem;display:inline-flex;align-items:center;justify-content:center;font-size:.875rem;font-weight:800;padding:0 .3rem}
       nav.tabs button.on .tabbadge{background:var(--butter);color:#5c4300}
       /* layout */
       .grid{display:grid;gap:14px}
@@ -131,7 +134,7 @@
       .avatar{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
         color:#fff;font-weight:800;font-size:1rem;flex:0 0 auto;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(101,90,40,.18)}
       .avatar img{width:100%;height:100%;object-fit:cover}
-      .avatar.sm{width:32px;height:32px;font-size:.8rem}
+      .avatar.sm{width:32px;height:32px;font-size:.875rem}
       .avatar.lg{width:64px;height:64px;font-size:1.5rem}
       .dot{width:.8rem;height:.8rem;border-radius:50%;display:inline-block;flex:0 0 auto}
       .personrow{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px dashed var(--line)}
@@ -168,13 +171,13 @@
       .vcard .bar{background:rgba(255,255,255,.3)} .vcard .bar>i{background:#fff}
       /* calendar */
       .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-      .caldow{font-size:.75rem;font-weight:800;text-align:center;color:var(--ink2);padding:.2rem 0}
+      .caldow{font-size:.875rem;font-weight:800;text-align:center;color:var(--ink2);padding:.2rem 0}
       .calday{border:1px solid var(--line);border-radius:10px;min-height:74px;padding:4px;background:var(--card);cursor:pointer;text-align:left;width:100%}
       .calday.today{outline:2px solid var(--accent);background:color-mix(in srgb,var(--sage) 40%, var(--card))}
       .calday.sel{outline:2px solid var(--gold)}
-      .calday .n{font-weight:800;font-size:.85rem}
-      .calday .ev{font-size:.68rem;border-radius:4px;color:#fff;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .calday .more{font-size:.65rem;color:var(--ink2)}
+      .calday .n{font-weight:800;font-size:.875rem}
+      .calday .ev{font-size:.875rem;border-radius:4px;color:#fff;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .calday .more{font-size:.875rem;color:var(--ink2)}
       /* calendar person filter chips + connected calendar feeds */
       .pchip{border-radius:999px;padding:.5rem .85rem;min-height:2.75rem;display:inline-flex;align-items:center;gap:.4rem}
       .pchip.on{background:var(--accent-deep);color:#fff;border-color:var(--accent)}
@@ -184,7 +187,7 @@
       @media(max-width:700px){.weekrow{grid-template-columns:1fr}.calday{min-height:56px}}
       /* lists */
       .litem{display:flex;gap:.6rem;align-items:center;padding:.45rem 0;border-bottom:1px dashed var(--line)}
-      .litem input[type=checkbox]{width:1.4rem;height:1.4rem;min-height:0}
+      .litem input[type=checkbox]{width:1.4rem;height:1.4rem;min-height:44px}
       .litem.done span{text-decoration:line-through;opacity:.6}
       /* coins */
       .coinbal{font-size:1.7rem;font-weight:900;font-family:Georgia,serif}
@@ -232,11 +235,11 @@
       .banner-trial{background:#f7e3b0;color:#5c4300;border:1px solid #d9b84a;border-radius:var(--radius);padding:10px 14px;font-weight:700}
       @media (prefers-color-scheme: dark){.banner-trial{background:#4a3a10;color:#ffd970}.banner-sabbath{background:linear-gradient(90deg,#4d421f,#463a1a);color:#f3df9e}}
       .kbd{font-family:ui-monospace,Menlo,monospace;background:var(--bg2);padding:.05rem .35rem;border-radius:5px}
-      .footer-note{margin-top:26px;color:var(--ink2);font-size:.82rem;text-align:center}
+      .footer-note{margin-top:26px;color:var(--ink2);font-size:.875rem;text-align:center}
       .spin{transition:transform .2s}
       .mealcell input{margin-bottom:.3rem}
       .iconpick{display:flex;gap:.3rem;flex-wrap:wrap}
-      .iconpick button{font-size:1.15rem;min-width:2.6rem;padding:.2rem}
+      .iconpick button{font-size:1.15rem;min-width:2.75rem;padding:.2rem}
       .iconpick button.on{background:var(--accent);border-color:var(--accent)}
       .stepicon{font-size:1.25rem;width:2rem;text-align:center;flex:0 0 auto}
       /* sync */
@@ -255,7 +258,7 @@
       .moreopts summary{cursor:pointer;font-weight:700;color:var(--accent2);padding:.45rem 0}
       .mmenu{display:flex;flex-direction:column;gap:8px}
       .mitem{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;padding:.75rem .9rem;font-size:1rem}
-      .mitem .msub{display:block;font-size:.82rem;color:var(--ink2);font-weight:400;margin-top:.1rem}
+      .mitem .msub{display:block;font-size:.875rem;color:var(--ink2);font-weight:400;margin-top:.1rem}
       .mitem .chev{margin-left:auto;color:var(--ink2);font-size:1.25rem;flex:0 0 auto}
       /* settings grouped list */
       .setgroup{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:12px;overflow:hidden}
@@ -263,7 +266,7 @@
       .setrow:hover{background:var(--card2)}
       .setrow-main{flex:1 1 auto;min-width:0}
       .setrow-title{display:block;font-weight:700;font-size:1.05rem}
-      .setrow-sub{display:block;font-size:.85rem;color:var(--ink2);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .setrow-sub{display:block;font-size:.875rem;color:var(--ink2);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .setchev{margin-left:auto;color:var(--ink2);font-size:1.3rem;flex:0 0 auto;transition:transform .18s}
       .setgroup.open .setchev{transform:rotate(90deg)}
       .setbody{display:none;padding:2px 14px 14px;border-top:1px solid var(--line)}
@@ -274,7 +277,7 @@
       /* segmented schedule control */
       .segrow{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}
       .seg{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.55rem .8rem;min-height:2.75rem;font-weight:700;cursor:pointer;font-size:.95rem;color:var(--ink)}
-      .seg input{width:1.1rem;height:1.1rem;min-height:0}
+      .seg input{width:1.1rem;height:1.1rem;min-height:44px}
       .seg:has(input:checked){background:var(--accent-deep);color:#fff;border-color:var(--accent)}
       /* slim vision strip + sample banner */
       .visionstrip{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:linear-gradient(120deg,#e4ecdb,#fcefbe 55%,#f7e3d0);color:#46583f;border-radius:var(--radius);padding:.65rem .9rem;min-height:2.75rem;border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -299,7 +302,7 @@
       .navrow:last-child{border-bottom:none}
       .navrow:hover{background:color-mix(in srgb,var(--sage) 35%, transparent);border-color:var(--line)}
       .navrow .chev{margin-left:auto;color:var(--ink2);font-size:1.2rem;flex:0 0 auto}
-      .cbox{width:1.55rem;height:1.55rem;border-radius:50%;border:2px solid var(--ink2);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:.85rem}
+      .cbox{width:1.55rem;height:1.55rem;border-radius:50%;border:2px solid var(--ink2);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:.875rem}
       .cbox.on{background:var(--good);border-color:var(--good)}
       .calrow{display:flex;gap:.55rem;align-items:center;width:100%;padding:.45rem .1rem;border-bottom:1px dashed var(--line);min-height:2.75rem;min-width:2.75rem}
       .calrow:last-child{border-bottom:none}
@@ -311,7 +314,7 @@
       .pulse{display:flex;flex-direction:column;align-items:center;gap:.15rem;min-width:5.2rem}
       .pulse .ringwrap{position:relative;width:76px;height:76px;flex:0 0 auto}
       .pulse .ringpct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;font-family:Georgia,serif}
-      .pulse .ringlbl{font-size:.8rem;font-weight:700;color:var(--ink2)}
+      .pulse .ringlbl{font-size:.875rem;font-weight:700;color:var(--ink2)}
       .pulse .ringpct.nd{color:var(--ink2)}
       .pulse .ringnote{font-size:.875rem;color:var(--ink2)}
       .moregroup{font-size:1.05rem;margin:16px 0 2px;color:var(--ink2)}
@@ -322,7 +325,7 @@
       /* first-run setup flow + role-first picker */
       .roleopts{display:grid;gap:.45rem;margin:.3rem 0 .4rem}
       .roleopt{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;background:var(--card);cursor:pointer;margin:0}
-      .roleopt input{width:1.25rem;height:1.25rem;min-height:0;margin-top:.15rem;flex:0 0 auto}
+      .roleopt input{width:1.25rem;height:1.25rem;min-height:44px;margin-top:.15rem;flex:0 0 auto}
       .roleopt-sub{display:block;font-weight:400;font-size:.88rem;color:var(--ink2)}
       .roleopt:has(input:checked){border-color:var(--accent);background:var(--card2)}
       .choicecard{display:block;width:100%;text-align:left;padding:.8rem .9rem;margin-top:.6rem}
@@ -365,7 +368,7 @@
         .viewer select{flex:1;min-width:0;width:100%}
         .device-menu{grid-column:2;grid-row:1}
         nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-        nav.tabs button{justify-content:center;padding:8px 2px;font-size:.875rem;min-width:0;flex-wrap:wrap;border-radius:10px;overflow-wrap:anywhere}
+        nav.tabs button{justify-content:center;padding:8px 2px;font-size:.875rem;min-width:44px;flex-wrap:wrap;border-radius:10px;overflow-wrap:anywhere}
         .meal-preview{display:grid;grid-template-columns:minmax(0,1fr) auto}
         .meal-preview>.tag{grid-column:1}.meal-preview>.grow{grid-row:2;grid-column:1}.meal-preview>.chev{grid-row:1 / span 2;grid-column:2}
         .calgrid{grid-template-columns:minmax(0,1fr)}
@@ -400,8 +403,8 @@
           <select id="viewerSel" aria-label="Show"></select>
         </div>
         <details class="device-menu"><summary>Device</summary><div class="device-controls">        <span id="trialPill"></span>
-        <button id="syncBtn" type="button" class="syncbtn" title="Family sync — tap to open sync settings"><span class="syncdot off" id="syncDot"></span><span id="syncLbl" style="font-size:.85rem">Sync off</span></button>
-        <button id="pinLockBtn" type="button" style="display:none" title="Parent controls lock — tap to lock or unlock">🔒 Locked</button>
+        <button id="syncBtn" type="button" class="syncbtn" title="Family sync, tap to open sync settings"><span class="syncdot off" id="syncDot"></span><span id="syncLbl" style="font-size:.875rem">Sync off</span></button>
+        <button id="pinLockBtn" type="button" style="display:none" title="Parent controls lock, tap to lock or unlock">🔒 Locked</button>
         <button id="privacyBtn" type="button">Privacy mode</button>
         <button id="displayBtn" type="button">Display</button></div></details>
       </div>
@@ -437,17 +440,17 @@
     <div class="overlay" id="lockOverlay" style="background:radial-gradient(560px 300px at 92% -40px, rgba(197,164,109,.16), rgba(197,164,109,0) 70%),radial-gradient(640px 340px at -120px 20%, rgba(152,176,140,.12), rgba(152,176,140,0) 70%),#fdfbf7;color:#46583f">
       <div class="above" style="max-width:640px;width:100%">
         <svg width="300" height="86" viewBox="0 0 300 86" aria-hidden="true" style="max-width:78vw;height:auto"><g fill="none" stroke="#c5a46d" stroke-width="1.4" opacity=".85"><path d="M126 43 H84 l-12 -12 H34"/><path d="M126 55 H92 l-10 10 H44"/><path d="M174 43 H216 l12 -12 h38"/><path d="M174 55 H208 l10 10 h38"/></g><g fill="#c5a46d"><circle cx="30" cy="31" r="3"/><circle cx="40" cy="65" r="3"/><circle cx="270" cy="31" r="3"/><circle cx="260" cy="65" r="3"/></g><g fill="none" stroke="#98b08c" stroke-width="1.3" stroke-linecap="round"><path d="M150 49.4 V42"/><path d="M142.8 52.2 L137.6 48"/><path d="M142 57 H136"/><path d="M158 57 H164"/><path d="M150 64.4 V68.6"/></g><g fill="#c5a46d"><circle cx="150" cy="39.8" r="2.2"/><circle cx="135.8" cy="46.4" r="2"/><circle cx="133.6" cy="57" r="2"/><circle cx="166.4" cy="57" r="2"/><circle cx="150" cy="70.8" r="2"/></g><path d="M122 36 L150 12 L178 36" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round"/><path d="M131 33.5 V74 H169 V33.5" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 63.6c-5.9-4.2-8.4-7.1-8.4-10.4a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 3.3-2.5 6.2-8.4 10.4z" fill="#fbedbe" stroke="#c5a46d" stroke-width="2" stroke-linejoin="round"/></svg>
-        <div class="tiny" style="letter-spacing:.18em;text-transform:uppercase;color:#4e6b43;font-weight:800">MotherBoard · Founders Edition</div>
-        <div style="font-family:Georgia,serif;font-style:italic;color:#4e6b43;margin-top:6px">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</div>
+        <div class="tiny" style="letter-spacing:.18em;text-transform:uppercase;color:#46583f;font-weight:800">MotherBoard · Founders Edition</div>
+        <div style="font-family:Georgia,serif;font-style:italic;color:#46583f;margin-top:6px">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</div>
         <div id="lockVision" style="min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:.4rem;margin:14px 0"></div>
         <h2 style="font-size:1.7rem">Your free trial has ended</h2>
-        <p style="color:#4c5c4c">Your family's board is <strong>safe and never deleted</strong> — every chore, routine, recipe and vision card is still here, waiting for you. Unlock once and it is yours for good.</p>
+        <p style="color:#4c5c4c">Your family's board is <strong>safe and never deleted</strong>, every chore, routine, recipe and vision card is still here, waiting for you. Unlock once and it is yours for good.</p>
         <div class="row" style="justify-content:center;margin:14px 0">
-          <div style="background:#fffefa;border:2px solid #c5a46d;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px rgba(101,90,40,.1)"><div class="tiny" style="color:#4e6b43;font-weight:800">FOUNDING LAUNCH</div><div style="font-size:1.8rem;font-weight:900">$23</div><div class="tiny">one-time</div></div>
+          <div style="background:#fffefa;border:2px solid #c5a46d;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px rgba(101,90,40,.1)"><div class="tiny" style="color:#46583f;font-weight:800">FOUNDING LAUNCH</div><div style="font-size:1.8rem;font-weight:900">$23</div><div class="tiny">one-time</div></div>
           <div style="background:#fffefa;border:1px solid #e6dcc2;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px rgba(101,90,40,.08)"><div class="tiny" style="font-weight:800">REGULAR</div><div style="font-size:1.8rem;font-weight:900">$38</div><div class="tiny">one-time</div></div>
         </div>
         <div id="lockPayBtns" class="row" style="justify-content:center"></div>
-        <label style="color:#4e6b43;text-align:left">Unlock code from the seller</label>
+        <label style="color:#46583f;text-align:left">Unlock code from the seller</label>
         <div class="row">
           <input id="lockCode" class="grow" placeholder="Enter your unlock code" autocomplete="off" style="background:#fffefa;color:#46583f;border-color:#e6dcc2" />
           <button class="primary" id="lockUnlockBtn" type="button">Unlock</button>
@@ -669,7 +672,7 @@
       b.style.display='';
       b.textContent=pinUnlocked?'🔓 Unlocked':'🔒 Locked';
       b.setAttribute('aria-pressed',pinUnlocked?'true':'false');
-      b.title=pinUnlocked?'Parent controls are unlocked for this session — tap to lock them again':'Parent controls are locked — tap to enter the PIN';
+      b.title=pinUnlocked?'Parent controls are unlocked for this session, tap to lock them again':'Parent controls are locked, tap to enter the PIN';
     }
     function lockPinNow(){
       pinUnlocked=false; updatePinLockBtn();
@@ -693,7 +696,7 @@
       const closeThis=()=>{ stopWait(); pinDialogOpen=false; closeDlg(); };
       const waitLeft=()=>Math.max(0,Math.ceil((pinWaitUntil-Date.now())/1000));
       openDlg(dlgHead('Parent PIN')+
-        '<p class="muted" style="margin:.2rem 0 0">Enter the 4-digit parent PIN. One good entry unlocks parent actions for the rest of this session — until the page reloads or you tap the lock in the header.</p>'+
+        '<p class="muted" style="margin:.2rem 0 0">Enter the 4-digit parent PIN. One good entry unlocks parent actions for the rest of this session, until the page reloads or you tap the lock in the header.</p>'+
         '<div class="pindots" aria-hidden="true"><span class="pindot"></span><span class="pindot"></span><span class="pindot"></span><span class="pindot"></span></div>'+
         '<p id="pinErr" class="err" style="min-height:1.25em;text-align:center;margin:.3rem 0 0"></p>'+
         '<p id="pinWait" class="muted" style="text-align:center;margin:.2rem 0 0"></p>'+
@@ -707,7 +710,7 @@
         const w=waitLeft();
         const waitEl=$('#pinWait'), errEl=$('#pinErr');
         $$('#dlgBody [data-pin-d]').forEach(b=>{ b.disabled=w>0; });
-        if(w>0){ if(waitEl) waitEl.textContent='Too many tries — please wait '+w+' second'+(w===1?'':'s')+' and try again.'; }
+        if(w>0){ if(waitEl) waitEl.textContent='Too many tries, please wait '+w+' second'+(w===1?'':'s')+' and try again.'; }
         else if(waitEl) waitEl.textContent='';
         if(w>0&&errEl&&!errEl.textContent) errEl.textContent='That PIN didn\u2019t match.';
       };
@@ -730,7 +733,7 @@
             if(errEl) errEl.textContent='That PIN didn\u2019t match. Too many tries in a row, so there\u2019s a short wait before the next try.';
             startWaitPaint();
           }else{
-            if(errEl) errEl.textContent='That PIN didn\u2019t match — try again.';
+            if(errEl) errEl.textContent='That PIN didn\u2019t match, try again.';
             paint();
           }
         }
@@ -753,7 +756,7 @@
     function openPinSetDialog(){
       const changing=isPinSet();
       openDlg(dlgHead(changing?'Change parent PIN':'Set a parent PIN')+
-        '<p class="muted" style="margin:.2rem 0 0">Choose a 4-digit PIN and enter it twice. It is stored only as a scrambled code — the board never keeps the PIN itself.</p>'+
+        '<p class="muted" style="margin:.2rem 0 0">Choose a 4-digit PIN and enter it twice. It is stored only as a scrambled code, the board never keeps the PIN itself.</p>'+
         '<label for="pinNew1">New PIN (4 digits)</label><input id="pinNew1" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••">'+
         '<label for="pinNew2">Enter it again</label><input id="pinNew2" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••">'+
         '<p id="pinSetErr" class="err" style="min-height:1.25em"></p>'+
@@ -764,7 +767,7 @@
         const a=($('#pinNew1').value||'').trim(), b=($('#pinNew2').value||'').trim();
         const err=$('#pinSetErr');
         if(!/^\d{4}$/.test(a)){ if(err)err.textContent='The PIN needs to be exactly 4 digits.'; return; }
-        if(a!==b){ if(err)err.textContent='The two entries didn\u2019t match — try again.'; return; }
+        if(a!==b){ if(err)err.textContent='The two entries didn\u2019t match, try again.'; return; }
         const salt='wbfe-pin::'+uid()+uid();
         DB.settings.pinSalt=salt;
         DB.settings.pinDigest=await pinDigestFor(a,salt);
@@ -784,7 +787,7 @@
         DB.settings.pinSalt=''; DB.settings.pinDigest='';
         pinUnlocked=false; pinFailCount=0; pinWaitUntil=0;
         save(); updatePinLockBtn(); render();
-        celebrate('PIN removed','Parent controls are open again — anyone using this board can open Settings and adjust coins.','🔓');
+        celebrate('PIN removed','Parent controls are open again, anyone using this board can open Settings and adjust coins.','🔓');
       });
     }
     /* =============== celebration =============== */
@@ -839,8 +842,8 @@
       paint(); clearInterval(lockVisTimer); lockVisTimer=setInterval(paint,5000);
       const pay=$('#lockPayBtns');
       if(DB.license.paymentLink){
-        pay.innerHTML='<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button class="primary" type="button">Pay $23 — founding launch (one-time)</button></a>'+
-                      '<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button type="button" style="background:#fffefa;color:#46583f;border-color:#cbbd93">Pay $38 — regular (one-time)</button></a>';
+        pay.innerHTML='<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button class="primary" type="button">Pay $23, founding launch (one-time)</button></a>'+
+                      '<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button type="button" style="background:#fffefa;color:#46583f;border-color:#cbbd93">Pay $38, regular (one-time)</button></a>';
       }else{
         pay.innerHTML='<button type="button" disabled style="background:transparent;color:#68755f;border-color:#cbbd93">Ask the seller for the payment link</button>';
       }
@@ -852,8 +855,8 @@
     }
     $('#lockUnlockBtn').addEventListener('click',async()=>{
       const tier=await tryUnlock($('#lockCode').value);
-      if(tier){ DB.license.unlocked=true; DB.license.tier=tier; save(); hideLock(); renderTrialPill(); celebrate('Welcome to the family board!','Unlocked for good — one payment, yours forever.','🔓'); render(); }
-      else $('#lockErr').textContent='Hmm, that code didn\u2019t match. Check for typos and try again — your board is safe either way.';
+      if(tier){ DB.license.unlocked=true; DB.license.tier=tier; save(); hideLock(); renderTrialPill(); celebrate('Welcome to the family board!','Unlocked for good, one payment, yours forever.','🔓'); render(); }
+      else $('#lockErr').textContent='Hmm, that code didn\u2019t match. Check for typos and try again, your board is safe either way.';
     });
     $('#lockExport').addEventListener('click',()=>exportJSON());
 
@@ -918,8 +921,8 @@
     const CONFLICT_NOTICE='Another device saved a newer board, so this device loaded that version. Your unsaved changes were kept as a backup.';
     function conflictBackupsHTML(){
       const arr=loadConflictBackups();
-      if(!arr.length) return '<p class="muted">None right now. If another device saves a newer board while this device still has unsaved changes, those changes are kept here as a backup before the newer board loads — the three most recent are kept.</p>';
-      return arr.map((b,i)=>'<div class="litem"><span class="grow">Backup from '+esc(fmtSyncTime(b.at))+' — this device\u2019s board just before a newer board from another device loaded</span><button type="button" class="small" data-cb-restore="'+i+'">Restore</button></div>').join('');
+      if(!arr.length) return '<p class="muted">None right now. If another device saves a newer board while this device still has unsaved changes, those changes are kept here as a backup before the newer board loads, the three most recent are kept.</p>';
+      return arr.map((b,i)=>'<div class="litem"><span class="grow">Backup from '+esc(fmtSyncTime(b.at))+', this device\u2019s board just before a newer board from another device loaded</span><button type="button" class="small" data-cb-restore="'+i+'">Restore</button></div>').join('');
     }
     function syncOn(){ return !!(syncCfg&&syncCfg.code); }
     function syncState(){ if(!syncOn()) return 'off'; return (syncBusy||(syncCfg&&syncCfg.pending))?'pending':'synced'; }
@@ -945,8 +948,8 @@
       const el=$('#syncStatusLine');
       if(el&&syncOn()){
         el.innerHTML=(syncState()==='pending'
-          ? '<span style="color:var(--gold);font-weight:800">● Sync pending</span> — your latest changes are saved on this device and will be sent at the next successful sync.'
-          : '<span style="color:var(--good);font-weight:800">● Synced</span> — this device matches the family board as of the last sync.')+
+          ? '<span style="color:var(--gold);font-weight:800">● Sync pending</span>, your latest changes are saved on this device and will be sent at the next successful sync.'
+          : '<span style="color:var(--good);font-weight:800">● Synced</span>, this device matches the family board as of the last sync.')+
           '<br>Last synced: '+esc(fmtSyncTime(syncCfg.lastSyncedAt))+' · Version '+syncCfg.version;
       }
     }
@@ -1225,9 +1228,9 @@
       });
       DB.routines.filter(r=>r.person===p.id&&!r.paused&&routineDue(r,T)).forEach(r=>{
         const log=r.log[T]||[]; const done=r.steps.length>0&&r.steps.every((_,i)=>log[i]);
-        items.push({kind:'routine',icon:'🔁',text:r.name+' — '+log.filter(Boolean).length+'/'+r.steps.length+' steps',done,id:r.id});
+        items.push({kind:'routine',icon:'🔁',text:r.name+', '+log.filter(Boolean).length+'/'+r.steps.length+' steps',done,id:r.id});
       });
-      DB.meds.filter(m=>m.person===p.id&&medDueOn(m,T)).forEach(m=>items.push({kind:'med',icon:'💊',text:m.name+' — '+m.dose,done:!!m.log[T],med:m}));
+      DB.meds.filter(m=>m.person===p.id&&medDueOn(m,T)).forEach(m=>items.push({kind:'med',icon:'💊',text:m.name+', '+m.dose,done:!!m.log[T],med:m}));
       return items;
     }
     function routineDue(r,ds){
@@ -1322,7 +1325,7 @@
       return dlgHead('Set up my family')+
         '<div class="row" style="margin:.1rem 0 .45rem"><span class="tag">Step '+step+' of 4</span><span class="muted">'+names[step-1]+'</span></div>'+
         '<div class="bar" style="margin-bottom:.4rem"><i style="width:'+(step*25)+'%"></i></div>'+
-        '<p class="tiny">You can close this at any time — your progress is kept, and the sample board stays as it is until you finish.</p>';
+        '<p class="tiny">You can close this at any time, your progress is kept, and the sample board stays as it is until you finish.</p>';
     }
     function renderSetupStep(){
       const f=setupFlow; if(!f)return;
@@ -1340,13 +1343,13 @@
       if(f.step===2){
         const nextColor=MEMBER_COLORS[f.members.length%MEMBER_COLORS.length];
         openDlg(setupHead(2)+
-          '<p class="muted" style="margin:.2rem 0">Add your people one at a time. <strong>Role first</strong> — it decides what each person sees and can do.</p>'+
+          '<p class="muted" style="margin:.2rem 0">Add your people one at a time. <strong>Role first</strong>, it decides what each person sees and can do.</p>'+
           '<label>Role</label>'+rolePickerHTML('suRole','adult')+
           '<label>Name</label><input id="suPName" placeholder="Their name">'+
           '<label>Colour</label><input id="suPColor" type="color" value="'+nextColor+'" style="padding:.2rem">'+
           '<p id="suPErr" class="err"></p>'+
           '<div class="row"><button type="button" class="primary" id="suPAdd">Add person</button></div>'+
-          (f.members.length?'<h3 style="margin:.8rem 0 .2rem">Your family so far</h3>'+f.members.map((m,i)=>'<div class="litem"><span class="dot" style="background:'+m.color+'"></span><span class="grow"><strong>'+esc(m.name)+'</strong> <span class="tag">'+roleLabel(m.roleKey)+'</span></span><button type="button" class="small danger" data-su-del="'+i+'">Remove</button></div>').join(''):'<p class="muted">Nobody added yet — add at least one person to make the board yours.</p>')+
+          (f.members.length?'<h3 style="margin:.8rem 0 .2rem">Your family so far</h3>'+f.members.map((m,i)=>'<div class="litem"><span class="dot" style="background:'+m.color+'"></span><span class="grow"><strong>'+esc(m.name)+'</strong> <span class="tag">'+roleLabel(m.roleKey)+'</span></span><button type="button" class="small danger" data-su-del="'+i+'">Remove</button></div>').join(''):'<p class="muted">Nobody added yet, add at least one person to make the board yours.</p>')+
           '<div class="row" style="margin-top:12px"><button type="button" id="suBack">‹ Back</button><button type="button" class="primary grow" id="suNext">Continue ›</button></div>');
         const addFromForm=()=>{
           const name=$('#suPName').value.trim();
@@ -1362,7 +1365,7 @@
       }
       if(f.step===3){
         openDlg(setupHead(3)+
-          '<p class="muted" style="margin:.2rem 0">Five starter chores, ready to go. Untick any you don\u2019t want — the rest land on your board <strong>unassigned</strong> and earn <strong>no coins</strong>, so you can hand them out in Chores whenever you\u2019re ready.</p>'+
+          '<p class="muted" style="margin:.2rem 0">Five starter chores, ready to go. Untick any you don\u2019t want, the rest land on your board <strong>unassigned</strong> and earn <strong>no coins</strong>, so you can hand them out in Chores whenever you\u2019re ready.</p>'+
           STARTER_CHORES.map((t,i)=>'<label class="inline"><input type="checkbox" class="suChore" data-i="'+i+'"'+(f.chores[i]?' checked':'')+'> '+t+'</label>').join('')+
           '<div class="row" style="margin-top:12px"><button type="button" id="suBack">‹ Back</button><button type="button" class="primary grow" id="suNext">Continue ›</button></div>');
         const capture=()=>{ $$('#dlgBody .suChore').forEach(c=>{ f.chores[+c.dataset.i]=c.checked; }); };
@@ -1402,7 +1405,7 @@
       save();   /* one save — with sync on, the finished setup pushes like any other save */
       closeDlg(); view='board'; render(); window.scrollTo({top:0});
       if(DB.settings.zip){ wxCache=null; loadWeather(); }
-      celebrate('Welcome to your board!','Your family is set up — this board is yours now.','🏠');
+      celebrate('Welcome to your board!','Your family is set up, this board is yours now.','🏠');
     }
 
     /* =============== chore form helpers =============== */
@@ -1420,9 +1423,9 @@
           let next=''; for(let i=0;i<8;i++){ const ds=addDays(todayStr(),i); if(days.includes(parseD(ds).getDay())){ next=ds; break; } }
           return 'Repeats weekly '+sortedDayNames(days).join(', ')+(next?' · next: '+fmtDate(next):'');
         }
-        return 'Repeats weekly — pick at least one weekday';
+        return 'Repeats weekly, pick at least one weekday';
       }
-      if(type==='onedate') return dateVal?('One date · '+fmtDate(dateVal)):'One date — pick a date';
+      if(type==='onedate') return dateVal?('One date · '+fmtDate(dateVal)):'One date, pick a date';
       if(type==='nodue') return 'No due date';
       return 'Every day';
     }
@@ -1471,7 +1474,7 @@
     }
     function choreSummaryText(prefix,sched,whoIds,coins){
       const names=(whoIds||[]).map(pid=>{const p=person(pid);return p?(p.nickname||p.name):'';}).filter(Boolean);
-      const who=names.length?('For '+names.join(', ')):'For — pick who does it';
+      const who=names.length?('For '+names.join(', ')):'For, pick who does it';
       const s=sched||readSchedule(prefix);
       return who+' · '+schedulePhrase(s.type,s.days,s.date)+' · '+(coins==null?0:coins)+' coins';
     }
@@ -1536,7 +1539,7 @@
       const app=$('#app');
       if(view==='settings'&&pinRequired()){
         app.innerHTML='<h1 class="secttl">Settings</h1><p class="sub">Settings is a parent control, so it asks for the household PIN first.</p>'+
-          '<div class="card" style="margin-top:14px"><h2>🔒 Parent PIN needed</h2><p class="muted">Enter the PIN to open Settings. Viewing the board, ticking chores, routines, meals and lists all stay open — no PIN needed for those.</p>'+
+          '<div class="card" style="margin-top:14px"><h2>🔒 Parent PIN needed</h2><p class="muted">Enter the PIN to open Settings. Viewing the board, ticking chores, routines, meals and lists all stay open, no PIN needed for those.</p>'+
           '<button type="button" class="primary" id="settingsUnlockBtn">Enter PIN</button></div>';
         const ub=$('#settingsUnlockBtn'); if(ub) ub.addEventListener('click',()=>openPinDialog(()=>render()));
         openPinDialog(()=>render());
@@ -1564,19 +1567,19 @@
       let h='';
       if(DB.settings.householdName) h+='<div style="font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--accent2);margin-top:16px">'+esc(DB.settings.householdName)+'</div>';
       h+='<h1 class="secttl"'+(DB.settings.householdName?' style="margin-top:2px"':'')+'>'+fmtDateLong(T)+'</h1>';
-      if(licenseState()==='trial'&&trialDaysLeft()<=2) h+='<div class="banner-trial" style="margin-bottom:12px">Your free trial has '+trialDaysLeft()+' day'+(trialDaysLeft()===1?'':'s')+' left. Unlock any time in Settings — one payment, yours for good.</div>';
-      if(isSabbath()) h+='<div class="banner-sabbath" style="margin-bottom:12px">🕯️ <strong>Sabbath rest</strong> — from Friday sundown to Saturday sundown this house rests. Light the candles, put the work down, and enjoy each other.</div>';
+      if(licenseState()==='trial'&&trialDaysLeft()<=2) h+='<div class="banner-trial" style="margin-bottom:12px">Your free trial has '+trialDaysLeft()+' day'+(trialDaysLeft()===1?'':'s')+' left. Unlock any time in Settings, one payment, yours for good.</div>';
+      if(isSabbath()) h+='<div class="banner-sabbath" style="margin-bottom:12px">🕯️ <strong>Sabbath rest</strong>, from Friday sundown to Saturday sundown this house rests. Light the candles, put the work down, and enjoy each other.</div>';
       /* Get started checklist — built now, shown below the concept grid; optional steps do not block completion */
       const gsSteps=setupSteps(), gsDone=gsSteps.filter(s=>s.done).length;
       const gsReq=setupRequiredCounts(), gsComplete=gsReq.done>=gsReq.total;
       let getStartedHTML='';
       if(!gsComplete&&!setupDismissed){
         getStartedHTML='<div class="card" style="margin-top:14px"><div class="row"><h2 class="grow" style="margin:0">Get started</h2><span class="tag">'+gsDone+' of '+gsSteps.length+'</span><button type="button" class="small" id="setupDismiss">Dismiss</button></div>'+
-          '<p class="muted" style="margin:.35rem 0 .2rem">A few things make this board feel like yours — each step ticks itself off as you go. Tap one to jump straight there.</p>'+
+          '<p class="muted" style="margin:.35rem 0 .2rem">A few things make this board feel like yours, each step ticks itself off as you go. Tap one to jump straight there.</p>'+
           gsSteps.map(s=>'<button type="button" class="titem '+(s.done?'done':'')+'" data-setup-go="'+s.key+'"><span class="box">'+(s.done?'✓':'')+'</span><span class="tt grow" style="text-align:left">'+s.label+'</span>'+(s.optional?'<span class="tag">Optional</span>':'')+(s.done?'':'<span style="color:var(--ink2);font-size:1.2rem">›</span>')+'</button>').join('')+
           '</div>';
       }else{
-        getStartedHTML='<div style="margin-top:14px"><button type="button" class="small" id="setupChip" style="border-radius:999px">'+(gsComplete?'✓ Setup complete · '+gsReq.done+' of '+gsReq.total+' required steps':'Setup · '+gsDone+' of '+gsSteps.length+' — tap to keep going')+'</button></div>';
+        getStartedHTML='<div style="margin-top:14px"><button type="button" class="small" id="setupChip" style="border-radius:999px">'+(gsComplete?'✓ Setup complete · '+gsReq.done+' of '+gsReq.total+' required steps':'Setup · '+gsDone+' of '+gsSteps.length+', tap to keep going')+'</button></div>';
       }
       if(isUntouchedDemo()){
         h+='<div class="samplebanner"><span class="grow">You are looking at a sample family</span><button type="button" class="primary small" id="sampleSetupBtn">Set up my family</button></div>';
@@ -1621,12 +1624,12 @@
            what it holds (framing line, invitation, Our Goals button) */
         const previewText=value=>{const text=String(value||'');return esc(text.length>180?text.slice(0,180)+'…':text);};
         const visionFull=!!(V.mission&&V.statement&&vc);
-        h+='<div class="visionbanner bcard-vision'+(visionFull?'':' visionfit')+'"><h2>Family Vision</h2>'+
+        h+='<div class="visionbanner bcard-vision'+(visionFull?'':' visionfit')+'"><h2>Family Vision</h2><p class="muted">Whole family</p>'+
           '<div class="frame" style="margin-top:.35rem">'+previewText(V.framing)+'</div>'+
           '<p class="vision-mission">'+previewText(V.mission||'Write your family mission…')+'</p>'+
           (V.statement?'<p style="margin:.2rem 0;opacity:.95">'+previewText(V.statement)+'</p>':'')+
-          (V.values.length?'<div class="row" style="margin-top:8px">'+V.values.slice(0,3).map(v=>'<span class="tag" style="background:rgba(255,254,250,.75);color:#4e6b43;border-color:rgba(168,132,47,.35);text-transform:none;letter-spacing:0;font-size:.85rem">'+previewText(v)+'</span>').join('')+'</div>':'')+
-          (vc?'<div style="margin-top:14px;border-top:1px solid rgba(168,132,47,.35);padding-top:10px"><div class="tiny" style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)">On the board</div><h3 style="font-size:1.12rem;margin:.15rem 0">'+previewText(vc.title)+'</h3><div style="opacity:.92">'+previewText(vc.caption)+'</div>'+(vc.progress!=null&&vc.progress!==''?'<div class="bar" style="background:rgba(70,88,63,.18);margin-top:6px"><i style="width:'+vc.progress+'%;background:#63924e"></i></div><div class="tiny" style="color:#4e6b43">'+vc.progress+'% of the way</div>':'')+'</div>':'')+
+          (V.values.length?'<div class="row" style="margin-top:8px">'+V.values.slice(0,3).map(v=>'<span class="tag" style="background:rgba(255,254,250,.75);color:#46583f;border-color:rgba(168,132,47,.35);text-transform:none;letter-spacing:0;font-size:.875rem">'+previewText(v)+'</span>').join('')+'</div>':'')+
+          (vc?'<div style="margin-top:14px;border-top:1px solid rgba(168,132,47,.35);padding-top:10px"><div class="tiny" style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)">On the board</div><h3 style="font-size:1.12rem;margin:.15rem 0">'+previewText(vc.title)+'</h3><div style="opacity:.92">'+previewText(vc.caption)+'</div>'+(vc.progress!=null&&vc.progress!==''?'<div class="bar" style="background:rgba(70,88,63,.18);margin-top:6px"><i style="width:'+vc.progress+'%;background:#63924e"></i></div><div class="tiny" style="color:#46583f">'+vc.progress+'% of the way</div>':'')+'</div>':'')+
           '<div style="margin-top:14px"><button type="button" data-goto="vision" style="background:#fffefa;color:#46583f;border-color:#c5a46d;border-radius:999px;padding:.5rem 1.1rem;font-weight:800">View full vision and goals ›</button></div></div>';
       }
       /* 2 · Daily Routines — today's routines with round checkboxes */
@@ -1636,7 +1639,7 @@
       if(!visRoutines.length) h+='<p class="muted" style="margin:.3rem 0">'+(!DB.routines.length?'Create your first routine to get started.':!DB.routines.some(r=>visIds.has(r.person))?'No routines assigned to the selected person.':'No routines due today. Enjoy the clear day.')+'</p>'+(!DB.routines.length?'<button type="button" data-goto="routines">Create a routine</button>':'');
       visRoutines.slice(0,3).forEach(x=>{
         const p=person(x.r.person);
-        h+='<button type="button" class="navrow" data-routine-open="'+x.r.id+'"><span class="cbox'+(x.complete?' on':'')+'">'+(x.complete?'✓':'')+'</span><span class="grow" style="text-align:left">'+esc(x.r.name)+' <span class="muted" style="font-size:.85rem;font-weight:400">· '+(p?esc(p.nickname||p.name)+' · ':'')+x.doneSteps+' of '+x.totalSteps+' steps</span></span><span class="chev" aria-hidden="true">›</span></button>';
+        h+='<button type="button" class="navrow" data-routine-open="'+x.r.id+'"><span class="cbox'+(x.complete?' on':'')+'">'+(x.complete?'✓':'')+'</span><span class="grow" style="text-align:left">'+esc(x.r.name)+' <span class="muted" style="font-size:.875rem;font-weight:400">· '+(p?esc(p.nickname||p.name)+' · ':'')+x.doneSteps+' of '+x.totalSteps+' steps</span></span><span class="chev" aria-hidden="true">›</span></button>';
       });
       h+='<div style="margin-top:.5rem"><button type="button" class="small" data-goto="routines">View all routines ('+visRoutines.length+')</button></div></div>';
       /* 3 · Responsibilities — one progress row per person, from today's chores */
@@ -1653,15 +1656,15 @@
       });
       if(cards.duties){
         const dt=dutiesToday();
-        if(dt.length) h+='<h3 style="margin-top:.7rem">On duty today</h3>'+dt.slice(0,3).map(d=>{const p=person(d.person);return '<div class="personrow">'+(p?avatarHTML(p,'sm'):'')+'<div><strong>'+esc(d.name)+'</strong><div class="muted">'+(p?esc(p.nickname||p.name):'')+'</div></div></div>';}).join('');
+        if(dt.length) h+='<h3 style="margin-top:.7rem">On duty today</h3><p class="muted">Whole family</p>'+dt.slice(0,3).map(d=>{const p=person(d.person);return '<div class="personrow">'+(p?avatarHTML(p,'sm'):'')+'<div><strong>'+esc(d.name)+'</strong><div class="muted">'+(p?esc(p.nickname||p.name):'')+'</div></div></div>';}).join('');
         if(dt.length>3) h+='<div class="card-actions"><button type="button" class="small" data-goto="care">View all duties ('+dt.length+')</button></div>';
       }
       h+='<div class="card-actions"><button type="button" class="small" data-goto="chores">View all responsibilities ('+respPeople.length+' people)</button></div></div>';
       /* 4 · Meals — today's breakfast, lunch and dinner */
-      h+='<div class="card"><h2>Meals</h2>';
+      h+='<div class="card"><h2>Meals</h2><p class="muted">Whole family</p>';
       SLOTS.forEach(([slot,label])=>{
         const m=mealAt(T,slot), cp=m.cook?person(m.cook):null;
-        h+='<button type="button" class="navrow meal-preview" data-goto="meals"><span class="tag" style="flex:0 0 5.4rem;text-align:center">'+label+'</span><span class="grow" style="text-align:left">'+(m.name?esc(m.name):'<span class="muted">Not planned yet</span>')+(cp?' <span class="muted" style="font-size:.85rem;font-weight:400">· '+esc(cp.nickname||cp.name)+' is cooking</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
+        h+='<button type="button" class="navrow meal-preview" data-goto="meals"><span class="tag" style="flex:0 0 5.4rem;text-align:center">'+label+'</span><span class="grow" style="text-align:left">'+(m.name?esc(m.name):'<span class="muted">Not planned yet</span>')+(cp?' <span class="muted" style="font-size:.875rem;font-weight:400">· '+esc(cp.nickname||cp.name)+' is cooking</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
       });
       h+='</div>';
       /* 5 · Calendar — this week, a coloured dot and day label per event */
@@ -1683,13 +1686,13 @@
       }
       h+='<div class="card-actions"><button type="button" class="small" data-goto="calendar">'+(wkRows.length>4?'View all '+wkRows.length+' events':'Open calendar')+'</button></div></div>';
       /* 6 · Faith — the daily verse, the Sabbath state, and the family's faith rows */
-      h+='<div class="card"><h2>Faith</h2>'+
+      h+='<div class="card"><h2>Faith</h2><p class="muted">Whole family</p>'+
         '<div class="tiny" style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2)">Daily Scripture</div>'+
         '<p style="font-family:Georgia,serif;font-style:italic;margin:.25rem 0 .1rem">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo;</p>'+
         '<p class="tiny" style="margin:0 0 .3rem">Proverbs 31:27</p>'+
         '<div class="litem"><span class="grow">'+(isSabbath()?'Sabbath rest is on now. Candles lit, work down, enjoy each other.':'Sabbath rest begins Friday at sundown.')+'</span></div>'+
         '<button type="button" class="navrow" data-goto="lists"><span class="grow" style="text-align:left">Prayer List</span><span class="chev" aria-hidden="true">›</span></button>'+
-        '<button type="button" class="navrow" data-goto="vision"><span class="grow" style="text-align:left">Family Devotional'+(DB.vision.framing?'<span class="muted" style="display:block;font-size:.85rem;font-weight:400">'+esc(DB.vision.framing.length>180?DB.vision.framing.slice(0,180)+'…':DB.vision.framing)+'</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>'+
+        '<button type="button" class="navrow" data-goto="vision"><span class="grow" style="text-align:left">Family Devotional'+(DB.vision.framing?'<span class="muted" style="display:block;font-size:.875rem;font-weight:400">'+esc(DB.vision.framing.length>180?DB.vision.framing.slice(0,180)+'…':DB.vision.framing)+'</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>'+
         '</div>';
       /* 7 · Family Sync — this week's focus, read off the board's own activity */
       const weekAgo=addDays(T,-6);
@@ -1699,35 +1702,35 @@
         {label:'Plan the week',done:DB.events.some(e=>e.date>=T&&e.date<=wkEnd),goto:'calendar'},
         {label:'Assign responsibilities',done:DB.chores.length>0||DB.duties.length>0,goto:'chores'}
       ];
-      h+='<div class="card"><h2>Family Sync</h2><p class="muted">Review goals, celebrate wins, and plan together this week.</p>'+focusRows.map(r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Activity recorded':'Ready to discuss')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
+      h+='<div class="card"><h2>Family Sync</h2><p class="muted">Whole family</p><p class="muted">Review goals, celebrate wins, and plan together this week.</p>'+focusRows.map(r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Activity recorded':'Ready to discuss')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
       /* 8 · Family Pulse — three rings from today's own numbers; a ring
          with nothing due and nothing recorded shows a muted no-data state */
       const pulseVals=[respPct,goalsPct,routinePct].filter(v=>v!=null);
       const pulseAvg=pulseVals.length?Math.round(pulseVals.reduce((a,b)=>a+b,0)/pulseVals.length):null;
       const pulseStatus=pulseAvg==null?'No data yet':(pulseAvg>=70?'On Track':(pulseAvg>=40?'Making progress':'Just getting started'));
       const ring=(pct,color,label)=>{
-        if(pct==null) return '<div class="pulse"><div class="ringwrap"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="var(--ink2)" stroke-width="9" opacity=".22"/></svg><span class="ringpct nd">&ndash;</span></div><span class="ringlbl">'+label+'</span><span class="ringnote">'+(label==='Goals'?'No goals recorded':label==='Routines'?'No routine steps due today':'No responsibilities due today')+'</span></div>';
+        if(pct==null) return '<div class="pulse"><div class="ringwrap"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="var(--ink2)" stroke-width="9" opacity=".22"/></svg><span class="ringpct nd">&ndash;</span></div><span class="ringlbl">'+label+'</span><span class="ringnote">'+'No data today'+'</span></div>';
         const C=188.5, off=(C*(1-Math.max(0,Math.min(100,pct))/100)).toFixed(1);
         return '<div class="pulse"><div class="ringwrap"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="9" opacity=".18"/><circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 38 38)"/></svg><span class="ringpct">'+pct+'%</span></div><span class="ringlbl">'+label+'</span></div>';
       };
       const pulseNote=pulseAvg==null?'Nothing due or recorded yet today. The rings fill in as the day takes shape.':((respTotal?respDone+' of '+respTotal+' responsibilities done today':'No responsibilities due today')+(stepsTotal?' · '+(stepsTotal-stepsDone)+' routine steps to go':''));
       h+='<div class="card bcard-pulse"><h2>Family Pulse</h2><p class="muted">Whole family. Responsibilities and routines are for today; goals show cumulative progress.</p><div class="pulses">'+
         ring(respPct,'#63924e','Responsibilities')+ring(goalsPct,'#a8842f','Goals')+ring(routinePct,'#5b84ad','Routines')+
-        '</div><div class="row" style="margin-top:.55rem"><span class="tag" style="font-size:.85rem">'+(pulseAvg!=null&&pulseAvg>=70?'✓ ':'')+pulseStatus+'</span><span class="muted">'+pulseNote+'</span></div></div>';
+        '</div><div class="row" style="margin-top:.55rem"><span class="tag" style="font-size:.875rem">'+(pulseAvg!=null&&pulseAvg>=70?'✓ ':'')+pulseStatus+'</span><span class="muted">'+pulseNote+'</span></div></div>';
       h+='</div>'; /* end concept grid */
       /* Use soon lists — surfaced only when an item is due within 3 days or overdue */
       DB.lists.filter(l=>l.template==='usesoon'&&!l.priv).forEach(l=>{
         const urg=useSoonUrgentItems(l,T);
         if(!urg.length) return;
-        h+='<div class="card" style="margin-top:14px"><div class="row"><h2 class="grow" style="margin:0">'+esc(l.name)+'</h2><span class="tag warn">Use soon</span></div>'+
+        h+='<div class="card" style="margin-top:14px"><div class="row"><h2 class="grow" style="margin:0">'+esc(l.name)+'</h2><span class="tag warn">Use soon</span></div><p class="muted">Whole family</p>'+
           urg.slice(0,5).map(i=>{const st=useSoonStatus(i.useBy,T); return '<div class="litem"><span class="grow">'+esc(i.text)+'</span><span class="tag warn">'+esc(st.label)+' · '+esc(fmtDate(i.useBy))+'</span></div>';}).join('')+'</div>';
       });
       const lowMeds=DB.meds.filter(m=>medIsLow(m));
-      if(lowMeds.length) h+='<section class="card" style="margin-top:14px"><h2>Medication reminders</h2>'+lowMeds.map(m=>'<p class="muted">'+esc(m.name)+' for '+esc((person(m.person)||{}).name||'family member')+': running low, reorder soon.</p>').join('')+'<button type="button" data-goto="medicine">Open medications</button></section>';
+      if(lowMeds.length) h+='<section class="card" style="margin-top:14px"><h2>Medication reminders</h2><p class="muted">Whole family</p>'+lowMeds.map(m=>'<p class="muted">'+esc(m.name)+' for '+esc((person(m.person)||{}).name||'family member')+': running low, reorder soon.</p>').join('')+'<button type="button" data-goto="medicine">Open medications</button></section>';
       h+=getStartedHTML;
       /* Feelings check-in — evenings only (from 5 PM); always available in Habits */
       if(cards.feelings&&new Date().getHours()>=17){
-        h+='<div class="card" style="margin-top:14px"><h2>Evening feelings check-in</h2><p class="muted">Kids: tap the face that matches how today felt. It goes in your own history, in Habits.</p>';
+        h+='<div class="card" style="margin-top:14px"><h2>Evening feelings check-in</h2><p class="muted">Whole family</p><p class="muted">Kids: tap the face that matches how today felt. It goes in your own history, in Habits.</p>';
         DB.people.filter(p=>p.role==='child').forEach(p=>{
           const f=DB.feelings.find(x=>x.person===p.id&&x.date===T);
           h+='<div class="row" style="margin:.4rem 0">'+avatarHTML(p,'sm')+'<strong class="grow" style="flex:1 1 6rem">'+esc(p.nickname||p.name)+'</strong>'+
@@ -1737,12 +1740,12 @@
       }
       /* Handover — only when it has items */
       if(cards.handover&&DB.handover.length){
-        h+='<div class="card" style="margin-top:14px"><h2>Two-homes handover list</h2><p class="muted">What travels to '+esc(DB.settings.handoverHome||'the other home')+' — check things off as they go in the bag.</p>'+
+        h+='<div class="card" style="margin-top:14px"><h2>Two-homes handover list</h2><p class="muted">Whole family</p><p class="muted">What travels to '+esc(DB.settings.handoverHome||'the other home')+', check things off as they go in the bag.</p>'+
           DB.handover.map(x=>'<label class="inline"><input type="checkbox" data-hand="'+x.id+'"'+(x.done?' checked':'')+'> <span'+(x.done?' style="text-decoration:line-through;opacity:.6"':'')+'>'+esc(x.text)+'</span></label>').join('')+
           '<div class="row" style="margin-top:.4rem"><input id="handNew" class="grow" placeholder="Add something that travels…"><button type="button" data-act="handadd">Add</button></div></div>';
       }
       h+='<div class="traceband foot" aria-hidden="true">'+TRACE_SVG+'</div><p class="verseline">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p>';
-      h+='<p class="footer-note">MotherBoard · Founders Edition — '+(syncOn()?'your family\u2019s data lives on this device and syncs to your family board when sync is on.':'your family\u2019s data lives on this device only — family sync is off.')+' Download a backup any time from Settings.</p>';
+      h+='<p class="footer-note">MotherBoard · Founders Edition, '+(syncOn()?'your family\u2019s data lives on this device and syncs to your family board when sync is on.':'your family\u2019s data lives on this device only, family sync is off.')+' Download a backup any time from Settings.</p>';
       app.innerHTML=h; wireBoard(app);
     }
     function renderBoardExtras(){
@@ -1771,7 +1774,7 @@
         if(!was){
           const earners=key==='all'?c.people:[key];
           earners.forEach(pid=>addCoins(pid,c.coins,'Chore: '+c.title));
-          save(); celebrate('Chore done!','"'+c.title+'" — +'+c.coins+' coins. Great work, team!','⭐'); render();
+          save(); celebrate('Chore done!','"'+c.title+'", +'+c.coins+' coins. Great work, team!','⭐'); render();
         }else{
           const earners=key==='all'?c.people:[key];
           earners.forEach(pid=>addCoins(pid,-c.coins,'Chore unticked: '+c.title));
@@ -2072,24 +2075,24 @@
     }
     function feedStatusHTML(f){
       if(f.lastError){
-        return '<div class="err" style="font-weight:600">Could not update — '+(f.lastFetch?('showing the last copy from '+esc(fmtSyncTime(f.lastFetch))+'.'):'no copy yet.')+' Some calendar providers block outside readers; a public or published link works best.</div>';
+        return '<div class="err" style="font-weight:600">Could not update, '+(f.lastFetch?('showing the last copy from '+esc(fmtSyncTime(f.lastFetch))+'.'):'no copy yet.')+' Some calendar providers block outside readers; a public or published link works best.</div>';
       }
       if(f.lastFetch) return '<div class="tiny">Updated '+esc(fmtSyncTime(f.lastFetch))+' · '+((feedCache[f.id]||[]).length)+' event'+(((feedCache[f.id]||[]).length===1)?'':'s')+' saved on this device</div>';
-      return '<div class="tiny">Not fetched yet on this device — tap Refresh.</div>';
+      return '<div class="tiny">Not fetched yet on this device, tap Refresh.</div>';
     }
     function feedEventDialog(occ){
       if(!occ) return;
       openDlg(dlgHead(esc(occ.title))+
         '<p style="margin:.3rem 0"><span class="dot" style="background:'+occ.color+'"></span> <strong>'+esc(occ.feedName)+'</strong></p>'+
-        '<p class="muted">From '+esc(occ.feedName)+' — edit it in that calendar. Events from a connected calendar are read-only here.</p>'+
+        '<p class="muted">From '+esc(occ.feedName)+', edit it in that calendar. Events from a connected calendar are read-only here.</p>'+
         '<div class="litem"><span class="grow">When</span><strong>'+esc(fmtDate(occ.date))+(occ.allDay?' · All day':(occ.time?' · '+esc(fmtTimeHM(occ.time)):''))+'</strong></div>'+
         (occ.location?'<div class="litem"><span class="grow">Where</span><strong>'+esc(occ.location)+'</strong></div>':'')+
         '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" onclick="closeDlg()">Done</button></div>');
     }
     function removeFeedDialog(f){
       openDlg(dlgHead('Remove this calendar?')+
-        '<p>Remove <strong>'+esc(f.name)+'</strong> from the board? Its events will disappear from the Calendar and today\u2019s Board, and the copy saved on this device is deleted too. The calendar itself — in Google, Outlook, or wherever it lives — is untouched.</p>'+
-        '<div class="row" style="margin-top:12px"><button type="button" class="danger grow" id="feedDelYes">Yes — remove it</button><button type="button" id="feedDelNo">Keep it</button></div>');
+        '<p>Remove <strong>'+esc(f.name)+'</strong> from the board? Its events will disappear from the Calendar and today\u2019s Board, and the copy saved on this device is deleted too. The calendar itself, in Google, Outlook, or wherever it lives, is untouched.</p>'+
+        '<div class="row" style="margin-top:12px"><button type="button" class="danger grow" id="feedDelYes">Yes, remove it</button><button type="button" id="feedDelNo">Keep it</button></div>');
       $('#feedDelNo').addEventListener('click',closeDlg);
       $('#feedDelYes').addEventListener('click',()=>{
         DB.settings.calFeeds=calFeeds().filter(x=>x.id!==f.id);
@@ -2139,7 +2142,7 @@
         for(let i=0;i<7;i++){
           const ds=addDays(weekStart,i), evs=calItems(ds);
           h+='<div class="card" style="padding:8px"><strong>'+DOWS[parseD(ds).getDay()]+' '+parseD(ds).getDate()+'</strong>'+
-            (evs.length?evs.map(e=>'<div class="ev" style="background:'+(e.color||'var(--accent2)')+';color:#fff;border-radius:4px;padding:1px 4px;font-size:.7rem;margin-top:3px">'+esc(e.title)+'</div>').join(''):'<div class="tiny">—</div>')+
+            (evs.length?evs.map(e=>'<div class="ev" style="background:'+(e.color||'var(--accent2)')+';color:#fff;border-radius:4px;padding:1px 4px;font-size:.875rem;margin-top:3px">'+esc(e.title)+'</div>').join(''):'<div class="tiny">None</div>')+
             '<button type="button" class="small" style="margin-top:6px" data-day="'+ds+'">Open</button></div>';
         }
         h+='</div>';
@@ -2156,15 +2159,15 @@
       h+='<button type="button" class="primary" data-cal="add">+ Add event on this day</button></div>';
       /* connected calendars */
       const feeds=calFeeds();
-      h+='<div class="card" style="margin-top:14px"><h2>Connected calendars</h2><p class="muted">Bring in a calendar from somewhere else — Google Calendar\u2019s \u201cSecret address in iCal format\u201d, an Outlook published ICS link, an iCloud public calendar, or a school or club feed like TeamSnap. Its events appear here and on today\u2019s Board in the feed\u2019s colour, marked with its name, and stay read-only — changes happen in that calendar. The feed list syncs with your family board; each device fetches its own copy of the events.</p>';
-      if(!feeds.length) h+='<p class="muted">No calendars connected yet — add the first one below.</p>';
+      h+='<div class="card" style="margin-top:14px"><h2>Connected calendars</h2><p class="muted">Bring in a calendar from somewhere else, Google Calendar\u2019s \u201cSecret address in iCal format\u201d, an Outlook published ICS link, an iCloud public calendar, or a school or club feed like TeamSnap. Its events appear here and on today\u2019s Board in the feed\u2019s colour, marked with its name, and stay read-only, changes happen in that calendar. The feed list syncs with your family board; each device fetches its own copy of the events.</p>';
+      if(!feeds.length) h+='<p class="muted">No calendars connected yet, add the first one below.</p>';
       feeds.forEach(f=>{ const fp=f.person?person(f.person):null;
         h+='<div class="personrow"><span class="dot" style="background:'+(f.color||'#a8842f')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(f.name)+'</strong>'+(fp?' <span class="tiny">· '+esc(fp.name)+'\u2019s calendar</span>':'')+'<div class="tiny" style="word-break:break-all">'+esc(f.url)+'</div>'+feedStatusHTML(f)+'</div><button type="button" class="small" data-feed-refresh="'+f.id+'">Refresh</button><button type="button" class="small danger" data-feed-del="'+f.id+'">Remove</button></div>'; });
       h+='<h3 style="margin-top:.9rem">Add a calendar feed</h3>'+
         '<label>Feed name</label><input id="feedName" placeholder="e.g. School calendar" value="'+escA(feedNameDraft)+'">'+
         '<label>iCal link</label><input id="feedUrl" placeholder="https://…/basic.ics" autocapitalize="none" autocomplete="off" value="'+escA(feedUrlDraft)+'">'+
         '<label>Colour</label><div class="row">'+MEMBER_COLORS.map(c=>'<button type="button" class="feedswatch'+(c===feedColorSel?' on':'')+'" data-feed-color="'+c+'" style="background:'+c+'" aria-label="Use colour '+c+'"></button>').join('')+'</div>'+
-        '<label>Whose calendar is it? (optional — used by the person filter)</label><select id="feedPerson">'+personOptions(feedPersonDraft,true)+'</select>'+
+        '<label>Whose calendar is it? (optional, used by the person filter)</label><select id="feedPerson">'+personOptions(feedPersonDraft,true)+'</select>'+
         '<p id="feedErr" class="err"></p>'+
         '<div class="row"><button type="button" class="primary" id="feedAdd">Add calendar</button></div></div>';
       app.innerHTML=h;
@@ -2213,7 +2216,7 @@
         let url=($('#feedUrl').value||'').trim();
         const err=$('#feedErr');
         if(/^webcal:\/\//i.test(url)) url='https://'+url.slice('webcal://'.length);
-        if(!/^https?:\/\//i.test(url)){ if(err) err.textContent='Paste the full iCal link — it starts with https:// (a webcal:// link works too).'; return; }
+        if(!/^https?:\/\//i.test(url)){ if(err) err.textContent='Paste the full iCal link, it starts with https:// (a webcal:// link works too).'; return; }
         if(calFeeds().some(f=>f.url===url)){ if(err) err.textContent='That link is already connected.'; return; }
         const feed={id:uid(),name:name,url:url,color:feedColorSel,person:$('#feedPerson').value||'',lastFetch:'',lastError:''};
         if(!Array.isArray(DB.settings.calFeeds)) DB.settings.calFeeds=[];
@@ -2244,13 +2247,13 @@
         '<div class="row"><div class="grow"><label>Date</label><input type="date" id="evDate" value="'+ev.date+'"></div><div class="grow"><label>Time (optional)</label><input type="time" id="evTime" value="'+escA(ev.time||'')+'"></div></div>'+
         '<label>Who is it for?</label><select id="evPerson">'+personOptions(ev.person,true)+'</select>'+
         '<details class="moreopts"'+(hasNotes?' open':'')+'><summary>More options</summary>'+
-        '<label>Notes — as long as you need, no limit</label><textarea id="evNotes">'+esc(ev.notes||'')+'</textarea></details>'+
+        '<label>Notes, as long as you need, no limit</label><textarea id="evNotes">'+esc(ev.notes||'')+'</textarea></details>'+
         '<p id="evWarn" class="err"></p>'+
         '<div class="row" style="margin-top:10px"><button type="button" class="primary grow" id="evSave">'+(isNew?'Add event':'Save changes')+'</button></div>');
       const check=()=>{
         const t=$('#evTitle').value.trim(), d=$('#evDate').value;
         const dup=DB.events.find(e=>e.id!==(ev&&ev.id)&&e.title.trim().toLowerCase()===t.toLowerCase()&&e.date===d);
-        $('#evWarn').textContent=(t&&dup)?'Heads up: "'+dup.title+'" is already on '+fmtDate(d)+'. Saving will add a second one — tap save again only if that is what you want.':'';
+        $('#evWarn').textContent=(t&&dup)?'Heads up: "'+dup.title+'" is already on '+fmtDate(d)+'. Saving will add a second one, tap save again only if that is what you want.':'';
         return dup;
       };
       $('#evTitle').addEventListener('input',check); $('#evDate').addEventListener('change',check);
@@ -2267,12 +2270,12 @@
     /* =============== CHORES & JOBS =============== */
     function vChores(app){
       const T=todayStr();
-      let h='<h1 class="secttl">Chores & Jobs</h1><p class="sub">No title length limits here. "Together" means one shared job; "Separate checklist for each person" means every person ticks their own copy — and ticking never resets anyone else.</p>';
+      let h='<h1 class="secttl">Chores & Jobs</h1><p class="sub">No title length limits here. "Together" means one shared job; "Separate checklist for each person" means every person ticks their own copy, and ticking never resets anyone else.</p>';
       h+='<div class="card"><h2>Add a chore or job</h2>'+
         '<div class="row" style="margin-bottom:.1rem">'+CHORE_SUGGESTIONS.map(s=>'<button type="button" class="small sugchip" data-suggest="'+s+'">'+s+'</button>').join('')+'</div>'+
         '<label style="margin-top:.2rem">Title</label><input id="chTitle" placeholder="e.g. Clean out the garage together on Saturday">'+
         '<label>Who does it?</label><div class="row">'+DB.people.map(p=>'<label class="inline"><input type="checkbox" class="chWho" value="'+p.id+'"> '+esc(p.name)+'</label>').join('')+'</div>'+
-        '<label>How is it shared?</label><select id="chMode"><option value="together">Together — one shared job</option><option value="each">Separate checklist for each person</option></select>'+
+        '<label>How is it shared?</label><select id="chMode"><option value="together">Together, one shared job</option><option value="each">Separate checklist for each person</option></select>'+
         scheduleControlHTML('ch',{})+
         '<details class="moreopts"><summary>More options</summary>'+
         '<label>Coins earned</label><input type="number" id="chCoins" value="2" min="0"></details>'+
@@ -2285,7 +2288,7 @@
           '<div class="tiny" style="margin:.2rem 0 .4rem">'+(c.mode==='each'?'Separate checklist for each person':'Together')+' · '+c.people.map(pid=>{const p=person(pid);return p?esc(p.name):''}).join(', ')+'</div>';
         if(c.mode==='together'){
           const done=!!doneMap.all;
-          h+='<button type="button" class="titem '+(done?'done':'')+'" data-chdone="'+c.id+'" data-key="all"><span class="box">'+(done?'✓':'')+'</span><span class="grow" style="text-align:left">'+(done?'Done today — nice work!':'Tap when it\u2019s done')+'</span></button>';
+          h+='<button type="button" class="titem '+(done?'done':'')+'" data-chdone="'+c.id+'" data-key="all"><span class="box">'+(done?'✓':'')+'</span><span class="grow" style="text-align:left">'+(done?'Done today, nice work!':'Tap when it\u2019s done')+'</span></button>';
         }else{
           c.people.forEach(pid=>{const p=person(pid); if(!p)return; const done=!!doneMap[pid];
             h+='<button type="button" class="titem '+(done?'done':'')+'" data-chdone="'+c.id+'" data-key="'+pid+'"><span class="box">'+(done?'✓':'')+'</span>'+avatarHTML(p,'sm')+'<span class="grow" style="text-align:left">'+esc(p.name)+'</span></button>';});
@@ -2293,7 +2296,7 @@
         h+='<div class="row"><button type="button" class="small" data-chedit="'+c.id+'">Edit</button><button type="button" class="small danger" data-chdel="'+c.id+'">Delete</button></div></div>';
       });
       h+='</div>';
-      if(!DB.chores.length) h+='<div class="empty" style="margin-top:14px">No chores yet — add the first one above.</div>';
+      if(!DB.chores.length) h+='<div class="empty" style="margin-top:14px">No chores yet, add the first one above.</div>';
       app.innerHTML=h;
       app.querySelectorAll('[data-suggest]').forEach(b=>b.addEventListener('click',()=>{const t=$('#chTitle'); if(t){t.value=b.dataset.suggest; t.focus();}}));
       const updChSummary=(sched)=>{const who=$$('.chWho').filter(x=>x.checked).map(x=>x.value); const coins=Math.max(0,parseInt(($('#chCoins')||{}).value||'0',10)); const el=$('#chSummary'); if(el) el.textContent=choreSummaryText('ch',sched||readSchedule('ch'),who,coins);};
@@ -2320,7 +2323,7 @@
         c.done[T][key]=!was;
         const earners=key==='all'?c.people:[key];
         earners.forEach(pid=>addCoins(pid,was?-c.coins:c.coins,(was?'Chore unticked: ':'Chore: ')+c.title));
-        save(); if(!was) celebrate('Chore done!','"'+c.title+'" — +'+c.coins+' coins.','⭐'); render();
+        save(); if(!was) celebrate('Chore done!','"'+c.title+'", +'+c.coins+' coins.','⭐'); render();
       }));
       app.querySelectorAll('[data-chdel]').forEach(b=>b.addEventListener('click',()=>{DB.chores=DB.chores.filter(c=>c.id!==b.dataset.chdel);save();render();}));
       app.querySelectorAll('[data-chedit]').forEach(b=>b.addEventListener('click',()=>choreDialog(DB.chores.find(c=>c.id===b.dataset.chedit))));
@@ -2333,7 +2336,7 @@
         '<div class="row" style="margin-bottom:.1rem">'+CHORE_SUGGESTIONS.map(s=>'<button type="button" class="small sugchip" data-cesuggest="'+s+'">'+s+'</button>').join('')+'</div>'+
         '<label style="margin-top:.2rem">Title</label><input id="ceTitle" value="'+escA(c.title)+'">'+
         '<label>Who does it?</label><div class="row">'+DB.people.map(p=>'<label class="inline"><input type="checkbox" class="ceWho" value="'+p.id+'"'+(c.people.includes(p.id)?' checked':'')+'> '+esc(p.name)+'</label>').join('')+'</div>'+
-        '<label>How is it shared?</label><select id="ceMode"><option value="together"'+(c.mode==='together'?' selected':'')+'>Together — one shared job</option><option value="each"'+(c.mode==='each'?' selected':'')+'>Separate checklist for each person</option></select>'+
+        '<label>How is it shared?</label><select id="ceMode"><option value="together"'+(c.mode==='together'?' selected':'')+'>Together, one shared job</option><option value="each"'+(c.mode==='each'?' selected':'')+'>Separate checklist for each person</option></select>'+
         scheduleControlHTML('ce',c)+
         '<details class="moreopts"'+(adv?' open':'')+'><summary>More options</summary>'+
         '<label>Coins earned</label><input type="number" id="ceCoins" value="'+c.coins+'" min="0"></details>'+
@@ -2395,7 +2398,7 @@
           '<button type="button" class="small danger" data-rt-del="'+r.id+'">Delete</button></div></div>';
       });
       h+='</div>';
-      if(!list.length) h+='<div class="empty" style="margin-top:14px">No routines yet — start from a template above.</div>';
+      if(!list.length) h+='<div class="empty" style="margin-top:14px">No routines yet, start from a template above.</div>';
       app.innerHTML=h;
       if(routineHighlight){ const rc=app.querySelector('[data-routine-card="'+routineHighlight+'"]'); if(rc) setTimeout(()=>rc.scrollIntoView({behavior:motionPreference.matches?'instant':'smooth',block:'start'}),60); routineHighlight=''; }
       $('#rtRepeat').addEventListener('change',e=>{$('#rtDays').style.display=e.target.value==='weekly'?'flex':'none';});
@@ -2415,7 +2418,7 @@
         r.log[T]=r.log[T]||[]; r.log[T][+idx]=!r.log[T][+idx];
         const finished=r.steps.length>0&&r.steps.every((_,i)=>r.log[T][i]);
         save();
-        if(finished){const p=person(r.person); celebrate('Routine finished!',(p?p.name+' completed ':'')+'"'+r.name+'" — every step done.','🌟');}
+        if(finished){const p=person(r.person); celebrate('Routine finished!',(p?p.name+' completed ':'')+'"'+r.name+'", every step done.','🌟');}
         render();
       }));
       app.querySelectorAll('[data-rt-pause]').forEach(b=>b.addEventListener('click',()=>{const r=DB.routines.find(x=>x.id===b.dataset.rtPause); if(r){r.paused=!r.paused;save();render();}}));
@@ -2474,7 +2477,7 @@
       h+='<div class="row" style="margin-top:.6rem"><input id="rwName" class="grow" placeholder="New reward, e.g. Choose Saturday breakfast"><input id="rwCost" type="number" value="20" min="1" style="max-width:7rem"><button type="button" class="primary" id="rwAdd">Add reward</button></div></div>';
       /* parent adjustments */
       if(isParentViewer()){
-        h+='<div class="card" style="margin-top:14px"><h2>Parent coin adjustments</h2><p class="muted">Give or take coins directly — it writes to the ledger below, so the history always tells the truth.</p>'+
+        h+='<div class="card" style="margin-top:14px"><h2>Parent coin adjustments</h2><p class="muted">Give or take coins directly, it writes to the ledger below, so the history always tells the truth.</p>'+
           '<div class="row"><select id="adjPerson" class="grow">'+DB.people.filter(p=>p.role!=='pet').map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select>'+
           '<input id="adjAmt" type="number" value="5" min="1" style="max-width:6rem"><input id="adjWhy" class="grow" placeholder="What for?">'+
           '<button type="button" class="primary" id="adjGive">Give</button><button type="button" id="adjTake">Take away</button></div></div>';
@@ -2482,7 +2485,7 @@
       /* ledger */
       h+='<div class="card" style="margin-top:14px"><h2>History</h2>';
       const led=[...DB.ledger].sort((a,b)=>b.date.localeCompare(a.date)||0).slice(0,40);
-      if(!led.length) h+='<p class="muted">Nothing yet — finished chores will land here.</p>';
+      if(!led.length) h+='<p class="muted">Nothing yet, finished chores will land here.</p>';
       led.forEach(l=>{const p=person(l.person); h+='<div class="litem"><span class="dot" style="background:'+(p?p.color:'#999')+'"></span><span class="grow">'+esc(l.reason)+'</span><span class="tiny">'+fmtDate(l.date)+'</span><strong style="color:'+(l.delta>=0?'var(--good)':'var(--bad)')+'">'+(l.delta>=0?'+':'')+l.delta+'</strong></div>';});
       h+='</div>';
       app.innerHTML=h; wireCoins(app);
@@ -2498,7 +2501,7 @@
         DB.discipline.privileges.forEach(pv=>{
           const rel=mine.filter(s=>{const b=DB.discipline.behaviors.find(x=>x.id===s.behavior);return true;});
           const count=mine.length;
-          if(count>=pv.threshold) h+='<div class="strike-paused" style="margin-top:.3rem">⏸ '+esc(pv.name)+' is paused for now ('+count+' notes this week). It comes back as notes clear — fresh starts are real here.</div>';
+          if(count>=pv.threshold) h+='<div class="strike-paused" style="margin-top:.3rem">⏸ '+esc(pv.name)+' is paused for now ('+count+' notes this week). It comes back as notes clear, fresh starts are real here.</div>';
         });
         if(!mine.length) h+='<div class="tiny">All clear this week 🌱</div>';
         mine.forEach(s=>{const b=DB.discipline.behaviors.find(x=>x.id===s.behavior);
@@ -2524,7 +2527,7 @@
         const [pid,rid]=b.dataset.redeem.split(':'); const p=person(pid), r=DB.rewards.find(x=>x.id===rid);
         if(!p||!r||balance(pid)<r.cost)return;
         addCoins(pid,-r.cost,'Redeemed: '+r.name); save();
-        celebrate('Reward redeemed!',p.name+' earned "'+r.name+'" — enjoy every minute!','🎁'); render();
+        celebrate('Reward redeemed!',p.name+' earned "'+r.name+'", enjoy every minute!','🎁'); render();
       }));
       const give=$('#adjGive'), take=$('#adjTake');
       const adj=sign=>{const pid=$('#adjPerson').value, amt=Math.max(1,parseInt($('#adjAmt').value||'0',10)), why=$('#adjWhy').value.trim()||(sign>0?'Parent bonus':'Parent adjustment');
@@ -2548,7 +2551,7 @@
       h+='<p id="mealMsg" class="okmsg"></p><div id="mealSaved" class="mealsaved" role="status">Saved ✓</div>';
       for(let i=0;i<7;i++){
         const ds=addDays(mealWeekStart,i);
-        h+='<div class="card" style="margin-bottom:10px"><h3 style="margin-top:0">'+DOW[parseD(ds).getDay()]+' <span class="muted" style="font-family:inherit;font-size:.85rem">'+fmtDate(ds)+(ds===todayStr()?' · today':'')+'</span></h3><div class="grid cols3 cols2">';
+        h+='<div class="card" style="margin-bottom:10px"><h3 style="margin-top:0">'+DOW[parseD(ds).getDay()]+' <span class="muted" style="font-family:inherit;font-size:.875rem">'+fmtDate(ds)+(ds===todayStr()?' · today':'')+'</span></h3><div class="grid cols3 cols2">';
         SLOTS.forEach(([slot,label])=>{
           const m=mealAt(ds,slot);
           const key=ds+':'+slot;
@@ -2568,7 +2571,7 @@
       /* past meals */
       const past=Object.keys(DB.meals).filter(ds=>ds<todayStr()).sort().reverse().slice(0,7);
       h+='<div class="card"><h2>Past meals</h2>';
-      if(!past.length) h+='<p class="muted">Once a week goes by, what you ate will be remembered here — handy when someone asks "when did we last have tacos?"</p>';
+      if(!past.length) h+='<p class="muted">Once a week goes by, what you ate will be remembered here, handy when someone asks "when did we last have tacos?"</p>';
       past.forEach(ds=>{const day=DB.meals[ds]; const bits=SLOTS.map(([s,l])=>day[s]&&day[s].name?l+': '+esc(day[s].name):'').filter(Boolean).join(' · ');
         if(bits) h+='<div class="litem"><span class="grow">'+bits+'</span><span class="tiny">'+fmtDate(ds)+'</span></div>';});
       h+='</div>';
@@ -2628,7 +2631,7 @@
     function vRecipes(app){
       let h='<h1 class="secttl">Recipes</h1><p class="sub">The family recipe book. Ingredients carry an aisle, so the grocery list sorts itself.</p>';
       h+='<div class="card"><h2>Add a recipe</h2><label>Name</label><input id="rcName" placeholder="e.g. Grandma\u2019s soup">'+
-        '<label>Ingredients — one per line, like "Eggs | Dairy & Eggs"</label><textarea id="rcIngs" placeholder="Eggs | Dairy & Eggs&#10;Spinach | Produce"></textarea>'+
+        '<label>Ingredients, one per line, like "Eggs | Dairy & Eggs"</label><textarea id="rcIngs" placeholder="Eggs | Dairy & Eggs&#10;Spinach | Produce"></textarea>'+
         '<label>How to make it</label><textarea id="rcSteps"></textarea>'+
         '<p id="rcErr" class="err"></p><button type="button" class="primary" id="rcAdd">Add recipe</button></div>';
       h+='<div class="grid cols2" style="margin-top:14px">';
@@ -2639,7 +2642,7 @@
           '<div class="row"><button type="button" class="small" data-rc-plan="'+r.id+'">Plan for tonight</button><button type="button" class="small" data-rc-shop="'+r.id+'">Add ingredients to Groceries</button><button type="button" class="small danger" data-rc-del="'+r.id+'">Delete</button></div></div>';
       });
       h+='</div>';
-      if(!DB.recipes.length) h+='<div class="empty" style="margin-top:14px">No recipes yet — add one above, and its ingredients can jump straight onto your grocery list.</div>';
+      if(!DB.recipes.length) h+='<div class="empty" style="margin-top:14px">No recipes yet, add one above, and its ingredients can jump straight onto your grocery list.</div>';
       app.innerHTML=h;
       $('#rcAdd').addEventListener('click',()=>{
         const name=$('#rcName').value.trim(); if(!name){$('#rcErr').textContent='Name the recipe first.';return;}
@@ -2683,7 +2686,7 @@
     /* USESOON-END */
     function vLists(app){
       const T=todayStr();
-      let h='<h1 class="secttl">Lists</h1><p class="sub">Board view groups by aisle for the shop; Checklist view is one long tick-off. A <strong>Private</strong> list stays off the home Board and display screens — good for gift secrets.</p>';
+      let h='<h1 class="secttl">Lists</h1><p class="sub">Board view groups by aisle for the shop; Checklist view is one long tick-off. A <strong>Private</strong> list stays off the home Board and display screens, good for gift secrets.</p>';
       h+='<div class="row" style="margin-bottom:10px"><button type="button" data-lv="board" class="'+(listViewMode==='board'?'primary':'')+'">Board view</button><button type="button" data-lv="check" class="'+(listViewMode==='check'?'primary':'')+'">Checklist view</button></div>';
       h+='<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">New list</h3>'+
         '<div class="row"><input id="nlName" class="grow" placeholder="New list name…"><button type="button" class="primary" id="nlAdd">+ New list</button></div>'+
@@ -2697,7 +2700,7 @@
           '<button type="button" class="small danger" data-ldel="'+l.id+'">Delete list</button></div>';
         if(l.template==='usesoon'){
           const sorted=useSoonSortedItems(l);
-          h+=sorted.length?sorted.map(i=>useSoonItemHTML(l,i,T)).join(''):'<p class="muted">Empty list — add food with its use-by date and the soonest rises to the top.</p>';
+          h+=sorted.length?sorted.map(i=>useSoonItemHTML(l,i,T)).join(''):'<p class="muted">Empty list, add food with its use-by date and the soonest rises to the top.</p>';
         }else if(listViewMode==='board'){
           AISLES.forEach(a=>{
             const items=l.items.filter(i=>i.aisle===a); if(!items.length)return;
@@ -2711,7 +2714,7 @@
         h+='<div class="row" style="margin-top:.5rem"><input class="grow" id="li-'+l.id+'" placeholder="Add an item…">'+(l.template==='usesoon'?'<input type="date" id="lu-'+l.id+'" aria-label="Use by (optional)" style="max-width:10.5rem">':'<select id="la-'+l.id+'" style="max-width:9rem">'+AISLES.map(a=>'<option>'+a+'</option>').join('')+'</select>')+'<button type="button" data-ladd="'+l.id+'">Add</button></div></div>';
       });
       h+='</div>';
-      if(!DB.lists.length) h+='<div class="empty">No lists yet — lists keep shopping and errands together, grouped by aisle. Create your first list above.</div>';
+      if(!DB.lists.length) h+='<div class="empty">No lists yet, lists keep shopping and errands together, grouped by aisle. Create your first list above.</div>';
       app.innerHTML=h;
       app.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{listViewMode=b.dataset.lv;render();}));
       $('#nlAdd').addEventListener('click',()=>{
@@ -2790,7 +2793,7 @@
       }
       if(m.schedType==='weekdays'){
         const days=(m.schedDays||[]).slice().sort((a,b)=>((a+6)%7)-((b+6)%7));
-        if(!days.length) return 'Specific weekdays — pick the days';
+        if(!days.length) return 'Specific weekdays, pick the days';
         const nx=medNextDue(m,fromDs);
         return days.map(d=>MED_DOWS[d]).join(', ')+(nx?' · next: '+medFmtShort(nx):'');
       }
@@ -2808,15 +2811,15 @@
     /* MED-SCHEDULE-END */
     function vMedicine(app){
       const T=todayStr();
-      let h='<h1 class="secttl">Medicine</h1><p class="sub">Medicines and supplements — tick each one off as it is taken, and see the last 7 days at a glance. A schedule (every day, every other day, or specific weekdays) and a stock count live in each medicine\u2019s More options.</p>';
+      let h='<h1 class="secttl">Medicine</h1><p class="sub">Medicines and supplements, tick each one off as it is taken, and see the last 7 days at a glance. A schedule (every day, every other day, or specific weekdays) and a stock count live in each medicine\u2019s More options.</p>';
       h+='<div class="card"><h2>Medicine tracker</h2>';
-      if(!DB.meds.length) h+='<div class="empty">No medicines tracked yet — add one below and tick it off each day so nothing gets missed.</div>';
+      if(!DB.meds.length) h+='<div class="empty">No medicines tracked yet, add one below and tick it off each day so nothing gets missed.</div>';
       DB.meds.forEach(m=>{const p=person(m.person);
         const last7=[]; for(let i=6;i>=0;i--){const ds=addDays(T,-i); last7.push({ds,on:!!m.log[ds]});}
         const dueToday=medDueOn(m,T), low=medIsLow(m);
         h+='<div class="personrow">'+(p?avatarHTML(p,'sm'):'')+'<div class="grow"><strong>'+esc(m.name)+'</strong><div class="tiny">'+(p?esc(p.name):'')+' · '+esc(m.dose)+'</div>'+
           '<div class="tiny">'+esc(medScheduleSummary(m,T))+(medStockSet(m)?' · '+m.stock+' left':'')+(dueToday?'':' · not due today')+'</div>'+
-          (low?'<div style="margin-top:.25rem"><span class="tag warn">Running low — reorder soon</span></div>':'')+
+          (low?'<div style="margin-top:.25rem"><span class="tag warn">Running low, reorder soon</span></div>':'')+
           '<div class="row" style="margin-top:.2rem">'+last7.map(d=>'<span class="hcell" style="min-width:2rem;height:2rem;cursor:default;'+(d.on?'':'opacity:.45')+'" title="'+d.ds+'">'+(d.on?'✓':'·')+'</span>').join('')+'<span class="tiny">last 7 days</span></div></div>'+
           '<button type="button" class="titem '+(m.log[T]?'done':'')+'" style="width:auto" data-med-today="'+m.id+'"><span class="box">'+(m.log[T]?'✓':'')+'</span><span>Today</span></button>'+
           '<button type="button" class="small" data-med-edit="'+m.id+'">Edit</button>'+
@@ -2846,7 +2849,7 @@
         '<label>Schedule</label><div class="segrow" role="radiogroup" aria-label="Medicine schedule">'+
         [['daily','Every day'],['everyother','Every other day'],['weekdays','Specific weekdays']].map(([v,l])=>'<label class="seg"><input type="radio" name="mdSched" value="'+v+'"'+(type===v?' checked':'')+'> '+l+'</label>').join('')+'</div>'+
         '<p class="muted" id="mdSchedSummary" style="margin:.15rem 0 .3rem"></p>'+
-        '<div id="mdStartWrap" style="display:'+(type==='everyother'?'':'none')+'"><label>First dose day — the every-other-day count starts here</label><input type="date" id="mdStart" value="'+escA(m.schedStart||todayStr())+'"></div>'+
+        '<div id="mdStartWrap" style="display:'+(type==='everyother'?'':'none')+'"><label>First dose day, the every-other-day count starts here</label><input type="date" id="mdStart" value="'+escA(m.schedStart||todayStr())+'"></div>'+
         '<div id="mdDaysWrap" style="display:'+(type==='weekdays'?'':'none')+'"><label>On these days</label><div class="row">'+DOWS.map((d,i)=>'<label class="inline"><input type="checkbox" class="mdDay" value="'+i+'"'+((m.schedDays||[]).includes(i)?' checked':'')+'> '+d+'</label>').join('')+'</div></div>'+
         '<label>How many left (optional)</label><input type="number" id="mdStock" min="0" value="'+(medStockSet(m)?m.stock:'')+'" placeholder="Leave blank if you don\u2019t count them">'+
         '<label>Remind me at or below this many left (optional)</label><input type="number" id="mdReorder" min="0" value="'+(medReorderSet(m)?m.reorderAt:'')+'" placeholder="e.g. 5">'+
@@ -2893,7 +2896,7 @@
       /* feelings check-in — always reachable here (it joins the Board in the evenings) */
       h+='<div class="card"><h2>Feelings check-in</h2><p class="muted">Kids: tap the face that matches how today felt.</p>';
       const childList=DB.people.filter(p=>p.role==='child');
-      if(!childList.length) h+='<p class="muted">No children on the board yet — add them in Settings → People.</p>';
+      if(!childList.length) h+='<p class="muted">No children on the board yet, add them in Settings → People.</p>';
       childList.forEach(p=>{
         const f=DB.feelings.find(x=>x.person===p.id&&x.date===T);
         h+='<div class="row" style="margin:.4rem 0">'+avatarHTML(p,'sm')+'<strong class="grow" style="flex:1 1 6rem">'+esc(p.nickname||p.name)+'</strong>'+
@@ -2903,7 +2906,7 @@
       /* habits */
       h+='<div class="card" style="margin-top:14px"><h2>Habits</h2>';
       const days=[]; for(let i=6;i>=0;i--)days.push(addDays(T,-i));
-      if(!DB.habits.length) h+='<div class="empty">No habits yet — add the first one below and tap a square each day it happens.</div>';
+      if(!DB.habits.length) h+='<div class="empty">No habits yet, add the first one below and tap a square each day it happens.</div>';
       DB.habits.forEach(hb=>{const p=person(hb.person);
         let streak=0; for(let i=0;i<90;i++){ if(hb.log[addDays(T,-i)])streak++; else if(i>0)break; }
         h+='<div style="margin:.7rem 0"><div class="row"><strong class="grow">'+esc(hb.name)+' <span class="tiny">· '+(p?esc(p.name):'')+'</span></strong>'+(streak?'<span class="tag warn">🔥 '+streak+' day streak</span>':'')+'<button type="button" class="small danger" data-hb-del="'+hb.id+'">✕</button></div>'+
@@ -2914,7 +2917,7 @@
       /* feelings history */
       h+='<div class="card" style="margin-top:14px"><h2>Feelings log</h2>';
       const fl=[...DB.feelings].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,21);
-      if(!fl.length) h+='<p class="muted">No check-ins yet — the check-in above is ready any time, and it also appears on the Board in the evening.</p>';
+      if(!fl.length) h+='<p class="muted">No check-ins yet, the check-in above is ready any time, and it also appears on the Board in the evening.</p>';
       fl.forEach(f=>{const p=person(f.person), face=FEELINGS.find(x=>x.k===f.feeling);
         h+='<div class="litem"><span style="font-size:1.3rem">'+(face?face.face:'')+'</span><span class="grow">'+(p?esc(p.name):'')+' felt <strong>'+(face?face.word:f.feeling)+'</strong></span><span class="tiny">'+fmtDate(f.date)+'</span></div>';});
       h+='</div>';
@@ -2933,14 +2936,14 @@
     /* =============== VISION =============== */
     function vVision(app){
       const V=DB.vision;
-      let h='<h1 class="secttl">Vision</h1><p class="sub">What this house is working toward — on the wall, in the sleep rotation, in front of the kids every day. Every word here is yours to change.</p>';
+      let h='<h1 class="secttl">Vision</h1><p class="sub">What this house is working toward, on the wall, in the sleep rotation, in front of the kids every day. Every word here is yours to change.</p>';
       h+='<div class="visionbanner"><div class="frame">'+esc(V.framing)+'</div><h2>'+esc(V.mission||'Write your family mission…')+'</h2><p style="margin:.2rem 0;opacity:.95">'+esc(V.statement)+'</p>'+
-        (V.values.length?'<div class="row" style="margin-top:8px">'+V.values.map(v=>'<span class="tag" style="background:rgba(255,254,250,.75);color:#4e6b43;border-color:rgba(168,132,47,.35);text-transform:none;letter-spacing:0;font-size:.85rem">'+esc(v)+'</span>').join('')+'</div>':'')+'</div>';
+        (V.values.length?'<div class="row" style="margin-top:8px">'+V.values.map(v=>'<span class="tag" style="background:rgba(255,254,250,.75);color:#46583f;border-color:rgba(168,132,47,.35);text-transform:none;letter-spacing:0;font-size:.875rem">'+esc(v)+'</span>').join('')+'</div>':'')+'</div>';
       h+='<div class="card" style="margin-top:14px"><h2>Edit the words</h2>'+
         '<label>Framing line</label><input id="vsFrame" value="'+escA(V.framing)+'">'+
         '<label>Family mission</label><textarea id="vsMission">'+esc(V.mission)+'</textarea>'+
         '<label>Family vision statement</label><textarea id="vsStatement">'+esc(V.statement)+'</textarea>'+
-        '<label>Values / anchors — one per line</label><textarea id="vsValues">'+esc(V.values.join('\n'))+'</textarea>'+
+        '<label>Values / anchors, one per line</label><textarea id="vsValues">'+esc(V.values.join('\n'))+'</textarea>'+
         '<button type="button" class="primary" id="vsSave">Save words</button> <span id="vsMsg" class="okmsg"></span></div>';
       /* targets */
       h+='<div class="card" style="margin-top:14px"><h2>Yearly targets</h2>';
@@ -2956,7 +2959,7 @@
           '<div class="row" style="margin-top:auto"><button type="button" class="small" data-vc-edit="'+c.id+'">Edit</button><button type="button" class="small" data-vc-up="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button type="button" class="small" data-vc-down="'+i+'" '+(i===V.cards.length-1?'disabled':'')+'>↓</button><button type="button" class="small danger" data-vc-del="'+c.id+'">Delete</button></div></div>';
       });
       h+='</div>';
-      if(!V.cards.length) h+='<div class="empty" style="margin-top:12px">Your vision board is blank and ready. Add the first card — a garden, a goal, a place, a promise.</div>';
+      if(!V.cards.length) h+='<div class="empty" style="margin-top:12px">Your vision board is blank and ready. Add the first card, a garden, a goal, a place, a promise.</div>';
       app.innerHTML=h;
       $('#vsSave').addEventListener('click',()=>{V.framing=$('#vsFrame').value;V.mission=$('#vsMission').value.trim();V.statement=$('#vsStatement').value.trim();V.values=$('#vsValues').value.split('\n').map(s=>s.trim()).filter(Boolean);save();$('#vsMsg').textContent='Saved.';setTimeout(render,600);});
       $('#tgAdd').addEventListener('click',()=>{const n=$('#tgName').value.trim(); if(!n)return; V.targets.push({id:uid(),name:n,cur:0,goal:Math.max(1,parseInt($('#tgGoal').value||'1',10)),unit:$('#tgUnit').value.trim()});save();render();});
@@ -2991,9 +2994,9 @@
 
     /* =============== BILLS & DEBTS =============== */
     function vMoney(app){
-      let h='<h1 class="secttl">Bills & Debts</h1><p class="sub">What\u2019s due, and the road out of debt — one progress bar at a time.</p>';
+      let h='<h1 class="secttl">Bills & Debts</h1><p class="sub">What\u2019s due, and the road out of debt, one progress bar at a time.</p>';
       h+='<div class="card"><h2>Bills & expenses</h2>';
-      if(!DB.bills.length) h+='<div class="empty">No bills here yet — and that\u2019s fine. When you\u2019re ready, add the first one below and the board will keep an eye on due days for you.</div>';
+      if(!DB.bills.length) h+='<div class="empty">No bills here yet, and that\u2019s fine. When you\u2019re ready, add the first one below and the board will keep an eye on due days for you.</div>';
       DB.bills.forEach(b=>{
         h+='<div class="personrow"><div class="grow"><strong>'+esc(b.name)+'</strong><div class="tiny">Due day '+b.due+' of the month</div></div><strong>'+money(b.amount)+'</strong><button type="button" class="small danger" data-bill-del="'+b.id+'">✕</button></div>';
       });
@@ -3039,8 +3042,8 @@
       return drafts;
     }
     function vHelper(app){
-      let h='<h1 class="secttl">Board Helper</h1><p class="sub">Paste plain text — an invitation\u2019s details, a week of dinners, a shopping list — and the Helper drafts items from it. <strong>Nothing lands on your board until you approve it.</strong> These are drafts; you decide.</p>';
-      h+='<div class="card"><h2>Paste something</h2><textarea id="hpText" style="min-height:9rem" placeholder="Dinners&#10;Mon — Tacos&#10;Tue — Veggie pasta&#10;&#10;Soccer party 12/14 at 3pm&#10;&#10;Shopping&#10;Eggs&#10;Spinach&#10;Birthday candles"></textarea>'+
+      let h='<h1 class="secttl">Board Helper</h1><p class="sub">Paste plain text, an invitation\u2019s details, a week of dinners, a shopping list, and the Helper drafts items from it. <strong>Nothing lands on your board until you approve it.</strong> These are drafts; you decide.</p>';
+      h+='<div class="card"><h2>Paste something</h2><textarea id="hpText" style="min-height:9rem" placeholder="Dinners&#10;Mon, Tacos&#10;Tue, Veggie pasta&#10;&#10;Soccer party 12/14 at 3pm&#10;&#10;Shopping&#10;Eggs&#10;Spinach&#10;Birthday candles"></textarea>'+
         '<div class="row" style="margin-top:.5rem"><button type="button" class="primary" id="hpMake">Make drafts</button><span id="hpMsg" class="muted"></span></div></div>';
       h+='<div class="card" style="margin-top:14px"><h2>Approvals queue ('+DB.approvals.length+')</h2>';
       if(!DB.approvals.length) h+='<p class="muted">No drafts waiting. Paste something above and drafts will appear here for your yes or no.</p>';
@@ -3057,7 +3060,7 @@
       $('#hpMake').addEventListener('click',()=>{
         const drafts=parseHelperText($('#hpText').value);
         DB.approvals.push(...drafts); save();
-        $('#hpMsg').textContent=drafts.length?('Made '+drafts.length+' draft'+(drafts.length===1?'':'s')+' — review them below.'):'Nothing to draft from that — try one item per line.';
+        $('#hpMsg').textContent=drafts.length?('Made '+drafts.length+' draft'+(drafts.length===1?'':'s')+', review them below.'):'Nothing to draft from that, try one item per line.';
         setTimeout(render,700);
       });
       const syncDraft=id=>{
@@ -3085,7 +3088,7 @@
       let h='<h1 class="secttl">Caregiver Card</h1><p class="sub">Show this to a sitter or grandparent: today at a glance, who\u2019s on duty, and what they need to know about each child.</p>';
       const dt=dutiesToday();
       h+='<div class="card"><h2>On duty today</h2>';
-      if(!dt.length)h+='<p class="muted">No duties set for today — add them in Settings.</p>';
+      if(!dt.length)h+='<p class="muted">No duties set for today, add them in Settings.</p>';
       dt.forEach(d=>{const p=person(d.person); h+='<div class="personrow">'+(p?avatarHTML(p,'sm'):'')+'<div><strong>'+esc(d.name)+'</strong><div class="muted">'+(p?esc(p.nickname||p.name):'')+'</div></div></div>';});
       h+='</div>';
       h+='<div class="card" style="margin-top:14px"><h2>Today\u2019s schedule</h2>';
@@ -3093,12 +3096,12 @@
       if(!evs.length)h+='<p class="muted">Nothing on the calendar today.</p>';
       evs.forEach(e=>{const p=person(e.person); h+='<div class="litem"><span class="dot" style="background:'+(p?p.color:'var(--accent2)')+'"></span><span class="grow"><strong>'+esc(e.title)+'</strong>'+(e.time?' · '+esc(e.time):'')+(p?' · '+esc(p.name):'')+(e.notes?'<div class="muted">'+esc(e.notes)+'</div>':'')+'</span></div>';});
       const meds=DB.meds;
-      if(meds.length){h+='<h3>Medicine today</h3>'+meds.map(m=>{const p=person(m.person);return '<div class="litem"><span>'+(m.log[T]?'✅':'💊')+'</span><span class="grow">'+esc(m.name)+' — '+esc(m.dose)+' <span class="tiny">('+(p?esc(p.name):'')+')</span></span></div>';}).join('');}
+      if(meds.length){h+='<h3>Medicine today</h3>'+meds.map(m=>{const p=person(m.person);return '<div class="litem"><span>'+(m.log[T]?'✅':'💊')+'</span><span class="grow">'+esc(m.name)+', '+esc(m.dose)+' <span class="tiny">('+(p?esc(p.name):'')+')</span></span></div>';}).join('');}
       h+='</div>';
       h+='<div class="grid cols2" style="margin-top:14px">';
       DB.people.filter(p=>p.role==='child'||p.role==='pet').forEach(p=>{
         h+='<div class="card"><div class="row">'+avatarHTML(p)+'<h3 class="grow" style="margin:0">'+esc(p.nickname||p.name)+'</h3></div>'+
-          (p.care?'<p style="white-space:pre-wrap;margin:.5rem 0 0">'+esc(p.care)+'</p>':'<p class="muted" style="margin:.5rem 0 0">No caregiver notes yet — add allergies, contacts and notes in Settings → People.</p>')+'</div>';
+          (p.care?'<p style="white-space:pre-wrap;margin:.5rem 0 0">'+esc(p.care)+'</p>':'<p class="muted" style="margin:.5rem 0 0">No caregiver notes yet, add allergies, contacts and notes in Settings → People.</p>')+'</div>';
       });
       h+='</div>';
       app.innerHTML=h;
@@ -3125,7 +3128,7 @@
       let h='<h1 class="secttl">Play</h1><p class="sub">For the questions nobody wants to decide: whose turn, who picks, who goes first.</p>';
       h+='<div class="grid cols2"><div class="card"><h2>Decision wheel</h2><div class="wheelwrap"><div style="font-size:1.4rem">▼</div><canvas id="wheel" width="340" height="340" aria-label="Decision wheel"></canvas>'+
         '<button type="button" class="primary" id="spinBtn" style="font-size:1.1rem;padding:.6rem 1.6rem">SPIN</button><div id="spinResult" style="font-weight:800;font-size:1.15rem;min-height:1.4em"></div></div>'+
-        '<label>Options — one per line</label><textarea id="wheelOpts">'+esc(wheelOptions.join('\n'))+'</textarea><button type="button" id="wheelSet">Use these options</button></div>';
+        '<label>Options, one per line</label><textarea id="wheelOpts">'+esc(wheelOptions.join('\n'))+'</textarea><button type="button" id="wheelSet">Use these options</button></div>';
       h+='<div class="card"><h2>Countdown timers</h2><div id="timerList"></div>'+
         '<div class="row" style="margin-top:.6rem"><input id="tmLabel" class="grow" placeholder="Label, e.g. Pasta water"><input id="tmMin" type="number" value="10" min="1" style="max-width:6rem"><span class="muted">min</span><button type="button" class="primary" id="tmAdd">Start timer</button></div>'+
         '<p class="tiny">Timers run while this page is open.</p></div></div>';
@@ -3157,7 +3160,7 @@
         const label=$('#tmLabel').value.trim()||'Timer', mins=Math.max(1,parseInt($('#tmMin').value||'1',10));
         const id=uid(); timers[id]={label,endsAt:Date.now()+mins*60000,done:false};
         const iv=setInterval(()=>{const t=timers[id]; if(!t){clearInterval(iv);return;}
-          if(Date.now()>=t.endsAt&&!t.done){t.done=true; celebrate('Time\u2019s up!',label+' — timer finished.','⏰');}
+          if(Date.now()>=t.endsAt&&!t.done){t.done=true; celebrate('Time\u2019s up!',label+', timer finished.','⏰');}
           if(!$('#timerList')){clearInterval(iv);return;} paintTimers();},500);
         paintTimers();
       });
@@ -3203,13 +3206,13 @@
     /* =============== HANDOVER =============== */
     function vHandover(app){
       const home=esc(DB.settings.handoverHome||'the other home');
-      let h='<h1 class="secttl">Handover</h1><p class="sub">The two-homes handover list — what travels to '+home+'.</p>';
+      let h='<h1 class="secttl">Handover</h1><p class="sub">The two-homes handover list, what travels to '+home+'.</p>';
       h+='<div class="card">';
       if(DB.handover.length){
         h+='<p class="muted">Check things off as they go in the bag.</p>'+
           DB.handover.map(x=>'<div class="litem'+(x.done?' done':'')+'"><input type="checkbox" data-hand="'+x.id+'"'+(x.done?' checked':'')+' aria-label="Packed"><span class="grow">'+esc(x.text)+'</span><button type="button" class="small danger" data-hand-del="'+x.id+'">✕</button></div>').join('');
       }else{
-        h+='<p class="muted">The handover list keeps track of what travels to '+home+' — add the first thing below and it will appear here and on the Board.</p>';
+        h+='<p class="muted">The handover list keeps track of what travels to '+home+', add the first thing below and it will appear here and on the Board.</p>';
       }
       h+='<div class="row" style="margin-top:.6rem"><input id="handNew" class="grow" placeholder="Add something that travels…"><button type="button" data-act="handadd">Add</button></div>'+
         '<label>Other home\u2019s name (for the handover list)</label><div class="row"><input id="handHomeName" class="grow" value="'+escA(DB.settings.handoverHome||'')+'" placeholder="e.g. Grandma Rose\u2019s house"><button type="button" id="handHomeSave">Save name</button></div><p id="handHomeMsg" class="okmsg"></p></div>';
@@ -3220,7 +3223,7 @@
 
     /* =============== DISCIPLINE =============== */
     function vDiscipline(app){
-      let h='<h1 class="secttl">Discipline</h1><p class="sub">Growing & Learning — notes, privileges, and fresh starts, the kind way.</p>';
+      let h='<h1 class="secttl">Discipline</h1><p class="sub">Growing & Learning, notes, privileges, and fresh starts, the kind way.</p>';
       h+=disciplineHTML();
       app.innerHTML=h; wireCoins(app);
     }
@@ -3229,7 +3232,7 @@
     function vDisplay(app){
       let h='<h1 class="secttl">Display</h1><p class="sub">The week\u2019s weather in full, and the big-screen display for the kitchen.</p>';
       h+='<div id="wxSlot">'+weatherCardHTML()+'</div>';
-      h+='<div class="card" style="margin-top:14px"><h2>Board display</h2><p class="muted">Show the idle screen now — the vision rotation, vision + today, privacy wallpaper, or clock, depending on your display settings. A parent tap exits it.</p>'+
+      h+='<div class="card" style="margin-top:14px"><h2>Board display</h2><p class="muted">Show the idle screen now, the vision rotation, vision + today, privacy wallpaper, or clock, depending on your display settings. A parent tap exits it.</p>'+
         '<div class="row"><button type="button" class="primary" id="dspOpen">Open display now</button><button type="button" id="dspPriv">Privacy mode</button><button type="button" data-goto="settings">Display settings</button></div></div>';
       app.innerHTML=h;
       wireWx(app);
@@ -3283,7 +3286,7 @@
     function vSettings(app){
       const S=DB.settings, L=DB.license;
       const scount=setupCounts();
-      let h='<h1 class="secttl">Settings</h1><p class="sub">People, weather, display, your licence, and your data — '+(syncOn()?'this board lives on this device and syncs to your family board (sync is on).':'everything lives on this device only in one document you can download as a backup (sync is off).')+'</p>';
+      let h='<h1 class="secttl">Settings</h1><p class="sub">People, weather, display, your licence, and your data, '+(syncOn()?'this board lives on this device and syncs to your family board (sync is on).':'everything lives on this device only in one document you can download as a backup (sync is off).')+'</p>';
       h+='<input id="setSearch" type="search" placeholder="Search settings…" value="'+escA(settingsQuery)+'" aria-label="Search settings">';
       h+='<div class="row" style="margin:.7rem 0 .3rem"><span class="grow"><strong>Setup: '+scount.done+' of '+scount.total+' done</strong></span>'+(scount.done<scount.total?'<button type="button" class="small" id="setSetupBoard">See the checklist on the Board</button>':'<span class="tag">All set</span>')+'</div><div class="bar"><i style="width:'+Math.round(scount.done/scount.total*100)+'%"></i></div>';
       /* people */
@@ -3296,8 +3299,8 @@
       /* parent controls (household PIN) */
       h+=setGroupOpen('pin','Parent controls', isPinSet()?'PIN set · parent actions ask for it':'No PIN set · parent actions are open')+
         '<p class="muted">An optional 4-digit PIN for the grown-ups. When a PIN is set, the board asks for it before: opening Settings, giving or taking coins, changing anything in Discipline, and switching the "Show:" selector at the top to a parent or to Everyone.</p>'+
-        '<p class="muted">Everything else stays open — viewing the board, ticking chores, routines, meals and lists, and all everyday child-level use need no PIN. One good entry unlocks parent actions until the page reloads; the lock in the header shows whether parent controls are locked and locks them again with one tap.</p>'+
-        '<p class="muted">The PIN itself is never stored — only a scrambled code made from it — and because that code lives in your board\u2019s settings, the same PIN works on every device your family syncs.</p>';
+        '<p class="muted">Everything else stays open, viewing the board, ticking chores, routines, meals and lists, and all everyday child-level use need no PIN. One good entry unlocks parent actions until the page reloads; the lock in the header shows whether parent controls are locked and locks them again with one tap.</p>'+
+        '<p class="muted">The PIN itself is never stored, only a scrambled code made from it, and because that code lives in your board\u2019s settings, the same PIN works on every device your family syncs.</p>';
       if(isPinSet()){
         h+='<p><strong>A PIN is set</strong> for this household.</p><div class="row"><button type="button" id="pinChangeBtn">Change PIN</button><button type="button" class="danger" id="pinRemoveBtn">Remove PIN</button></div><p class="tiny">Removing the PIN asks you to enter the current one first.</p>';
       }else{
@@ -3305,18 +3308,18 @@
       }
       h+=setGroupClose();
       /* duties */
-      h+=setGroupOpen('duties','Duties', DB.duties.length?(DB.duties.length+(DB.duties.length===1?' duty':' duties')+' set'):'No duties yet')+'<p class="muted">A duty is a standing job for a weekday — school pickup, bedtime duty, feeding. Duties show in today\u2019s strip and on the Caregiver Card.</p>';
+      h+=setGroupOpen('duties','Duties', DB.duties.length?(DB.duties.length+(DB.duties.length===1?' duty':' duties')+' set'):'No duties yet')+'<p class="muted">A duty is a standing job for a weekday, school pickup, bedtime duty, feeding. Duties show in today\u2019s strip and on the Caregiver Card.</p>';
       DB.duties.forEach(d=>{const p=person(d.person); h+='<div class="litem"><span class="grow"><strong>'+esc(d.name)+'</strong> · '+DOW[d.day]+' · '+(p?esc(p.name):'')+'</span><button type="button" class="small danger" data-duty-del="'+d.id+'">✕</button></div>';});
       h+='<div class="row" style="margin-top:.5rem"><input id="duName" class="grow" placeholder="Duty, e.g. After-school pickup"><select id="duDay">'+DOW.map((d,i)=>'<option value="'+i+'"'+(i===new Date().getDay()?' selected':'')+'>'+d+'</option>').join('')+'</select><select id="duPerson">'+DB.people.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select><button type="button" class="primary" id="duAdd">Add duty</button></div>'+setGroupClose();
       /* weather */
-      h+=setGroupOpen('weather','Weather', S.zip?('Weather: '+S.zip+' · °'+S.unit):'No ZIP set — add one for the forecast')+
+      h+=setGroupOpen('weather','Weather', S.zip?('Weather: '+S.zip+' · °'+S.unit):'No ZIP set, add one for the forecast')+
         '<label>ZIP / postal code</label><div class="row"><input id="wxZip" class="grow" value="'+escA(S.zip)+'" placeholder="e.g. 36801"><button type="button" class="primary" id="wxSave">Save & fetch</button></div>'+
         '<label>Fallback line (shown if the forecast can\u2019t load)</label><input id="wxFb" value="'+escA(S.weatherFallback)+'">'+
         '<label class="inline"><input type="checkbox" id="wxUnit" '+(S.unit==='C'?'checked':'')+'> Show temperatures in °C (off = °F)</label><p id="wxMsg" class="okmsg"></p>'+setGroupClose();
       /* family sync */
       h+=setGroupOpen('sync','Family sync', syncOn()?(syncState()==='pending'?'Sync on · sync pending':'Sync on · family code set'):'Sync off · this device only');
       if(!syncOn()){
-        h+='<p class="muted">Right now this board lives on this device only. Turn on sync and every screen in your family — the kitchen tablet, Mum\u2019s phone, Dad\u2019s phone — shares the same board. Changes save on the device first, then sync up, so the board always works, even with no internet.</p>'+
+        h+='<p class="muted">Right now this board lives on this device only. Turn on sync and every screen in your family, the kitchen tablet, Mum\u2019s phone, Dad\u2019s phone, shares the same board. Changes save on the device first, then sync up, so the board always works, even with no internet.</p>'+
           '<h3>Start syncing this board</h3>'+
           '<p class="muted">We\u2019ll make a family code for you and send this board up as the family board. Share the code with your other devices so they can join.</p>'+
           '<div id="syncNewCode"></div>'+
@@ -3326,8 +3329,8 @@
           '<div class="row"><input id="syncJoinCode" class="grow" placeholder="e.g. apple-river-hill-7392" autocomplete="off" autocapitalize="none"><button type="button" id="syncJoinBtn">Join a family board</button></div>'+
           '<p id="syncJoinMsg"></p>';
       }else{
-        h+='<p class="muted">This device is syncing with your family board. The whole board syncs as one — people, chores, coins, vision, and your unlock too, so unlocking on one device unlocks the others once they sync.</p>'+
-          '<label>Your family code — share it with your other devices</label>'+
+        h+='<p class="muted">This device is syncing with your family board. The whole board syncs as one, people, chores, coins, vision, and your unlock too, so unlocking on one device unlocks the others once they sync.</p>'+
+          '<label>Your family code, share it with your other devices</label>'+
           '<div class="row"><span class="synccode grow">'+esc(syncCfg.code)+'</span><button type="button" id="syncCopyBtn">Copy code</button></div>'+
           '<p id="syncStatusLine" style="margin:.6rem 0"></p>'+
           '<div class="row"><button type="button" class="primary" id="syncNowBtn">Sync now</button>'+
@@ -3344,11 +3347,11 @@
         '<div class="row" style="margin-top:.5rem"><button type="button" class="primary" id="dpSave">Save display settings</button><button type="button" id="dpPreview">Preview display now</button></div>'+setGroupClose();
       /* licence */
       const stL=licenseState();
-      h+=setGroupOpen('license','Licence', stL==='unlocked'?('Unlocked'+(L.tier?' · '+L.tier:'')):stL==='trial'?('Free trial · '+trialDaysLeft()+' day'+(trialDaysLeft()===1?'':'s')+' left'):'Trial ended — unlock to keep going');
+      h+=setGroupOpen('license','Licence', stL==='unlocked'?('Unlocked'+(L.tier?' · '+L.tier:'')):stL==='trial'?('Free trial · '+trialDaysLeft()+' day'+(trialDaysLeft()===1?'':'s')+' left'):'Trial ended, unlock to keep going');
       const st=licenseState();
-      if(st==='unlocked') h+='<p><strong>Unlocked'+(L.tier?' ('+esc(L.tier)+')':'')+'</strong> — one payment, yours for good. Thank you for founding with us.</p>';
+      if(st==='unlocked') h+='<p><strong>Unlocked'+(L.tier?' ('+esc(L.tier)+')':'')+'</strong>, one payment, yours for good. Thank you for founding with us.</p>';
       else if(st==='trial') h+='<p><strong>Free trial:</strong> '+trialDaysLeft()+' day'+(trialDaysLeft()===1?'':'s')+' left of 5.</p>';
-      else h+='<p class="err"><strong>Trial ended.</strong> Your data is safe — unlock below to keep going.</p>';
+      else h+='<p class="err"><strong>Trial ended.</strong> Your data is safe, unlock below to keep going.</p>';
       h+='<div class="row"><div style="border:1px solid var(--line);border-radius:10px;padding:10px 14px"><div class="tiny">FOUNDING LAUNCH</div><strong style="font-size:1.3rem">$23</strong> <span class="muted">one-time</span></div>'+
         '<div style="border:1px solid var(--line);border-radius:10px;padding:10px 14px"><div class="tiny">REGULAR</div><strong style="font-size:1.3rem">$38</strong> <span class="muted">one-time</span></div></div>'+
         '<label>Payment link (set by the seller)</label><input id="licPay" value="'+escA(L.paymentLink||'')+'" placeholder="Leave empty until the seller gives you a link">'+
@@ -3356,13 +3359,13 @@
         (L.paymentLink?'<a href="'+escA(L.paymentLink)+'" target="_blank" rel="noopener"><button type="button" class="primary">Pay & unlock</button></a>':'<button type="button" disabled>Ask the seller for the payment link</button>')+'</div>'+
         '<label>Unlock code</label><div class="row"><input id="licCode" class="grow" placeholder="Enter the code the seller gave you" autocomplete="off"><button type="button" class="primary" id="licUnlock">Unlock</button></div><p id="licMsg"></p>';
       if(st==='unlocked'){
-        h+='<h3>Owner controls</h3><p class="muted">For the family who owns this board — or for demoing the trial to a friend.</p><div class="row">'+
+        h+='<h3>Owner controls</h3><p class="muted">For the family who owns this board, or for demoing the trial to a friend.</p><div class="row">'+
           '<button type="button" id="ownSet">Set this device as Owner (never locks)</button>'+
           '<button type="button" id="ownTrial">Restart a fresh 5-day trial (demo)</button></div><p id="ownMsg" class="okmsg"></p>';
       }
       h+=setGroupClose();
       /* vision reset */
-      h+=setGroupOpen('vision','Vision reset', DB.vision.mission?'Vision is written — clear it to start fresh':'Vision is blank')+'<p class="muted">Starting with another family\u2019s example and ready to write your own? This clears only the vision words, targets and cards — nothing else.</p>'+
+      h+=setGroupOpen('vision','Vision reset', DB.vision.mission?'Vision is written, clear it to start fresh':'Vision is blank')+'<p class="muted">Starting with another family\u2019s example and ready to write your own? This clears only the vision words, targets and cards, nothing else.</p>'+
         '<button type="button" class="danger" id="vsClear">Clear vision and start fresh</button> <span id="vsClearMsg" class="okmsg"></span>'+setGroupClose();
       /* data */
       h+=setGroupOpen('data','Your data','Export, import, or reset this device')+'<p class="muted">'+(syncOn()?'This board is stored on this device and synced to your family board (sync is on). Download a backup, or import one to move to a new device.':'Everything on this board is stored on this device only (sync is off). Download a backup, or import one to move to a new device.')+'</p>'+
@@ -3380,13 +3383,13 @@
       const isNew=!p; p=p||{name:'',nickname:'',role:'child',age:'',color:'#5f7f52',avatar:'',care:''};
       let photoVal=p.avatar||'';
       openDlg(dlgHead(isNew?'Add a person or pet':'Edit '+(p.name||'profile'))+
-        '<label>Role — first, because it decides what they see and can do</label>'+rolePickerHTML('pfRole',roleKeyForRole(p.role))+
+        '<label>Role, first, because it decides what they see and can do</label>'+rolePickerHTML('pfRole',roleKeyForRole(p.role))+
         '<label>Name</label><input id="pfName" value="'+escA(p.name)+'">'+
         '<label>Nickname (optional)</label><input id="pfNick" value="'+escA(p.nickname||'')+'">'+
         '<div class="row"><div class="grow"><label>Age</label><input id="pfAge" type="number" min="0" value="'+(p.age??'')+'"></div>'+
         '<div class="grow"><label>Colour</label><input id="pfColor" type="color" value="'+escA(p.color||'#5f7f52')+'" style="padding:.2rem"></div></div>'+
         '<label>Photo (optional)</label><div class="row" style="align-items:center"><span id="pfPhotoPrev">'+avatarHTML(p,'lg')+'</span><div class="grow"><input type="file" id="pfPhoto" accept="image/*" aria-label="Choose a photo" style="padding:.35rem"><div class="tiny">Pick a photo and it is shrunk to a tiny thumbnail on this device before saving, so the board stays small enough to sync.</div></div><button type="button" class="small" id="pfPhotoClear"'+(photoVal?'':' style="display:none"')+'>Remove photo</button></div>'+
-        '<label>Caregiver info — allergies, emergency contacts, notes for a sitter</label><textarea id="pfCare">'+esc(p.care||'')+'</textarea>'+
+        '<label>Caregiver info, allergies, emergency contacts, notes for a sitter</label><textarea id="pfCare">'+esc(p.care||'')+'</textarea>'+
         '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" id="pfSave">Save</button></div>');
       const pfPhoto=$('#pfPhoto');
       if(pfPhoto) pfPhoto.addEventListener('change',()=>{
@@ -3421,13 +3424,13 @@
         const code=genFamilyCode();
         syncCfg={code,version:0,lastSyncedAt:'',pending:true,forcePush:false}; persistSyncCfg(); setLastSyncedDoc(null); updateSyncDot();
         const slot=$('#syncNewCode');
-        if(slot) slot.innerHTML='<label>Your family code — write it down, you\u2019ll type it on your other devices</label><div class="row"><span class="synccode grow">'+esc(code)+'</span><button type="button" id="syncCopyBtn">Copy code</button></div>';
+        if(slot) slot.innerHTML='<label>Your family code, write it down, you\u2019ll type it on your other devices</label><div class="row"><span class="synccode grow">'+esc(code)+'</span><button type="button" id="syncCopyBtn">Copy code</button></div>';
         const cb=$('#syncCopyBtn'); if(cb) cb.addEventListener('click',copySyncCode);
         turnOn.disabled=true;
         const msg=$('#syncOnMsg'); if(msg) msg.innerHTML='<span class="muted">Sending this board up… the free server may be napping, so this can take up to a minute.</span>';
         const ok=await syncPush(60000);
         if(ok){ render(); setTimeout(()=>{const c=$('#syncCard'); if(c)c.scrollIntoView({behavior:motionPreference.matches?'instant':'smooth',block:'start'});},60); }
-        else if(msg) msg.innerHTML='<span class="okmsg">Sync is on for this family. The first send is still pending — it will go up at the next successful contact, or tap Sync now in a moment.</span>';
+        else if(msg) msg.innerHTML='<span class="okmsg">Sync is on for this family. The first send is still pending, it will go up at the next successful contact, or tap Sync now in a moment.</span>';
         if(!ok) setTimeout(()=>{ if(view==='settings') render(); },900);
       });
       const joinBtn=$('#syncJoinBtn');
@@ -3439,11 +3442,11 @@
         if(msg) msg.innerHTML='<span class="muted">Looking for that family board… the free server may be napping, so this can take up to a minute.</span>';
         let srv=null, failed=false;
         try{ srv=await syncGetBoard(code,60000); }catch(e){ failed=true; }
-        if(failed){ if(msg)msg.innerHTML='<span class="err">We couldn\u2019t reach the sync server just now. Your board here is untouched — check your connection and try again.</span>'; joinBtn.disabled=false; return; }
-        if(!srv||!srv.doc){ if(msg)msg.innerHTML='<span class="err">No family board was found for that code. Check the code for typos — it looks like word-word-word-1234.</span>'; joinBtn.disabled=false; return; }
+        if(failed){ if(msg)msg.innerHTML='<span class="err">We couldn\u2019t reach the sync server just now. Your board here is untouched, check your connection and try again.</span>'; joinBtn.disabled=false; return; }
+        if(!srv||!srv.doc){ if(msg)msg.innerHTML='<span class="err">No family board was found for that code. Check the code for typos, it looks like word-word-word-1234.</span>'; joinBtn.disabled=false; return; }
         openDlg(dlgHead('Join this family board?')+
-          '<p>Joining <strong>'+esc(code)+'</strong> will <strong>replace this device\u2019s current board</strong> with the family board — the demo family and anything on this screen now will be swapped for your family\u2019s board. The family board itself is safe, and this device will keep syncing with it from here on.</p>'+
-          '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" id="joinConfirm">Yes — replace this board with the family board</button><button type="button" id="joinCancel">Not yet</button></div>');
+          '<p>Joining <strong>'+esc(code)+'</strong> will <strong>replace this device\u2019s current board</strong> with the family board, the demo family and anything on this screen now will be swapped for your family\u2019s board. The family board itself is safe, and this device will keep syncing with it from here on.</p>'+
+          '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" id="joinConfirm">Yes, replace this board with the family board</button><button type="button" id="joinCancel">Not yet</button></div>');
         $('#joinCancel').addEventListener('click',()=>{ closeDlg(); joinBtn.disabled=false; if(msg)msg.innerHTML=''; });
         $('#joinConfirm').addEventListener('click',()=>{
           syncCfg={code,version:0,lastSyncedAt:'',pending:false,forcePush:false}; persistSyncCfg();
@@ -3461,7 +3464,7 @@
         let ok=true;
         if(pulled==='applied'){ render(); return; }
         if(pulled==='nob'||syncCfg.pending) ok=await syncPush(60000);
-        if(msg) msg.innerHTML= ok?'<span class="okmsg">All synced ✓</span>':'<span class="err">Still pending — the server didn\u2019t answer. Your changes are safe here and will catch up at the next successful contact.</span>';
+        if(msg) msg.innerHTML= ok?'<span class="okmsg">All synced ✓</span>':'<span class="err">Still pending, the server didn\u2019t answer. Your changes are safe here and will catch up at the next successful contact.</span>';
         nowBtn.disabled=false; refreshSyncCardBits();
       });
       const copyBtn=$('#syncCopyBtn');
@@ -3472,7 +3475,7 @@
           syncCfg=null; persistSyncCfg(); setLastSyncedDoc(null); clearTimeout(syncTimer); updateSyncDot(); render();
           setTimeout(()=>{const c=$('#syncCard'); if(c)c.scrollIntoView({behavior:motionPreference.matches?'instant':'smooth',block:'start'});},60);
         }else{
-          stopBtn.dataset.arm='1'; stopBtn.textContent='Tap again to confirm — this device keeps its board, just unsynced';
+          stopBtn.dataset.arm='1'; stopBtn.textContent='Tap again to confirm, this device keeps its board, just unsynced';
           setTimeout(()=>{delete stopBtn.dataset.arm; stopBtn.textContent='Stop syncing on this device';},4000);
         }
       });
@@ -3480,10 +3483,10 @@
       $('#licUnlock').addEventListener('click',async()=>{
         const tier=await tryUnlock($('#licCode').value);
         if(tier){L.unlocked=true;L.tier=tier;save();hideLock();celebrate('Unlocked!','This board is yours for good. Welcome, founder.','🔓');render();}
-        else $('#licMsg').innerHTML='<span class="err">That code didn\u2019t match — check for typos and try again.</span>';
+        else $('#licMsg').innerHTML='<span class="err">That code didn\u2019t match, check for typos and try again.</span>';
       });
       const ownSet=$('#ownSet'), ownTrial=$('#ownTrial');
-      if(ownSet)ownSet.addEventListener('click',()=>{L.owner=true;save();$('#ownMsg').textContent='This device is the Owner\u2019s — it will never lock.';setTimeout(render,800);});
+      if(ownSet)ownSet.addEventListener('click',()=>{L.owner=true;save();$('#ownMsg').textContent='This device is the Owner\u2019s, it will never lock.';setTimeout(render,800);});
       if(ownTrial)ownTrial.addEventListener('click',()=>{
         if(ownTrial.dataset.arm){L.owner=false;L.unlocked=false;L.tier='';L.trialStart=todayStr();save();render();}
         else{ownTrial.dataset.arm='1';ownTrial.textContent='Tap again to confirm restart';setTimeout(()=>{delete ownTrial.dataset.arm;ownTrial.textContent='Restart a fresh 5-day trial (demo)';},3500);}
@@ -3496,20 +3499,20 @@
       app.querySelectorAll('[data-p-del]').forEach(b=>b.addEventListener('click',()=>{DB.people=DB.people.filter(p=>p.id!==b.dataset.pDel);save();render();}));
       $('#duAdd').addEventListener('click',()=>{const n=$('#duName').value.trim(); if(!n)return; DB.duties.push({id:uid(),name:n,day:+$('#duDay').value,person:$('#duPerson').value});save();render();});
       app.querySelectorAll('[data-duty-del]').forEach(b=>b.addEventListener('click',()=>{DB.duties=DB.duties.filter(d=>d.id!==b.dataset.dutyDel);save();render();}));
-      $('#wxSave').addEventListener('click',()=>{S.zip=$('#wxZip').value.trim();S.weatherFallback=$('#wxFb').value.trim();S.unit=$('#wxUnit').checked?'C':'F';save();wxCache=null;$('#wxMsg').textContent='Saved — fetching…';loadWeather().then(()=>{$('#wxMsg').textContent=wxErr?'Saved, but the forecast didn\u2019t load — your fallback line will show instead.':'Saved and loaded.';});});
+      $('#wxSave').addEventListener('click',()=>{S.zip=$('#wxZip').value.trim();S.weatherFallback=$('#wxFb').value.trim();S.unit=$('#wxUnit').checked?'C':'F';save();wxCache=null;$('#wxMsg').textContent='Saved, fetching…';loadWeather().then(()=>{$('#wxMsg').textContent=wxErr?'Saved, but the forecast didn\u2019t load, your fallback line will show instead.':'Saved and loaded.';});});
       $('#dpSave').addEventListener('click',()=>{S.idleMode=$('#dpMode').value;S.wallpaper=$('#dpWall').value.trim();
         $$('.dpCard').forEach(c=>S.displayCards[c.value]=c.checked); save(); render();});
       $('#dpPreview').addEventListener('click',()=>{S.idleMode=$('#dpMode').value; openDisplay(S.idleMode);});
       $('#vsClear').addEventListener('click',()=>{
         const btn=$('#vsClear');
-        if(btn.dataset.arm){DB.vision={framing:'Write the vision and make it plain. — Habakkuk 2:2',mission:'',statement:'',values:[],targets:[],cards:[],cleared:true};save();$('#vsClearMsg').textContent='Vision cleared — a blank page, ready for your family\u2019s words.';setTimeout(render,900);}
+        if(btn.dataset.arm){DB.vision={framing:'Write the vision and make it plain. — Habakkuk 2:2',mission:'',statement:'',values:[],targets:[],cards:[],cleared:true};save();$('#vsClearMsg').textContent='Vision cleared, a blank page, ready for your family\u2019s words.';setTimeout(render,900);}
         else{btn.dataset.arm='1';btn.textContent='Tap again to confirm clear';setTimeout(()=>{delete btn.dataset.arm;btn.textContent='Clear vision and start fresh';},3500);}
       });
       app.querySelectorAll('[data-cb-restore]').forEach(btn=>btn.addEventListener('click',()=>{
         const arr=loadConflictBackups(); const b=arr[+btn.dataset.cbRestore]; if(!b) return;
         openDlg(dlgHead('Restore this backup?')+
           '<p>Restoring the backup from <strong>'+esc(fmtSyncTime(b.at))+'</strong> will <strong>replace the board on this device</strong> with that saved copy.'+(syncOn()?' It will be pushed to your family board at the next sync.':'')+'</p>'+
-          '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" id="cbRestoreYes">Yes — restore this backup</button><button type="button" id="cbRestoreNo">Not yet</button></div>');
+          '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" id="cbRestoreYes">Yes, restore this backup</button><button type="button" id="cbRestoreNo">Not yet</button></div>');
         $('#cbRestoreNo').addEventListener('click',closeDlg);
         $('#cbRestoreYes').addEventListener('click',()=>{
           DB=migrate(b.doc);
@@ -3528,13 +3531,13 @@
       $('#dtImport').addEventListener('change',e=>{
         const f=e.target.files[0]; if(!f)return;
         const r=new FileReader();
-        r.onload=()=>{try{const data=JSON.parse(r.result); if(!data||!Array.isArray(data.people))throw new Error('shape'); DB=migrate(data); save(); $('#dtMsg').innerHTML='<span class="okmsg">Imported — welcome back.</span>'; setTimeout(render,700);}catch(err){$('#dtMsg').innerHTML='<span class="err">That file didn\u2019t look like a MotherBoard export. Nothing was changed.</span>';}};
+        r.onload=()=>{try{const data=JSON.parse(r.result); if(!data||!Array.isArray(data.people))throw new Error('shape'); DB=migrate(data); save(); $('#dtMsg').innerHTML='<span class="okmsg">Imported, welcome back.</span>'; setTimeout(render,700);}catch(err){$('#dtMsg').innerHTML='<span class="err">That file didn\u2019t look like a MotherBoard export. Nothing was changed.</span>';}};
         r.readAsText(f);
       });
       $('#dtReset').addEventListener('click',()=>{
         const btn=$('#dtReset');
         if(btn.dataset.arm){localStorage.removeItem(LSKEY); localStorage.removeItem(BACKUP_KEY); localStorage.removeItem(FEED_CACHE_KEY); feedCache={}; syncCfg=null; persistSyncCfg(); setLastSyncedDoc(null); clearTimeout(syncTimer); DB=seedData(); save(); viewer='all'; justMe=false; view='board'; render();}
-        else{btn.dataset.arm='1';btn.textContent='Tap again to confirm — this wipes this device';setTimeout(()=>{delete btn.dataset.arm;btn.textContent='Reset everything on this device';},3500);}
+        else{btn.dataset.arm='1';btn.textContent='Tap again to confirm, this wipes this device';setTimeout(()=>{delete btn.dataset.arm;btn.textContent='Reset everything on this device';},3500);}
       });
     }
 
@@ -3590,7 +3593,7 @@
       const dc=$('#dispClock'); if(dc) dc.textContent=now.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
       const clock='<div class="clock">'+now.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'')+'</div><div style="opacity:.85">'+now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'</div>';
       const wxLine=wxCache?'<div style="font-size:1.3rem;margin-top:8px">'+(WXICON[wxCache.cur.weather_code]||'🌡️')+' '+Math.round(wxCache.cur.temperature_2m)+'°'+wxCache.unit+' · '+(WXTXT[wxCache.cur.weather_code]||'')+'</div>':'<div style="margin-top:8px;opacity:.85">'+esc(DB.settings.weatherFallback)+'</div>';
-      exit.innerHTML=parents().map(p=>'<button type="button" data-exit-parent="'+p.id+'">'+avatarHTML(p,'sm')+' '+esc(p.nickname||p.name)+' — tap to exit</button>').join('')+'<button type="button" data-exit-any>Close</button>';
+      exit.innerHTML=parents().map(p=>'<button type="button" data-exit-parent="'+p.id+'">'+avatarHTML(p,'sm')+' '+esc(p.nickname||p.name)+', tap to exit</button>').join('')+'<button type="button" data-exit-any>Close</button>';
       exit.querySelectorAll('[data-exit-parent],[data-exit-any]').forEach(b=>b.addEventListener('click',closeDisplay));
       wall.style.display='none';
       if(dispMode==='clock'){ c.innerHTML=clock; return; }

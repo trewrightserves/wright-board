@@ -145,7 +145,7 @@
       .titem.done .box{background:var(--good);border-color:var(--good)}
       .titem.done .tt{text-decoration:line-through}
       .tag{font-size:.875rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--sage);
-        border:1px solid transparent;border-radius:999px;padding:.12rem .5rem;color:var(--tagink)}
+        border:1px solid transparent;border-radius:999px;padding:.12rem .5rem;color:var(--tagink);white-space:nowrap}
       .tag.warn{background:#f7e3b0;color:#5c4300;border-color:#d9b84a}
       @media (prefers-color-scheme: dark){.tag.warn{background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
       /* vision */
@@ -1620,7 +1620,7 @@
       h+='<div class="card"><h2>Meals</h2>';
       SLOTS.forEach(([slot,label])=>{
         const m=mealAt(T,slot), cp=m.cook?person(m.cook):null;
-        h+='<button type="button" class="navrow meal-preview" data-goto="meals"><span class="tag" style="flex:0 0 5.4rem;text-align:center">'+label+'</span><span class="grow" style="text-align:left">'+(m.name?esc(m.name):'<span class="muted">Not planned yet</span>')+(cp?' <span class="muted" style="font-size:.85rem;font-weight:400">· '+esc(cp.nickname||cp.name)+' is cooking</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
+        h+='<button type="button" class="navrow meal-preview" data-goto="meals"><span class="tag" style="flex:0 0 auto;min-width:5.4rem;text-align:center">'+label+'</span><span class="grow" style="text-align:left">'+(m.name?esc(m.name):'<span class="muted">Not planned yet</span>')+(cp?' <span class="muted" style="font-size:.85rem;font-weight:400">· '+esc(cp.nickname||cp.name)+' is cooking</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
       });
       h+='</div>';
       /* 5 · Calendar — this week, a coloured dot and day label per event */

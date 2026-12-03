@@ -20,7 +20,7 @@
         --gold:#c5a46d; --trace:#c5a46d;
         --sage:#e4ecdb; --sky:#dcecf5; --butter:#fbe8a8; --peach:#f5d8c7; --rose:#f5d8c7;
         --tagink:#4e6b43;
-        --shadow:0 6px 24px rgba(101,90,40,.08),0 1px 3px rgba(101,90,40,.05);
+        --shadow:0 2px 8px rgba(101,90,40,.07);
         --radius:18px;
         color-scheme:light;
       }
@@ -34,11 +34,11 @@
           --gold:#e3c878; --trace:#c5a46d;
           --sage:#2b4530; --sky:#27455c; --butter:#4d421f; --peach:#51351f; --rose:#4e2f26;
           --tagink:#c4e0aa;
-          --shadow:0 6px 24px rgba(0,0,0,.45);
+          --shadow:0 2px 8px rgba(0,0,0,.18);
           color-scheme:dark;
         }
         button.primary{color:#1d2b16}
-        .feelbtn.on{color:#1d2b16}
+        .feelbtn.on,.pchip.on,nav.tabs button.on{color:#1d2b16}
         .tabbadge{color:#1d2b16}
         nav.tabs button.on .tabbadge{color:#f7ecc8}
         .hcell.on,.titem.done .box,.mealsaved{color:#1d2b16}
@@ -60,7 +60,7 @@
       button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
         border-radius:12px;padding:.45rem .8rem;font-weight:600}
       button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--sage) 45%, var(--card))}
-      button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+      button.primary{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
       button.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
       button.ghost{background:transparent}
       button.small{min-height:2.75rem;padding:.45rem .6rem;font-size:.85rem;border-radius:8px}
@@ -106,30 +106,25 @@
       .trialpill{background:var(--gold);color:#241a02;border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.85rem}
       nav.tabs{display:flex;gap:.35rem;flex-wrap:wrap;padding:.15rem 14px .55rem;max-width:1180px;margin:0 auto}
       nav.tabs button{border-radius:999px;padding:.55rem .95rem;background:var(--card);min-height:2.75rem;display:inline-flex;align-items:center;gap:.35rem}
-      nav.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+      nav.tabs button.on{background:var(--accent-deep);color:#fff;border-color:var(--accent)}
       nav.tabs button.on:hover{background:var(--accent-deep)}
-      .tabbadge{background:var(--accent);color:#fff;border-radius:999px;min-width:1.35rem;height:1.35rem;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;padding:0 .3rem}
+      .tabbadge{background:var(--accent-deep);color:#fff;border-radius:999px;min-width:1.35rem;height:1.35rem;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;padding:0 .3rem}
       nav.tabs button.on .tabbadge{background:var(--butter);color:#5c4300}
       /* layout */
       .grid{display:grid;gap:14px}
       .cols2{grid-template-columns:1fr}
-      @media(min-width:760px){.cols2{grid-template-columns:1fr 1fr}}
-      @media(min-width:1020px){.cols3{grid-template-columns:1fr 1fr 1fr}}
+      @media(min-width:760px){.cols2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+      @media(min-width:1020px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
       .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
       .card h2{font-size:1.2rem;margin-bottom:.4rem}
       .card h3{font-size:1.02rem;margin:.6rem 0 .3rem}
-      /* pastel header bands, like the dashboard concept: a card whose first
-         child is its heading gets a tinted band across the top, cycling the
-         sheet's sky, butter, peach and pale sage; standalone cards rest on sky. */
-      .card>h2:first-child{background:var(--sky);margin:-16px -16px 12px;padding:11px 16px;border-bottom:1px solid var(--line);border-radius:17px 17px 0 0;font-size:1.12rem}
-      .grid>.card:nth-child(4n+2)>h2:first-child{background:var(--butter)}
-      .grid>.card:nth-child(4n+3)>h2:first-child{background:var(--peach)}
-      .grid>.card:nth-child(4n)>h2:first-child{background:var(--sage)}
+      /* Shared quiet sky band keeps card headings stable when cards are hidden. */
+      .card>h2:first-child{background:var(--sky);margin:-16px -16px 12px;padding:11px 16px;border-bottom:1px solid var(--line);border-radius:17px 17px 0 0;font-size:1.12rem;min-height:2.8rem;display:flex;align-items:center}
       .muted{color:var(--ink2);font-size:.9rem}
-      .tiny{font-size:.78rem;color:var(--ink2)}
+      .tiny{font-size:.875rem;color:var(--ink2)}
       .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
       .row>*{flex:0 1 auto}
-      .grow{flex:1 1 10rem}
+      .grow{flex:1 1 10rem;min-width:0}
       .secttl{font-size:1.55rem;margin:20px 0 4px;color:var(--ink)}
       .sub{color:var(--ink2);margin:0 0 12px}
       /* people */
@@ -149,7 +144,7 @@
       .titem.done{opacity:.62}
       .titem.done .box{background:var(--good);border-color:var(--good)}
       .titem.done .tt{text-decoration:line-through}
-      .tag{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--sage);
+      .tag{font-size:.875rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--sage);
         border:1px solid transparent;border-radius:999px;padding:.12rem .5rem;color:var(--tagink)}
       .tag.warn{background:#f7e3b0;color:#5c4300;border-color:#d9b84a}
       @media (prefers-color-scheme: dark){.tag.warn{background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
@@ -160,9 +155,12 @@
           radial-gradient(420px 190px at 88% 118%, rgba(197,164,109,.5), rgba(197,164,109,0) 65%),
           linear-gradient(120deg,#e4ecdb,#fcefbe 55%,#f7e3d0);
         color:#46583f;border:1px solid var(--line);border-radius:var(--radius);
-        padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-      .visionbanner .frame{font-style:italic;color:#a8842f;font-weight:700}
+        padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+      .visionbanner .frame{font-style:italic;color:var(--accent-deep);font-weight:700}
       .visionbanner h2{font-size:1.5rem;margin:.3rem 0}
+      /* no vision written yet: the card hugs its content instead of
+         stretching to the tall form */
+      .visionbanner.visionfit h2{font-size:1.3rem}
       .vcard{border-radius:var(--radius);padding:14px;color:#fff;min-height:120px;display:flex;flex-direction:column;gap:.35rem;box-shadow:var(--shadow)}
       .vcard h3{font-size:1.15rem}
       .bar{height:12px;background:color-mix(in srgb,var(--ink) 13%, transparent);border-radius:999px;overflow:hidden}
@@ -179,8 +177,8 @@
       .calday .more{font-size:.65rem;color:var(--ink2)}
       /* calendar person filter chips + connected calendar feeds */
       .pchip{border-radius:999px;padding:.5rem .85rem;min-height:2.75rem;display:inline-flex;align-items:center;gap:.4rem}
-      .pchip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-      .feedswatch{width:2.4rem;height:2.4rem;min-height:2.4rem;border-radius:50%;border:2px solid var(--line);padding:0;flex:0 0 auto}
+      .pchip.on{background:var(--accent-deep);color:#fff;border-color:var(--accent)}
+      .feedswatch{width:2.75rem;height:2.75rem;min-height:2.75rem;border-radius:50%;border:2px solid var(--line);padding:0;flex:0 0 auto}
       .feedswatch.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
       .weekrow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
       @media(max-width:700px){.weekrow{grid-template-columns:1fr}.calday{min-height:56px}}
@@ -193,7 +191,7 @@
       .coin{color:var(--gold)}
       /* feelings */
       .feelbtn{font-size:1rem;padding:.5rem .7rem;border-radius:999px}
-      .feelbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+      .feelbtn.on{background:var(--accent-deep);color:#fff;border-color:var(--accent)}
       /* wheel + timers */
       .wheelwrap{display:flex;flex-direction:column;align-items:center;gap:10px}
       #wheel{max-width:320px;width:100%;height:auto}
@@ -279,7 +277,7 @@
       .segrow{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}
       .seg{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.55rem .8rem;min-height:2.75rem;font-weight:700;cursor:pointer;font-size:.95rem;color:var(--ink)}
       .seg input{width:1.1rem;height:1.1rem;min-height:0}
-      .seg:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+      .seg:has(input:checked){background:var(--accent-deep);color:#fff;border-color:var(--accent)}
       /* slim vision strip + sample banner */
       .visionstrip{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:linear-gradient(120deg,#e4ecdb,#fcefbe 55%,#f7e3d0);color:#46583f;border-radius:var(--radius);padding:.65rem .9rem;min-height:2.75rem;border:1px solid var(--line);box-shadow:var(--shadow)}
       .visionstrip .vs-text{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Georgia,serif}
@@ -288,14 +286,14 @@
       /* Board concept grid — the dashboard arrangement from the Light and
          Airy concept sheet: eight cards in concept order, the Family Vision
          card tall at top-left; on phones the same cards stack in order */
-      .boardgrid{grid-template-columns:1fr}
+      .boardgrid{grid-template-columns:minmax(0,1fr);align-items:start}
       @media(min-width:760px){
-        .boardgrid{grid-template-columns:1fr 1fr}
-        .bcard-vision{grid-row:span 2}
+        .boardgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+        .bcard-vision:not(.visionfit){grid-row:span 2}
         .bcard-pulse{grid-column:span 2}
       }
       @media(min-width:1100px){
-        .boardgrid{grid-template-columns:repeat(3,1fr)}
+        .boardgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
         .bcard-pulse{grid-column:auto}
       }
       /* plain tappable rows inside the concept cards */
@@ -305,7 +303,7 @@
       .navrow .chev{margin-left:auto;color:var(--ink2);font-size:1.2rem;flex:0 0 auto}
       .cbox{width:1.55rem;height:1.55rem;border-radius:50%;border:2px solid var(--ink2);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:.85rem}
       .cbox.on{background:var(--good);border-color:var(--good)}
-      .calrow{display:flex;gap:.55rem;align-items:center;width:100%;padding:.45rem .1rem;border-bottom:1px dashed var(--line);min-height:2.6rem}
+      .calrow{display:flex;gap:.55rem;align-items:center;width:100%;padding:.45rem .1rem;border-bottom:1px dashed var(--line);min-height:2.75rem;min-width:2.75rem}
       .calrow:last-child{border-bottom:none}
       button.calrow{background:transparent;border:none;border-bottom:1px dashed var(--line);border-radius:0;text-align:left;font-weight:600}
       button.calrow:hover{background:color-mix(in srgb,var(--sage) 35%, transparent);border-color:var(--line)}
@@ -316,6 +314,8 @@
       .pulse .ringwrap{position:relative;width:76px;height:76px;flex:0 0 auto}
       .pulse .ringpct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;font-family:Georgia,serif}
       .pulse .ringlbl{font-size:.8rem;font-weight:700;color:var(--ink2)}
+      .pulse .ringpct.nd{color:var(--ink2)}
+      .pulse .ringnote{font-size:.875rem;color:var(--ink2)}
       .moregroup{font-size:1.05rem;margin:16px 0 2px;color:var(--ink2)}
       .disphint{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;z-index:4;background:rgba(24,34,27,.78);color:#f2f0dd;border:1px solid rgba(242,240,221,.4);border-radius:999px;padding:.6rem 1rem;font-weight:700;transition:opacity .8s ease;max-width:92vw;text-align:center}
       .disphint.fade{opacity:0;pointer-events:none}
@@ -331,12 +331,55 @@
       .choicecard .cc-sub{display:block;font-weight:400;font-size:.9rem;color:var(--ink2);margin-top:.15rem}
       button.choicecard.primary .cc-sub{color:#ffe9d6}
       /* parent PIN pad */
-      .pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;max-width:270px;margin:.6rem auto 0}
+      .pinpad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;max-width:270px;margin:.6rem auto 0}
       .pinpad button{font-size:1.3rem;min-height:3.4rem;border-radius:12px;font-weight:800}
       .pindots{display:flex;gap:.65rem;justify-content:center;margin:.9rem 0 .2rem}
       .pindot{width:1rem;height:1rem;border-radius:50%;border:2px solid var(--ink2);display:inline-block}
       .pindot.on{background:var(--ink);border-color:var(--ink)}
       #pinLockBtn[aria-pressed="true"]{border-color:var(--gold)}
+
+      /* Pass 2: resilient cards and compact device controls. */
+      .card,.visionbanner,.row>*{min-width:0}
+      .card,.visionbanner,.navrow,.calrow,.personrow{overflow-wrap:anywhere}
+      .fixed-count{flex:0 0 auto}
+      .boardgrid .card>p{margin:0 0 12px}
+      .boardgrid .visionbanner>h2{background:var(--sky);margin:-16px -16px 12px;padding:11px 16px;border-bottom:1px solid var(--line);border-radius:17px 17px 0 0;min-height:2.8rem;display:flex;align-items:center}
+      .card-actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+      .visionbanner{background:var(--card);color:var(--ink);overflow:visible}
+      .visionbanner h2,.visionbanner.visionfit h2{font-size:1.12rem;margin:0 0 12px}
+      .visionbanner .frame{color:var(--ink2);font-style:normal}
+      .vision-mission{font:1.25rem Georgia,serif;margin:8px 0}
+      .brandwrap,.brand{min-width:0}
+      .brand{overflow-wrap:anywhere}
+      .device-menu{position:relative}
+      .device-menu summary{min-height:44px;padding:10px;cursor:pointer;border:1px solid var(--line);border-radius:12px}
+      .device-controls{position:absolute;right:0;top:100%;width:min(300px,90vw);padding:12px;display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);z-index:45}
+      .hcell{min-width:44px;min-height:44px;height:auto;padding:4px}
+      .habitgrid{grid-template-columns:repeat(7,minmax(44px,1fr));overflow-x:auto}
+      .habitgrid>span:first-child,.habitgrid>span:nth-child(9){grid-column:1 / -1}
+      .calday{min-width:44px}
+      @media(max-width:759px){
+        header.top{position:relative}
+        .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+        .topbar>.spacer{display:none}
+        .brand{font-size:1.2rem}.brand small{font-size:.6rem}
+        .viewer{grid-row:2;grid-column:1 / -1;flex-wrap:nowrap;min-width:0}
+        .viewer select{flex:1;min-width:0;width:100%}
+        .device-menu{grid-column:2;grid-row:1}
+        nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+        nav.tabs button{justify-content:center;padding:8px 2px;font-size:.875rem;min-width:0;flex-wrap:wrap;border-radius:10px;overflow-wrap:anywhere}
+        .meal-preview{display:grid;grid-template-columns:minmax(0,1fr) auto}
+        .meal-preview>.tag{grid-column:1}.meal-preview>.grow{grid-row:2;grid-column:1}.meal-preview>.chev{grid-row:1 / span 2;grid-column:2}
+        .calgrid{grid-template-columns:minmax(0,1fr)}
+        .caldow,.calblank{display:none}
+        .calday .ev{white-space:normal;overflow-wrap:anywhere}
+      }
+      @media(prefers-color-scheme:dark){
+        button.primary,.feelbtn.on,.pchip.on,nav.tabs button.on,.tabbadge,.seg:has(input:checked){color:#1d2b16}
+        button.choicecard.primary .cc-sub{color:#1d2b16}
+        .hcell.on,.titem.done .box,.mealsaved{color:#1d2b16}
+        nav.tabs button.on .tabbadge{color:var(--ink)}
+      }
     </style>
   </head>
   <body>
@@ -347,17 +390,18 @@
           <svg class="logo" width="42" height="39" viewBox="0 0 48 44" aria-hidden="true"><g fill="none" stroke="#98b08c" stroke-width="1.2" stroke-linecap="round"><path d="M24 22.4 V16.6"/><path d="M19.6 24.2 L16.9 21.5"/><path d="M17.4 28 H14.8"/><path d="M30.6 28 H33.2"/><path d="M24 33.4 V35.6"/></g><g fill="#c5a46d"><circle cx="24" cy="15" r="1.6"/><circle cx="15.9" cy="20.5" r="1.5"/><circle cx="13.4" cy="28" r="1.5"/><circle cx="34.6" cy="28" r="1.5"/><circle cx="24" cy="36.9" r="1.3"/></g><path d="M33.5 12.2 V8 H36.5 V15.2" fill="none" stroke="#7c9a74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 21 L24 5 L43 21" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round"/><path d="M11.5 19.5 V39 H36.5 V19.5" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 33.6c-4.9-3.5-7-5.9-7-8.7a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 2.8-2.1 5.2-7 8.7z" fill="#fbedbe" stroke="#c5a46d" stroke-width="1.8" stroke-linejoin="round"/></svg>
           <div class="brand">Mother<span class="uswash">Board</span><small>Founders Edition</small></div>
         </div>
-        <span class="prov">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</span>
+
+                <span class="prov">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</span>
         <div class="spacer"></div>
-        <span id="trialPill"></span>
-        <button id="syncBtn" type="button" class="syncbtn" title="Family sync — tap to open sync settings"><span class="syncdot off" id="syncDot"></span><span id="syncLbl" style="font-size:.85rem">Sync off</span></button>
         <div class="viewer">
           <label for="viewerSel" style="margin:0">Show:</label>
           <select id="viewerSel" aria-label="Show"></select>
         </div>
+        <details class="device-menu"><summary>Device</summary><div class="device-controls">        <span id="trialPill"></span>
+        <button id="syncBtn" type="button" class="syncbtn" title="Family sync — tap to open sync settings"><span class="syncdot off" id="syncDot"></span><span id="syncLbl" style="font-size:.85rem">Sync off</span></button>
         <button id="pinLockBtn" type="button" style="display:none" title="Parent controls lock — tap to lock or unlock">🔒 Locked</button>
         <button id="privacyBtn" type="button">Privacy mode</button>
-        <button id="displayBtn" type="button">Display</button>
+        <button id="displayBtn" type="button">Display</button></div></details>
       </div>
       <nav class="tabs" id="tabs" aria-label="Sections"></nav>
       <div class="traceband" aria-hidden="true"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" focusable="false"><g fill="none" stroke="#c5a46d" stroke-width="1.5"><path d="M-4 10 H150 l12 -6 h140"/><path d="M336 12 H520 l12 -4 h150"/><path d="M716 4 H898 l12 6 h150"/><path d="M1094 6 H1204"/></g><g fill="#c5a46d"><circle cx="318" cy="4" r="2.6"/><circle cx="698" cy="8" r="2.6"/><circle cx="1076" cy="10" r="2.6"/></g></svg></div>
@@ -392,12 +436,12 @@
       <div class="above" style="max-width:640px;width:100%">
         <svg width="300" height="86" viewBox="0 0 300 86" aria-hidden="true" style="max-width:78vw;height:auto"><g fill="none" stroke="#c5a46d" stroke-width="1.4" opacity=".85"><path d="M126 43 H84 l-12 -12 H34"/><path d="M126 55 H92 l-10 10 H44"/><path d="M174 43 H216 l12 -12 h38"/><path d="M174 55 H208 l10 10 h38"/></g><g fill="#c5a46d"><circle cx="30" cy="31" r="3"/><circle cx="40" cy="65" r="3"/><circle cx="270" cy="31" r="3"/><circle cx="260" cy="65" r="3"/></g><g fill="none" stroke="#98b08c" stroke-width="1.3" stroke-linecap="round"><path d="M150 49.4 V42"/><path d="M142.8 52.2 L137.6 48"/><path d="M142 57 H136"/><path d="M158 57 H164"/><path d="M150 64.4 V68.6"/></g><g fill="#c5a46d"><circle cx="150" cy="39.8" r="2.2"/><circle cx="135.8" cy="46.4" r="2"/><circle cx="133.6" cy="57" r="2"/><circle cx="166.4" cy="57" r="2"/><circle cx="150" cy="70.8" r="2"/></g><path d="M122 36 L150 12 L178 36" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round"/><path d="M131 33.5 V74 H169 V33.5" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 63.6c-5.9-4.2-8.4-7.1-8.4-10.4a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 3.3-2.5 6.2-8.4 10.4z" fill="#fbedbe" stroke="#c5a46d" stroke-width="2" stroke-linejoin="round"/></svg>
         <div class="tiny" style="letter-spacing:.18em;text-transform:uppercase;color:#4e6b43;font-weight:800">MotherBoard · Founders Edition</div>
-        <div style="font-family:Georgia,serif;font-style:italic;color:#a8842f;margin-top:6px">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</div>
+        <div style="font-family:Georgia,serif;font-style:italic;color:#4e6b43;margin-top:6px">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</div>
         <div id="lockVision" style="min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:.4rem;margin:14px 0"></div>
         <h2 style="font-size:1.7rem">Your free trial has ended</h2>
         <p style="color:#4c5c4c">Your family's board is <strong>safe and never deleted</strong> — every chore, routine, recipe and vision card is still here, waiting for you. Unlock once and it is yours for good.</p>
         <div class="row" style="justify-content:center;margin:14px 0">
-          <div style="background:#fffefa;border:2px solid #c5a46d;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px rgba(101,90,40,.1)"><div class="tiny" style="color:#a8842f;font-weight:800">FOUNDING LAUNCH</div><div style="font-size:1.8rem;font-weight:900">$23</div><div class="tiny">one-time</div></div>
+          <div style="background:#fffefa;border:2px solid #c5a46d;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px rgba(101,90,40,.1)"><div class="tiny" style="color:#4e6b43;font-weight:800">FOUNDING LAUNCH</div><div style="font-size:1.8rem;font-weight:900">$23</div><div class="tiny">one-time</div></div>
           <div style="background:#fffefa;border:1px solid #e6dcc2;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px rgba(101,90,40,.08)"><div class="tiny" style="font-weight:800">REGULAR</div><div style="font-size:1.8rem;font-weight:900">$38</div><div class="tiny">one-time</div></div>
         </div>
         <div id="lockPayBtns" class="row" style="justify-content:center"></div>
@@ -408,7 +452,7 @@
         </div>
         <p id="lockErr" class="err" style="min-height:1.2em"></p>
         <button id="lockExport" type="button" style="background:transparent;color:#46583f;border-color:#cbbd93">Export my data</button>
-        <div style="margin-top:14px"><a href="https://mothering.app/help/" target="_blank" rel="noopener" style="color:#a8842f;text-decoration:underline;font-size:.92rem">Help &amp; manual</a></div>
+        <div style="margin-top:14px"><a href="https://mothering.app/help/" target="_blank" rel="noopener" style="color:var(--accent-deep);text-decoration:underline;font-size:.92rem">Help &amp; manual</a></div>
       </div>
     </div>
 
@@ -585,6 +629,25 @@
       if(p.avatar) return '<span class="avatar '+cls+'" style="background:'+p.color+'"><img src="'+escA(p.avatar)+'" alt=""></span>';
       const init=(p.nickname||p.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
       return '<span class="avatar '+cls+'" style="background:'+p.color+'">'+esc(init)+'</span>';
+    }
+    /* Member photos are downscaled on this device to a 96x96 JPEG
+       thumbnail before they are stored, so the board document (and every
+       sync of it) stays small. The original file never leaves the device
+       and no image is hosted anywhere else. */
+    function downscalePhoto(file,done){
+      const url=URL.createObjectURL(file);
+      const img=new Image();
+      img.onload=()=>{
+        URL.revokeObjectURL(url);
+        const S=96, cv=document.createElement('canvas'); cv.width=S; cv.height=S;
+        const ctx=cv.getContext('2d'); if(!ctx){ done(''); return; }
+        const side=Math.min(img.naturalWidth||S,img.naturalHeight||S);
+        const sx=Math.max(0,((img.naturalWidth||S)-side)/2), sy=Math.max(0,((img.naturalHeight||S)-side)/2);
+        ctx.drawImage(img,sx,sy,side,side,0,0,S,S);
+        try{ done(cv.toDataURL('image/jpeg',0.82)); }catch(e){ done(''); }
+      };
+      img.onerror=()=>{ URL.revokeObjectURL(url); done(''); };
+      img.src=url;
     }
     function addCoins(pid,delta,reason){
       DB.ledger.push({id:uid(),person:pid,delta,reason,date:todayStr()});
@@ -767,7 +830,7 @@
       let i=0;
       const paint=()=>{
         const el=$('#lockVision');
-        if(DB.vision.mission){ el.innerHTML='<div class="frame" style="font-style:italic;color:#a8842f">'+esc(DB.vision.framing)+'</div><div class="big" style="font-size:1.5rem">'+esc(DB.vision.mission)+'</div>'; }
+        if(DB.vision.mission){ el.innerHTML='<div class="frame" style="font-style:italic;color:var(--accent-deep)">'+esc(DB.vision.framing)+'</div><div class="big" style="font-size:1.5rem">'+esc(DB.vision.mission)+'</div>'; }
         if(cards.length){ const c=cards[i%cards.length]; i++;
           el.innerHTML+='<div style="margin-top:10px;background:#fffefa;border:1px solid #e6dcc2;border-radius:14px;padding:10px 14px;box-shadow:0 4px 16px rgba(101,90,40,.08)"><strong>'+esc(c.title)+'</strong><div class="tiny" style="color:#68755f">'+esc(c.caption)+'</div></div>'; }
       };
@@ -1415,6 +1478,18 @@
     }
 
     /* =============== BOARD =============== */
+    function labelProgress(){
+      document.querySelectorAll('.bar').forEach(bar=>{
+        const fill=bar.querySelector('i');
+        const value=fill?Math.max(0,Math.min(100,parseFloat(fill.style.width)||0)):0;
+        const context=bar.closest('.navrow,.vcard,.card,.visionbanner');
+        const title=bar.parentElement.querySelector('strong,h3')||(context&&context.querySelector('h2'));
+        bar.setAttribute('role','progressbar');
+        bar.setAttribute('aria-label',(title?title.textContent.trim():'Setup')+' progress');
+        bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.setAttribute('aria-valuenow',String(value));
+      });
+    }
+    new MutationObserver(labelProgress).observe(document.body,{childList:true,subtree:true});
     function render(){
       renderTabs(); renderViewer(); renderTrialPill(); try{ updateSyncDot(); }catch(e){}
       try{ updatePinLockBtn(); }catch(e){}
@@ -1481,68 +1556,76 @@
         });
       });
       const respTotal=dueUnique.size, respDone=[...dueUnique.values()].filter(Boolean).length;
-      const respPct=respTotal?Math.round(respDone/respTotal*100):100;
+      /* a tally with nothing behind it stays null, so the Pulse can show a
+         neutral no-data ring instead of a misleading percentage */
+      const respPct=respTotal?Math.round(respDone/respTotal*100):null;
       const dueRoutines=[];
       DB.routines.filter(r=>!r.paused&&routineDue(r,T)).forEach(r=>{
         const log=r.log[T]||[];
         dueRoutines.push({r,doneSteps:log.filter(Boolean).length,totalSteps:r.steps.length,complete:r.steps.length>0&&r.steps.every((_,i)=>log[i])});
       });
       const stepsTotal=dueRoutines.reduce((a,x)=>a+x.totalSteps,0), stepsDone=dueRoutines.reduce((a,x)=>a+x.doneSteps,0);
-      const routinePct=stepsTotal?Math.round(stepsDone/stepsTotal*100):100;
-      let goalsPct=0;
+      const routinePct=stepsTotal?Math.round(stepsDone/stepsTotal*100):null;
+      let goalsPct=null;
       if(DB.vision.targets.length) goalsPct=Math.round(DB.vision.targets.reduce((a,t)=>a+(t.goal?Math.min(100,t.cur/t.goal*100):0),0)/DB.vision.targets.length);
       else{ const pc=DB.vision.cards.filter(c=>c.progress!=null&&c.progress!==''); if(pc.length) goalsPct=Math.round(pc.reduce((a,c)=>a+ +c.progress,0)/pc.length); }
       /* ---- the concept grid: eight cards in the dashboard concept's order ---- */
-      h+='<div class="grid boardgrid">';
+      h+='<p class="muted">Show filters Daily Routines and Responsibilities. Calendar, goals, and Family Pulse cover the whole family.</p><div class="grid boardgrid">';
       /* 1 · Family Vision — tall, top-left, the sunrise wash */
       if(cards.vision){
         const V=DB.vision;
         const vc=V.cards.length?V.cards[boardCardIdx%V.cards.length]:null;
-        h+='<div class="visionbanner bcard-vision"><div class="tiny" style="letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#a8842f">✦ Family Vision</div>'+
-          '<div class="frame" style="margin-top:.35rem">'+esc(V.framing)+'</div>'+
-          '<h2>'+esc(V.mission||'Write your family mission…')+'</h2>'+
-          (V.statement?'<p style="margin:.2rem 0;opacity:.95">'+esc(V.statement)+'</p>':'')+
-          (V.values.length?'<div class="row" style="margin-top:8px">'+V.values.map(v=>'<span class="tag" style="background:rgba(255,254,250,.75);color:#4e6b43;border-color:rgba(168,132,47,.35);text-transform:none;letter-spacing:0;font-size:.85rem">'+esc(v)+'</span>').join('')+'</div>':'')+
-          (vc?'<div style="margin-top:14px;border-top:1px solid rgba(168,132,47,.35);padding-top:10px"><div class="tiny" style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a8842f">On the board</div><h3 style="font-size:1.12rem;margin:.15rem 0">'+esc(vc.title)+'</h3><div style="opacity:.92">'+esc(vc.caption)+'</div>'+(vc.progress!=null&&vc.progress!==''?'<div class="bar" style="background:rgba(70,88,63,.18);margin-top:6px"><i style="width:'+vc.progress+'%;background:#63924e"></i></div><div class="tiny" style="color:#4e6b43">'+vc.progress+'% of the way</div>':'')+'</div>':'')+
-          '<div style="margin-top:14px"><button type="button" data-goto="vision" style="background:#fffefa;color:#46583f;border-color:#c5a46d;border-radius:999px;padding:.5rem 1.1rem;font-weight:800">Our Goals ›</button></div></div>';
+        /* the tall form is earned by real content: with no mission,
+           statement, values or goal cards written yet, the card fits
+           what it holds (framing line, invitation, Our Goals button) */
+        const previewText=value=>{const text=String(value||'');return esc(text.length>180?text.slice(0,180)+'…':text);};
+        const visionFull=!!(V.mission&&V.statement&&vc);
+        h+='<div class="visionbanner bcard-vision'+(visionFull?'':' visionfit')+'"><h2>Family Vision</h2>'+
+          '<div class="frame" style="margin-top:.35rem">'+previewText(V.framing)+'</div>'+
+          '<p class="vision-mission">'+previewText(V.mission||'Write your family mission…')+'</p>'+
+          (V.statement?'<p style="margin:.2rem 0;opacity:.95">'+previewText(V.statement)+'</p>':'')+
+          (V.values.length?'<div class="row" style="margin-top:8px">'+V.values.slice(0,3).map(v=>'<span class="tag" style="background:rgba(255,254,250,.75);color:#4e6b43;border-color:rgba(168,132,47,.35);text-transform:none;letter-spacing:0;font-size:.85rem">'+previewText(v)+'</span>').join('')+'</div>':'')+
+          (vc?'<div style="margin-top:14px;border-top:1px solid rgba(168,132,47,.35);padding-top:10px"><div class="tiny" style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)">On the board</div><h3 style="font-size:1.12rem;margin:.15rem 0">'+previewText(vc.title)+'</h3><div style="opacity:.92">'+previewText(vc.caption)+'</div>'+(vc.progress!=null&&vc.progress!==''?'<div class="bar" style="background:rgba(70,88,63,.18);margin-top:6px"><i style="width:'+vc.progress+'%;background:#63924e"></i></div><div class="tiny" style="color:#4e6b43">'+vc.progress+'% of the way</div>':'')+'</div>':'')+
+          '<div style="margin-top:14px"><button type="button" data-goto="vision" style="background:#fffefa;color:#46583f;border-color:#c5a46d;border-radius:999px;padding:.5rem 1.1rem;font-weight:800">View full vision and goals ›</button></div></div>';
       }
       /* 2 · Daily Routines — today's routines with round checkboxes */
       h+='<div class="card"><h2>Daily Routines</h2>';
       const visIds=new Set(visiblePeople().map(p=>p.id));
       const visRoutines=dueRoutines.filter(x=>visIds.has(x.r.person));
-      if(!visRoutines.length) h+='<p class="muted" style="margin:.3rem 0">No routines due today.</p>';
-      visRoutines.forEach(x=>{
+      if(!visRoutines.length) h+='<p class="muted" style="margin:.3rem 0">'+(!DB.routines.length?'Create your first routine to get started.':!DB.routines.some(r=>visIds.has(r.person))?'No routines assigned to the selected person.':'No routines due today. Enjoy the clear day.')+'</p>'+(!DB.routines.length?'<button type="button" data-goto="routines">Create a routine</button>':'');
+      visRoutines.slice(0,3).forEach(x=>{
         const p=person(x.r.person);
-        h+='<button type="button" class="navrow" data-routine-open="'+x.r.id+'"><span class="cbox'+(x.complete?' on':'')+'">'+(x.complete?'✓':'')+'</span><span class="grow" style="text-align:left">'+esc(x.r.name)+'<span class="muted" style="display:block;font-size:.85rem;font-weight:400">'+(p?esc(p.nickname||p.name)+' · ':'')+x.doneSteps+' of '+x.totalSteps+' steps</span></span><span class="chev" aria-hidden="true">›</span></button>';
+        h+='<button type="button" class="navrow" data-routine-open="'+x.r.id+'"><span class="cbox'+(x.complete?' on':'')+'">'+(x.complete?'✓':'')+'</span><span class="grow" style="text-align:left">'+esc(x.r.name)+' <span class="muted" style="font-size:.85rem;font-weight:400">· '+(p?esc(p.nickname||p.name)+' · ':'')+x.doneSteps+' of '+x.totalSteps+' steps</span></span><span class="chev" aria-hidden="true">›</span></button>';
       });
-      h+='<div style="margin-top:.5rem"><button type="button" class="small" data-goto="routines">All routines</button></div></div>';
+      h+='<div style="margin-top:.5rem"><button type="button" class="small" data-goto="routines">View all routines ('+visRoutines.length+')</button></div></div>';
       /* 3 · Responsibilities — one progress row per person, from today's chores */
       h+='<div class="card"><h2>Responsibilities</h2>';
       const respPeople=visiblePeople().map(p=>{
         const mine=duePairs.filter(x=>x.person===p.id);
         return {p,total:mine.length,done:mine.filter(x=>x.done).length};
       }).filter(x=>x.total>0);
-      if(!respPeople.length) h+='<p class="muted" style="margin:.3rem 0">No chores due today. Enjoy the clear day.</p>';
-      respPeople.forEach(x=>{
+      if(!respPeople.length) h+='<p class="muted" style="margin:.3rem 0">'+(!DB.chores.length?'No responsibilities configured yet.':!DB.chores.some(c=>c.people.some(id=>visIds.has(id)))?'No responsibilities assigned to the selected person.':'No responsibilities due today. Enjoy the clear day.')+'</p>'+(!DB.chores.length?'<button type="button" data-goto="chores">Assign a responsibility</button>':'');
+      respPeople.slice(0,3).forEach(x=>{
         const pct=Math.round(x.done/x.total*100);
-        h+='<button type="button" class="navrow" data-goto="chores">'+avatarHTML(x.p,'sm')+'<span class="grow" style="text-align:left"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><strong>'+esc(x.p.nickname||x.p.name)+'</strong><span class="muted">'+x.done+'/'+x.total+'</span></span><span class="bar" style="display:block;margin-top:4px"><i style="width:'+pct+'%"></i></span></span>'+(cards.coins&&balance(x.p.id)?'<span class="coinbal" style="font-size:1rem"><span class="coin">●</span> '+balance(x.p.id)+'</span>':'')+'<span class="chev" aria-hidden="true">›</span></button>';
-        DB.meds.filter(mm=>mm.person===x.p.id&&medIsLow(mm)).forEach(mm=>{ h+='<div style="margin:.2rem 0 .35rem"><span class="tag warn">💊 '+esc(mm.name)+' — Running low — reorder soon</span></div>'; });
+        h+='<button type="button" class="navrow" data-goto="chores">'+avatarHTML(x.p,'sm')+'<span class="grow" style="text-align:left"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><strong class="grow">'+esc(x.p.nickname||x.p.name)+'</strong><span class="muted fixed-count">'+x.done+'/'+x.total+'</span></span><span class="bar" style="display:block;margin-top:4px"><i style="width:'+pct+'%"></i></span></span>'+'<span class="chev" aria-hidden="true">›</span></button>';
+
       });
       if(cards.duties){
         const dt=dutiesToday();
-        if(dt.length) h+='<h3 style="margin-top:.7rem">On duty today</h3>'+dt.map(d=>{const p=person(d.person);return '<div class="personrow">'+(p?avatarHTML(p,'sm'):'')+'<div><strong>'+esc(d.name)+'</strong><div class="muted">'+(p?esc(p.nickname||p.name):'')+'</div></div></div>';}).join('');
+        if(dt.length) h+='<h3 style="margin-top:.7rem">On duty today</h3>'+dt.slice(0,3).map(d=>{const p=person(d.person);return '<div class="personrow">'+(p?avatarHTML(p,'sm'):'')+'<div><strong>'+esc(d.name)+'</strong><div class="muted">'+(p?esc(p.nickname||p.name):'')+'</div></div></div>';}).join('');
+        if(dt.length>3) h+='<div class="card-actions"><button type="button" class="small" data-goto="care">View all duties ('+dt.length+')</button></div>';
       }
-      h+='</div>';
+      h+='<div class="card-actions"><button type="button" class="small" data-goto="chores">View all responsibilities ('+respPeople.length+' people)</button></div></div>';
       /* 4 · Meals — today's breakfast, lunch and dinner */
       h+='<div class="card"><h2>Meals</h2>';
       SLOTS.forEach(([slot,label])=>{
         const m=mealAt(T,slot), cp=m.cook?person(m.cook):null;
-        h+='<button type="button" class="navrow" data-goto="meals"><span class="tag" style="flex:0 0 5.4rem;text-align:center">'+label+'</span><span class="grow" style="text-align:left">'+(m.name?esc(m.name):'<span class="muted">Not planned yet</span>')+(cp?'<span class="muted" style="display:block;font-size:.85rem;font-weight:400">'+esc(cp.nickname||cp.name)+' is cooking</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
+        h+='<button type="button" class="navrow meal-preview" data-goto="meals"><span class="tag" style="flex:0 0 5.4rem;text-align:center">'+label+'</span><span class="grow" style="text-align:left">'+(m.name?esc(m.name):'<span class="muted">Not planned yet</span>')+(cp?' <span class="muted" style="font-size:.85rem;font-weight:400">· '+esc(cp.nickname||cp.name)+' is cooking</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
       });
       h+='</div>';
       /* 5 · Calendar — this week, a coloured dot and day label per event */
       const wkEnd=addDays(T,6);
-      h+='<div class="card"><h2>Calendar</h2><h3 style="margin-top:0">This Week</h3>';
+      h+='<div class="card"><h2>Calendar</h2><p class="muted">Whole family</p><h3 style="margin-top:0">This Week</h3>';
       const wkRows=[];
       DB.events.filter(e=>e.date>=T&&e.date<=wkEnd).forEach(e=>{
         const p=person(e.person);
@@ -1553,12 +1636,11 @@
         wkRows.push({date:o.date,t:o.allDay?'':(o.time||'99:99'),html:'<button type="button" class="calrow" data-feed-idx="'+idx+'"><span class="dot" style="background:'+o.color+'"></span><span class="calday-lbl">'+(o.date===T?'Today':DOWS[parseD(o.date).getDay()]+' '+parseD(o.date).getDate())+'</span><span class="grow" style="text-align:left"><strong>'+esc(o.title)+'</strong></span><span class="muted">'+(o.allDay?'All day':(o.time?esc(fmtTimeHM(o.time)):''))+'</span></button>'});
       });
       wkRows.sort((a,b)=> a.date.localeCompare(b.date)||String(a.t).localeCompare(String(b.t)));
-      if(!wkRows.length) h+='<p class="muted" style="margin:.3rem 0">Nothing on the calendar this week.</p>'+emptyActionsHTML();
+      if(!wkRows.length) h+='<p class="muted" style="margin:.3rem 0">Nothing on the calendar this week.</p><button type="button" data-empty-event>Add event</button>';
       else{
-        wkRows.slice(0,8).forEach(r=>{ h+=r.html; });
-        if(wkRows.length>8) h+='<p class="tiny" style="margin:.4rem 0 0">Plus '+(wkRows.length-8)+' more this week. See them all in Calendar.</p>';
+        wkRows.slice(0,4).forEach(r=>{ h+=r.html; });
       }
-      h+='</div>';
+      h+='<div class="card-actions"><button type="button" class="small" data-goto="calendar">'+(wkRows.length>4?'View all '+wkRows.length+' events':'Open calendar')+'</button></div></div>';
       /* 6 · Faith — the daily verse, the Sabbath state, and the family's faith rows */
       h+='<div class="card"><h2>Faith</h2>'+
         '<div class="tiny" style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2)">Daily Scripture</div>'+
@@ -1566,7 +1648,7 @@
         '<p class="tiny" style="margin:0 0 .3rem">Proverbs 31:27</p>'+
         '<div class="litem"><span class="grow">'+(isSabbath()?'Sabbath rest is on now. Candles lit, work down, enjoy each other.':'Sabbath rest begins Friday at sundown.')+'</span></div>'+
         '<button type="button" class="navrow" data-goto="lists"><span class="grow" style="text-align:left">Prayer List</span><span class="chev" aria-hidden="true">›</span></button>'+
-        '<button type="button" class="navrow" data-goto="vision"><span class="grow" style="text-align:left">Family Devotional'+(DB.vision.framing?'<span class="muted" style="display:block;font-size:.85rem;font-weight:400">'+esc(DB.vision.framing)+'</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>'+
+        '<button type="button" class="navrow" data-goto="vision"><span class="grow" style="text-align:left">Family Devotional'+(DB.vision.framing?'<span class="muted" style="display:block;font-size:.85rem;font-weight:400">'+esc(DB.vision.framing.length>180?DB.vision.framing.slice(0,180)+'…':DB.vision.framing)+'</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>'+
         '</div>';
       /* 7 · Family Sync — this week's focus, read off the board's own activity */
       const weekAgo=addDays(T,-6);
@@ -1576,20 +1658,21 @@
         {label:'Plan the week',done:DB.events.some(e=>e.date>=T&&e.date<=wkEnd),goto:'calendar'},
         {label:'Assign responsibilities',done:DB.chores.length>0||DB.duties.length>0,goto:'chores'}
       ];
-      h+='<div class="card"><h2>Family Sync</h2><h3 style="margin-top:0">This Week\u2019s Focus</h3>'+
-        focusRows.map(r=>'<button type="button" class="navrow" data-goto="'+r.goto+'"><span class="cbox'+(r.done?' on':'')+'">'+(r.done?'✓':'')+'</span><span class="grow" style="text-align:left">'+r.label+'</span><span class="chev" aria-hidden="true">›</span></button>').join('')+
-        '<div class="row" style="margin-top:.6rem"><span class="syncdot '+(syncOn()?'synced':'off')+'" aria-hidden="true"></span><span class="muted grow">'+(syncOn()?'Family sync is on: every device with your code sees this board.':'Family sync is off: this board lives on this device only.')+'</span></div>'+
-        '<button type="button" class="primary" id="famSyncBtn" style="margin-top:.5rem;border-radius:999px">Family Sync ›</button></div>';
-      /* 8 · Family Pulse — three rings from today's own numbers */
-      const pulseAvg=Math.round((respPct+goalsPct+routinePct)/3);
-      const pulseStatus=pulseAvg>=70?'On Track':(pulseAvg>=40?'Making progress':'Just getting started');
+      h+='<div class="card"><h2>Family Sync</h2><p class="muted">Review goals, celebrate wins, and plan together this week.</p>'+focusRows.map(r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Activity recorded':'Ready to discuss')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
+      /* 8 · Family Pulse — three rings from today's own numbers; a ring
+         with nothing due and nothing recorded shows a muted no-data state */
+      const pulseVals=[respPct,goalsPct,routinePct].filter(v=>v!=null);
+      const pulseAvg=pulseVals.length?Math.round(pulseVals.reduce((a,b)=>a+b,0)/pulseVals.length):null;
+      const pulseStatus=pulseAvg==null?'No data yet':(pulseAvg>=70?'On Track':(pulseAvg>=40?'Making progress':'Just getting started'));
       const ring=(pct,color,label)=>{
+        if(pct==null) return '<div class="pulse"><div class="ringwrap"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="var(--ink2)" stroke-width="9" opacity=".22"/></svg><span class="ringpct nd">&ndash;</span></div><span class="ringlbl">'+label+'</span><span class="ringnote">'+(label==='Goals'?'No goals recorded':label==='Routines'?'No routine steps due today':'No responsibilities due today')+'</span></div>';
         const C=188.5, off=(C*(1-Math.max(0,Math.min(100,pct))/100)).toFixed(1);
         return '<div class="pulse"><div class="ringwrap"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="9" opacity=".18"/><circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 38 38)"/></svg><span class="ringpct">'+pct+'%</span></div><span class="ringlbl">'+label+'</span></div>';
       };
-      h+='<div class="card bcard-pulse"><h2>Family Pulse</h2><div class="pulses">'+
+      const pulseNote=pulseAvg==null?'Nothing due or recorded yet today. The rings fill in as the day takes shape.':((respTotal?respDone+' of '+respTotal+' responsibilities done today':'No responsibilities due today')+(stepsTotal?' · '+(stepsTotal-stepsDone)+' routine steps to go':''));
+      h+='<div class="card bcard-pulse"><h2>Family Pulse</h2><p class="muted">Whole family. Responsibilities and routines are for today; goals show cumulative progress.</p><div class="pulses">'+
         ring(respPct,'#63924e','Responsibilities')+ring(goalsPct,'#a8842f','Goals')+ring(routinePct,'#5b84ad','Routines')+
-        '</div><div class="row" style="margin-top:.55rem"><span class="tag" style="font-size:.85rem">'+(pulseAvg>=70?'✓ ':'')+pulseStatus+'</span><span class="muted">'+(respTotal?respDone+' of '+respTotal+' responsibilities done today':'No responsibilities due today')+(stepsTotal?' · '+(stepsTotal-stepsDone)+' routine steps to go':'')+'</span></div></div>';
+        '</div><div class="row" style="margin-top:.55rem"><span class="tag" style="font-size:.85rem">'+(pulseAvg!=null&&pulseAvg>=70?'✓ ':'')+pulseStatus+'</span><span class="muted">'+pulseNote+'</span></div></div>';
       h+='</div>'; /* end concept grid */
       /* Use soon lists — surfaced only when an item is due within 3 days or overdue */
       DB.lists.filter(l=>l.template==='usesoon'&&!l.priv).forEach(l=>{
@@ -1598,6 +1681,8 @@
         h+='<div class="card" style="margin-top:14px"><div class="row"><h2 class="grow" style="margin:0">'+esc(l.name)+'</h2><span class="tag warn">Use soon</span></div>'+
           urg.slice(0,5).map(i=>{const st=useSoonStatus(i.useBy,T); return '<div class="litem"><span class="grow">'+esc(i.text)+'</span><span class="tag warn">'+esc(st.label)+' · '+esc(fmtDate(i.useBy))+'</span></div>';}).join('')+'</div>';
       });
+      const lowMeds=DB.meds.filter(m=>medIsLow(m));
+      if(lowMeds.length) h+='<section class="card" style="margin-top:14px"><h2>Medication reminders</h2>'+lowMeds.map(m=>'<p class="muted">'+esc(m.name)+' for '+esc((person(m.person)||{}).name||'family member')+': running low, reorder soon.</p>').join('')+'<button type="button" data-goto="medicine">Open medications</button></section>';
       h+=getStartedHTML;
       /* Feelings check-in — evenings only (from 5 PM); always available in Habits */
       if(cards.feelings&&new Date().getHours()>=17){
@@ -1630,7 +1715,6 @@
       wireWx(app);
       app.querySelectorAll('[data-setup-go]').forEach(b=>b.addEventListener('click',()=>setupGo(b.dataset.setupGo)));
       const sampleBtn=$('#sampleSetupBtn'); if(sampleBtn) sampleBtn.addEventListener('click',()=>{ if(isUntouchedDemo()&&!(DB.settings&&DB.settings.setupStarted)){ openSetupFlow(); } else { DB.settings.setupStarted=true; save(); gotoSettings('people'); } });
-      const fsBtn=$('#famSyncBtn'); if(fsBtn) fsBtn.addEventListener('click',()=>gotoSettings('sync'));
       app.querySelectorAll('[data-empty-event]').forEach(b=>b.addEventListener('click',()=>eventDialog(null,todayStr())));
       app.querySelectorAll('[data-empty-chore]').forEach(b=>b.addEventListener('click',()=>{view='chores';render();window.scrollTo({top:0});}));
       app.querySelectorAll('[data-routine-open]').forEach(b=>b.addEventListener('click',()=>{routineHighlight=b.dataset.routineOpen;view='routines';render();window.scrollTo({top:0});}));
@@ -2000,11 +2084,11 @@
         const [y,m]=calCursor.split('-').map(Number);
         const first=new Date(y,m-1,1), startDay=first.getDay(), days=new Date(y,m,0).getDate();
         h+='<div class="calgrid">'+DOWS.map(d=>'<div class="caldow">'+d+'</div>').join('');
-        for(let i=0;i<startDay;i++) h+='<div></div>';
+        for(let i=0;i<startDay;i++) h+='<div class="calblank"></div>';
         for(let d=1;d<=days;d++){
           const ds=y+'-'+pad(m)+'-'+pad(d);
           const evs=calItems(ds);
-          h+='<button type="button" class="calday'+(ds===todayStr()?' today':'')+(ds===calSel?' sel':'')+'" data-day="'+ds+'"><span class="n">'+d+'</span>'+
+          h+='<button type="button" class="calday'+(ds===todayStr()?' today':'')+(ds===calSel?' sel':'')+'" aria-label="'+esc(fmtDateLong(ds))+'" data-day="'+ds+'"><span class="n">'+d+'</span>'+
             evs.slice(0,3).map(e=>'<div class="ev" style="background:'+(e.color||'var(--accent2)')+'">'+esc(e.title)+'</div>').join('')+
             (evs.length>3?'<div class="more">+'+(evs.length-3)+' more</div>':'')+'</button>';
         }
@@ -2023,7 +2107,7 @@
       const evs=DB.events.filter(e=>e.date===calSel&&calPersonMatch(e.person)), jobs=DB.chores.filter(c=>(c.date===calSel||(c.days&&c.days.length&&c.days.includes(parseD(calSel).getDay())))&&calChoreMatch(c));
       const focc=feedOccurrences(calSel,calSel,true);
       h+='<div class="card" style="margin-top:14px"><h2>'+fmtDateLong(calSel)+'</h2>';
-      if(!evs.length&&!jobs.length&&!focc.length) h+='<p class="muted">Nothing here yet.</p>'+emptyActionsHTML();
+      if(!evs.length&&!jobs.length&&!focc.length) h+='<p class="muted">Nothing here yet.</p><button type="button" data-empty-event>Add event</button>';
       evs.forEach(e=>{const p=person(e.person);h+='<div class="personrow"><span class="dot" style="background:'+(p?p.color:'var(--accent2)')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(e.title)+'</strong> '+(e.time?'<span class="muted">'+esc(e.time)+'</span>':'')+(p?'<div class="tiny">For: '+esc(p.name)+'</div>':'')+(e.notes?'<div class="muted" style="white-space:pre-wrap">'+esc(e.notes)+'</div>':'')+'</div><button type="button" class="small" data-ev-edit="'+e.id+'">Edit</button><button type="button" class="small danger" data-ev-del="'+e.id+'">Delete</button></div>';});
       jobs.forEach(c=>{h+='<div class="personrow"><span class="dot" style="background:var(--gold);margin-top:.4rem"></span><div class="grow"><strong>'+esc(c.title)+'</strong> <span class="tag">Job</span><div class="tiny">'+c.people.map(pid=>{const p=person(pid);return p?esc(p.name):''}).join(', ')+' · '+c.coins+' coins</div></div></div>';});
       focc.forEach(o=>{ const idx=feedOccIndex.length; feedOccIndex.push(o);
@@ -2163,7 +2247,7 @@
           h+='<button type="button" class="titem '+(done?'done':'')+'" data-chdone="'+c.id+'" data-key="all"><span class="box">'+(done?'✓':'')+'</span><span class="grow" style="text-align:left">'+(done?'Done today — nice work!':'Tap when it\u2019s done')+'</span></button>';
         }else{
           c.people.forEach(pid=>{const p=person(pid); if(!p)return; const done=!!doneMap[pid];
-            h+='<button type="button" class="titem '+(done?'done':'')+'" data-chdone="'+c.id+'" data-key="'+pid+'"><span class="box">'+(done?'✓':'')+'</span><span class="grow" style="text-align:left">'+esc(p.name)+'</span></button>';});
+            h+='<button type="button" class="titem '+(done?'done':'')+'" data-chdone="'+c.id+'" data-key="'+pid+'"><span class="box">'+(done?'✓':'')+'</span>'+avatarHTML(p,'sm')+'<span class="grow" style="text-align:left">'+esc(p.name)+'</span></button>';});
         }
         h+='<div class="row"><button type="button" class="small" data-chedit="'+c.id+'">Edit</button><button type="button" class="small danger" data-chdel="'+c.id+'">Delete</button></div></div>';
       });
@@ -2783,7 +2867,7 @@
         let streak=0; for(let i=0;i<90;i++){ if(hb.log[addDays(T,-i)])streak++; else if(i>0)break; }
         h+='<div style="margin:.7rem 0"><div class="row"><strong class="grow">'+esc(hb.name)+' <span class="tiny">· '+(p?esc(p.name):'')+'</span></strong>'+(streak?'<span class="tag warn">🔥 '+streak+' day streak</span>':'')+'<button type="button" class="small danger" data-hb-del="'+hb.id+'">✕</button></div>'+
           '<div class="habitgrid" style="margin-top:.3rem"><span></span>'+days.map(ds=>'<span class="tiny" style="text-align:center">'+DOWS[parseD(ds).getDay()]+'</span>').join('')+
-          '<span class="tiny">'+fmtDate(days[0])+' →</span>'+days.map(ds=>'<span class="hcell'+(hb.log[ds]?' on':'')+'" data-hb="'+hb.id+':'+ds+'">'+(hb.log[ds]?'✓':'')+'</span>').join('')+'</div></div>';
+          '<span class="tiny">'+fmtDate(days[0])+' →</span>'+days.map(ds=>'<button type="button" aria-label="'+esc(hb.name+' on '+fmtDate(ds))+'" aria-pressed="'+!!hb.log[ds]+'" class="hcell'+(hb.log[ds]?' on':'')+'" data-hb="'+hb.id+':'+ds+'">'+(hb.log[ds]?'✓':'')+'</button>').join('')+'</div></div>';
       });
       h+='<div class="row" style="margin-top:.5rem"><input id="hbName" class="grow" placeholder="New habit, e.g. Practise piano"><select id="hbPerson">'+DB.people.filter(p=>p.role!=='pet').map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select><button type="button" class="primary" id="hbAdd">Add habit</button></div></div>';
       /* feelings history */
@@ -3253,17 +3337,35 @@
     }
     function personDialog(p){
       const isNew=!p; p=p||{name:'',nickname:'',role:'child',age:'',color:'#5f7f52',avatar:'',care:''};
+      let photoVal=p.avatar||'';
       openDlg(dlgHead(isNew?'Add a person or pet':'Edit '+(p.name||'profile'))+
         '<label>Role — first, because it decides what they see and can do</label>'+rolePickerHTML('pfRole',roleKeyForRole(p.role))+
         '<label>Name</label><input id="pfName" value="'+escA(p.name)+'">'+
         '<label>Nickname (optional)</label><input id="pfNick" value="'+escA(p.nickname||'')+'">'+
         '<div class="row"><div class="grow"><label>Age</label><input id="pfAge" type="number" min="0" value="'+(p.age??'')+'"></div>'+
         '<div class="grow"><label>Colour</label><input id="pfColor" type="color" value="'+escA(p.color||'#5f7f52')+'" style="padding:.2rem"></div></div>'+
-        '<label>Avatar image URL (optional)</label><input id="pfAvatar" value="'+escA(p.avatar||'')+'" placeholder="https://…">'+
+        '<label>Photo (optional)</label><div class="row" style="align-items:center"><span id="pfPhotoPrev">'+avatarHTML(p,'lg')+'</span><div class="grow"><input type="file" id="pfPhoto" accept="image/*" aria-label="Choose a photo" style="padding:.35rem"><div class="tiny">Pick a photo and it is shrunk to a tiny thumbnail on this device before saving, so the board stays small enough to sync.</div></div><button type="button" class="small" id="pfPhotoClear"'+(photoVal?'':' style="display:none"')+'>Remove photo</button></div>'+
         '<label>Caregiver info — allergies, emergency contacts, notes for a sitter</label><textarea id="pfCare">'+esc(p.care||'')+'</textarea>'+
         '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" id="pfSave">Save</button></div>');
+      const pfPhoto=$('#pfPhoto');
+      if(pfPhoto) pfPhoto.addEventListener('change',()=>{
+        const f=pfPhoto.files&&pfPhoto.files[0]; if(!f)return;
+        downscalePhoto(f,dataUrl=>{
+          if(!dataUrl) return;
+          photoVal=dataUrl;
+          const prev=$('#pfPhotoPrev'); if(prev) prev.innerHTML=avatarHTML(Object.assign({},p,{avatar:photoVal}),'lg');
+          const clr=$('#pfPhotoClear'); if(clr) clr.style.display='';
+        });
+      });
+      const pfClear=$('#pfPhotoClear');
+      if(pfClear) pfClear.addEventListener('click',()=>{
+        photoVal='';
+        const prev=$('#pfPhotoPrev'); if(prev) prev.innerHTML=avatarHTML(Object.assign({},p,{avatar:''}),'lg');
+        pfClear.style.display='none';
+        const inp=$('#pfPhoto'); if(inp) inp.value='';
+      });
       $('#pfSave').addEventListener('click',()=>{
-        const data={name:$('#pfName').value.trim(),nickname:$('#pfNick').value.trim(),role:roleKeyToRole(readRoleKey('pfRole')),age:parseInt($('#pfAge').value||'0',10)||0,color:$('#pfColor').value,avatar:$('#pfAvatar').value.trim(),care:$('#pfCare').value.trim()};
+        const data={name:$('#pfName').value.trim(),nickname:$('#pfNick').value.trim(),role:roleKeyToRole(readRoleKey('pfRole')),age:parseInt($('#pfAge').value||'0',10)||0,color:$('#pfColor').value,avatar:photoVal,care:$('#pfCare').value.trim()};
         if(!data.name)return;
         if(isNew)DB.people.push(Object.assign({id:uid(),pinnedReward:''},data)); else Object.assign(p,data);
         save(); closeDlg(); render();

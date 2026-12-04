@@ -8,40 +8,45 @@ The recipe every build and review works from. Source of record: Ketera's concept
 - Sky Blue #DCECF5 (card header band, quiet surfaces)
 - Butter Yellow #FBE8A8 (warm highlights, trial pill)
 - Soft Peach #F5D8C7 (soft accents)
-- Champagne Gold #C5A46D (logo nodes, verse, fine lines)
-- Muted Sage #98B08C (detail accent: icons, traces, small labels)
+- Champagne Gold #C5A46D (logo nodes, decorative fills and fine lines)
+- Muted Sage #98B08C (decorative detail: traces, borders and fills)
 - Deep Forest #46583F (headings, wordmark, action accent)
-- Gold label text uses the darker gold #A8842F or forest, never pale gold on pale ground.
+- Warm Charcoal #242923 (pinned text neutral: body copy, notes and lists)
+- Interactive Gold / Bronze #8F6D32 (light-mode gold controls and focus indicators)
+
+### Hard text-color rule
+
+Champagne Gold #C5A46D and muted sage are decoration, traces, borders and fills only. Never use either for text or small icons. Readable light-mode labels use Deep Forest #46583F or Warm Charcoal #242923; long-form body copy, notes and lists use Warm Charcoal. Gold-colored interactive elements in light mode use Bronze #8F6D32; decorative gold stays #C5A46D. Verse words use readable ink; their traces stay gold. Dark text uses cream ink; dark primary labels use #1D2B16, never white.
 
 Accent rule: sage is the detail accent, forest is the action accent. Primary buttons use the deep forest fill in light mode so white text clears contrast. Nothing else gets a new color without a design note.
 
 ### Dark palette (pinned)
 
-The app follows the system dark preference. These existing dark tokens are pinned:
+The app follows the system dark preference. These warm pine-slate dark tokens are pinned (Pass 6):
 
-- `--bg`: `#12242e`
-- `--bg2`: `#1a303d`
-- `--card`: `#1e3542`
-- `--card2`: `#24404f`
+- `--bg`: `#131e1e`
+- `--bg2`: `#192827`
+- `--card`: `#1e302e`
+- `--card2`: `#263b36`
 - `--ink`: `#f4efdc`
 - `--ink2`: `#bccbb2`
-- `--line`: `#33505c`
+- `--line`: `#3f554d`
 - `--accent`: `#a9c98d`
 - `--accent-deep`: `#c4e0aa`
-- `--accent2`: `#e3c878`
-- `--good`: `#9ccb85`
+- `--accent2`: `#f4efdc`
+- `--good`: `#76b9a4`
 - `--bad`: `#ffa183`
 - `--gold`: `#e3c878`
 - `--trace`: `#c5a46d`
 - `--sage`: `#2b4530`
-- `--sky`: `#27455c`
+- `--sky`: `#263c3b`
 - `--butter`: `#4d421f`
 - `--peach`: `#51351f`
 - `--rose`: `#4e2f26`
 - `--tagink`: `#c4e0aa`
 - `--shadow`: `0 2px 8px rgba(0,0,0,.18)`
 
-Dark action text: #1D2B16; trial pill text: #241A02. Dark warning surfaces (tags, paused states, sample and trial banners): #4A3A10, text #FFD970, border #8A6D1F where present. Sabbath banner: #4D421F to #463A1A, text #F3DF9E. The active tab badge uses `--ink`. Shared logo, vision washes, chart colors, and other fixed component accents retain their existing values in both modes.
+Dark action text: #1D2B16; trial pill text: #241A02. Dark warning surfaces (tags, paused states, sample and trial banners): #4A3A10, text #FFD970, border #8A6D1F where present. Sabbath banner: #4D421F to #463A1A, text #F3DF9E. The active tab badge uses `--ink`. Shared logo and chart colors retain their existing values in both modes. Success uses teal #76B9A4, separated from the pale green #C4E0AA primary fill; completed controls also carry a check mark. Dark `--text` is cream #F4EFDC; light `--text` is charcoal #242923. `--interactive-gold` is #8F6D32 in light and cream #F4EFDC in dark. `--accent2` uses readable forest/cream ink; gold remains a decorative trace token.
 
 ## Type
 
@@ -76,3 +81,7 @@ Dark action text: #1D2B16; trial pill text: #241A02. Dark warning surfaces (tags
 - Empty states distinguish three cases: not set up yet (offer the setup action), a filtered person's empty day, and a genuinely clear configured day (reassuring copy).
 - Family Pulse rings with no basis that day show a neutral dash and "No data today," never a false 0% or 100%. Goals with nothing recorded say "No goals recorded."
 - Cards filtered by the Show selector say so; household cards label themselves "Whole family."
+
+## Restraint (Pass 6)
+
+Warm White leads the light board. Pastels belong in quiet header tints, pills and small panels, never equally prominent stacks of large fields. Menus and vision tiles use neutral surfaces; personal tile colors remain small edge accents. Leaf ornament is faint, static and subordinate. Functional controls prefer words or simple marks; family-authored content and celebrations may retain emoji. Preserve logo, verse and circuit traces.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="MotherBoard">
+  <!-- Small-size variant of Concept A: deeper house ink, heart + two traces only -->
+  <rect x="0" y="0" width="120" height="120" rx="24" fill="#FDFBF7"/>
+  <path d="M24 54 L60 22 L96 54" fill="none" stroke="#46583F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 48 V98 H86 V48" fill="none" stroke="#46583F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 82 C44 68 39 58 44 50 C47 44 57 44 60 52 C63 44 73 44 76 50 C81 58 76 68 60 82 Z" fill="#C5A46D"/>
+  <circle cx="60" cy="34" r="4.6" fill="#C5A46D"/>
+  <path d="M60 44 V38" stroke="#C5A46D" stroke-width="4" stroke-linecap="round"/>
+</svg>

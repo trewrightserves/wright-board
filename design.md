@@ -57,7 +57,7 @@ Dark action text: #1D2B16; trial pill text: #241A02. Dark warning surfaces (tags
 
 ## Layout
 
-- Board grid: 3 columns at 1100px and up, 2 at 760px, single column below. Tracks are minmax(0,1fr); cards size to their content (align-items:start), never stretch to the tallest neighbor.
+- Board grid (Pass 7, Bible page 2): 4 columns x 2 rows at 1000px and up, 2 columns on portrait tablet, single column on phone. TABLET IS THE PRIMARY SURFACE: verify 834x1112 and 1180x820 first, desktop second, phone as the fold-down. Tracks are minmax(0,1fr); cards size to their content (align-items:start), never stretch to the tallest neighbor.
 - Cards: 16px padding, 18px radius, one subtle shared shadow. Card previews are bounded (about 3 routines or people, 4 events) with a "View all (N)" action.
 - Phone header: compact brand row, Show viewer row, one Device menu for trial, sync, PIN, Privacy, and Display. The header scrolls away on phones. Tabs are 44px minimum, five predictable columns.
 - Every interactive target is at least 44 by 44px. No sideways scrolling at any width: long words and URLs wrap (overflow-wrap:anywhere), flexible text slots carry min-width:0.

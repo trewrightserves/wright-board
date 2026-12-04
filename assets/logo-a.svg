@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="MotherBoard logo: a house with a heart lit like a circuit">
+  <!-- Concept A: Circuit Heart Home (the picked mark, Dec 4, 2026) -->
+  <path d="M22 52 L60 18 L98 52" fill="none" stroke="#7D9B76" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 46 V100 H88 V46" fill="none" stroke="#7D9B76" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- circuit traces from the heart to the house -->
+  <g stroke="#C5A46D" stroke-width="3.4" fill="none" stroke-linecap="round">
+    <path d="M60 44 V30"/>
+    <path d="M44 62 H30"/>
+    <path d="M76 62 H90"/>
+    <path d="M60 84 V96"/>
+  </g>
+  <g fill="#C5A46D">
+    <circle cx="60" cy="26" r="4"/>
+    <circle cx="26" cy="62" r="4"/>
+    <circle cx="94" cy="62" r="4"/>
+    <circle cx="60" cy="100" r="4"/>
+  </g>
+  <!-- the heart, lit like a circuit -->
+  <path d="M60 78 C46 66 41 57 45 50 C48 45 56 45 60 52 C64 45 72 45 75 50 C79 57 74 66 60 78 Z" fill="#C5A46D"/>
+</svg>

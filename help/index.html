@@ -4,38 +4,40 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>MotherBoard Help</title>
     <style>
       :root {
-        --bg: #fbf7ee;
-        --surface: #fffdf8;
-        --surface-2: #f1eedf;
-        --ink: #2f3a2c;
-        --ink-soft: #5c6650;
-        --line: #ded8c2;
-        --accent: #6e7f57;
-        --accent-ink: #55663f;
-        --accent-soft: #e7ebd8;
-        --gold: #c9a24b;
-        --gold-soft: #e9d9a8;
-        --slot-bg: #fffdf8;
+        --bg: #FDFBF7;
+        --surface: #ffffff;
+        --surface-2: #e8eddd;
+        --ink: #242923;
+        --ink-soft: #5f6a58;
+        --line: #e7e4d9;
+        --accent: #46583F;
+        --accent-ink: #46583F;
+        --accent-soft: #e8eddd;
+        --gold: #C5A46D;
+        --gold-soft: #FBE8A8;
+        --slot-bg: #ffffff;
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #1c2018;
-          --surface: #262b20;
-          --surface-2: #2f3527;
-          --ink: #ede8d8;
-          --ink-soft: #bfc4ac;
-          --line: #454c38;
-          --accent: #a9bc8a;
-          --accent-ink: #c2d3a3;
-          --accent-soft: #333b28;
-          --gold: #d9b96a;
-          --gold-soft: #8a743c;
-          --slot-bg: #262b20;
+          --bg: #131E1E;
+          --surface: #1E302E;
+          --surface-2: #264036;
+          --ink: #F4EFDC;
+          --ink-soft: #B9C4B0;
+          --line: #3F554D;
+          --accent: #C4E0AA;
+          --accent-ink: #C4E0AA;
+          --accent-soft: #22352C;
+          --gold: #C5A46D;
+          --gold-soft: #4D421F;
+          --slot-bg: #1E302E;
           color-scheme: dark;
         }
       }
@@ -46,7 +48,7 @@
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
         font-size: 1.0625rem;
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
@@ -55,7 +57,7 @@
         font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
         font-weight: 600;
         line-height: 1.25;
-        color: var(--ink);
+        color: var(--accent-ink);
       }
       a { color: var(--accent-ink); }
       a:focus-visible {
@@ -143,13 +145,13 @@
         min-height: 2.75rem;
         padding: 0.55rem 1.15rem;
         background: var(--accent);
-        color: #fff8f0;
+        color: #ffffff;
         font-weight: 600;
         text-decoration: none;
-        border-radius: 10px;
+        border-radius: 999px;
       }
       @media (prefers-color-scheme: dark) {
-        .board-link { color: #232a18; }
+        .board-link { color: #1D2B16; }
       }
       .board-link:hover { filter: brightness(1.07); }
 

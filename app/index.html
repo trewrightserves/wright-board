@@ -569,6 +569,17 @@
         .topbar .viewer{grid-column:1;grid-row:2;justify-self:start;margin:0;padding-right:84px;min-height:44px}
         .device-menu{grid-column:1;grid-row:2;justify-self:end;align-self:center}
       }
+
+      body.onboarding .viewer,body.onboarding .device-menu,body.onboarding #tabs{display:none}
+      .wizard{max-width:650px;margin:40px auto 80px;padding:32px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+      .wizard h1{font:2.25rem Georgia,serif;color:var(--ink);line-height:1.2;margin:12px 0 24px}
+      .wizard h2{font:1.3rem Georgia,serif;margin:0 0 8px}
+      .wizard p{line-height:1.6}.wizard-preview{padding-left:24px}.wizard-preview li{padding:12px 0 12px 12px}.wizard-preview p{margin:0}
+      .wizard-note{padding:20px;background:var(--bg);border:1px solid var(--line);border-radius:14px;margin:24px 0}
+      .wizard-code{display:block;font-size:1.8rem;overflow-wrap:anywhere;color:var(--ink)}
+      .wizard-actions{display:flex;justify-content:space-between;gap:16px;margin-top:32px}.wizard-actions .primary{margin-left:auto}
+      .wizard-vision-skip{display:block;margin:12px 0 0 auto;min-width:120px}.wizard-skip{display:block;margin:12px auto 0;background:transparent;border-color:transparent;color:var(--ink);text-decoration:underline}
+      @media(max-width:600px){.wizard{padding:22px;margin:20px auto 48px}.wizard h1{font-size:1.8rem}}
     </style>
   </head>
   <body>
@@ -779,10 +790,11 @@
       out.discipline=Object.assign({},s.discipline,(d&&d.discipline)||{});
       return out;
     }
+    let firstRun=true, exampleSession=null;
     let DB;
-    try{ const raw=localStorage.getItem(LSKEY); DB=raw?migrate(JSON.parse(raw)):seedData(); }
+    try{ const raw=localStorage.getItem(LSKEY); DB=raw?migrate(JSON.parse(raw)):seedData(); firstRun=!raw; }
     catch(e){ DB=seedData(); }
-    function save(){ try{localStorage.setItem(LSKEY,JSON.stringify(DB));}catch(e){} try{ scheduleSyncPush(); }catch(e){} }
+    function save(){ if(firstRun||exampleSession)return; try{localStorage.setItem(LSKEY,JSON.stringify(DB));}catch(e){} try{ scheduleSyncPush(); }catch(e){} }
     save();
 
     /* =============== app state =============== */
@@ -1460,6 +1472,14 @@
       return true;
     }
     function setupSteps(){
+      if(DB.settings.guidedSetup)return [
+        {key:'sync',label:'Connect another screen with your family code',done:!!DB.settings.screenConnected},
+        {key:'pin',label:'Set a household PIN',done:!!DB.settings.pinDigest},
+        {key:'routine',label:'Add your first routine',done:DB.routines.length>0},
+        {key:'calendar',label:'Connect a calendar',done:DB.settings.calFeeds.length>0},
+        {key:'dinner',label:"Plan tomorrow's dinner",done:!!(DB.meals[addDays(todayStr(),1)]?.dinner?.name)},
+        {key:'invite',label:'Invite your people to their phones',done:!!DB.settings.peopleInvited}
+      ];
       const locked=isUntouchedDemo();
       const sleepDone=sleepTried||!!(DB.settings&&DB.settings.sleepTried);
       return [
@@ -1481,7 +1501,15 @@
       if(key) setTimeout(()=>{const el=document.querySelector('[data-setgroup="'+key+'"]'); if(el) el.scrollIntoView({behavior:motionPreference.matches?'instant':'smooth',block:'start'});},60);
     }
     function setupGo(key){
-      if(key==='people') gotoSettings('people');
+      if(key==='pin') gotoSettings('pin');
+      else if(key==='routine'){view='routines';render();}
+      else if(key==='calendar'){view='calendar';render();}
+      else if(key==='dinner'){view='meals';render();}
+      else if(key==='invite'||(key==='sync'&&DB.settings.guidedSetup)){
+        openDlg(dlgHead(key==='invite'?'Invite your people':'Connect another screen')+'<p>Open mothering.app/app/ on the other device, choose “Already have a family code?” and enter this code.</p><p class="synccode">'+esc(syncCfg?syncCfg.code:'Turn on Family Sync in Settings')+'</p><button id="confirmSetupTask">'+(key==='invite'?'I have shared our code':'The other screen is connected')+'</button>');
+        $('#confirmSetupTask').onclick=()=>{DB.settings[key==='invite'?'peopleInvited':'screenConnected']=true;save();closeDlg();render();};
+      }
+      else if(key==='people') gotoSettings('people');
       else if(key==='chore'){ view='chores'; render(); window.scrollTo({top:0}); }
       else if(key==='vision'){ view='vision'; render(); window.scrollTo({top:0}); }
       else if(key==='zip') gotoSettings('weather');
@@ -1505,97 +1533,78 @@
     function readRoleKey(name){ const el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:'adult'; }
     const STARTER_CHORES=['Make the bed','Dishes after dinner','Take out the trash','Feed the pet','Tidy the living room'];
     const MEMBER_COLORS=['#5f7f52','#c07a4a','#b85c7e','#5b84ad','#8d76a8','#b08d3e','#5d7a72','#c5a46d'];
-    let setupFlow=null;   /* session-only progress, kept when the flow is exited mid-way */
-    function openSetupFlow(){
-      if(!setupFlow) setupFlow={step:1,name:DB.settings.householdName||'',zip:DB.settings.zip||'',members:[],chores:STARTER_CHORES.map(()=>true)};
-      renderSetupStep();
+    let setupFlow=null;
+    function openSetupFlow(){ firstRun=true; render(); }
+    function exploreExample(){
+      if(syncBusy){openDlg(dlgHead('Sync is finishing')+'<p>Let this sync finish, then open the example again.</p>');return;}
+
+      exampleSession={db:DB,sync:syncCfg,firstRun, dismissed:setupDismissed};
+      clearTimeout(syncTimer); syncCfg=null; DB=seedData(); firstRun=false; viewer='all'; justMe=false; view='board'; render();
     }
-    function setupHead(step){
-      const names=['Your home','Your people','Starter chores','Done'];
-      return dlgHead('Set up my family')+
-        '<div class="row" style="margin:.1rem 0 .45rem"><span class="tag">Step '+step+' of 4</span><span class="muted">'+names[step-1]+'</span></div>'+
-        '<div class="bar" style="margin-bottom:.4rem"><i style="width:'+(step*25)+'%"></i></div>'+
-        '<p class="tiny">You can close this at any time, your progress is kept, and the sample board stays as it is until you finish.</p>';
+    function leaveExample(){
+      const old=exampleSession; if(!old)return;
+      DB=old.db; syncCfg=old.sync; firstRun=old.firstRun; setupDismissed=old.dismissed; exampleSession=null;
+      if(syncCfg&&syncCfg.pending)scheduleSyncPush();
+      viewer='all'; justMe=false; view='board'; render();
     }
     function renderSetupStep(){
-      const f=setupFlow; if(!f)return;
-      if(f.step===1){
-        openDlg(setupHead(1)+
-          '<label>Your household name</label><input id="suName" value="'+escA(f.name)+'" placeholder="e.g. The Wrights">'+
-          '<label>Weather ZIP / postal code</label><input id="suZip" value="'+escA(f.zip)+'" placeholder="e.g. 36801">'+
-          '<p class="muted" style="margin:.7rem 0 0">How do you want to start?</p>'+
-          '<button type="button" class="choicecard primary" id="suFresh"><strong>Start fresh with my family</strong><span class="cc-sub">Build the board around your family. When you finish, the sample people, chores, events, recipes, coins and vision are cleared into clean empty states, replaced by what you add here.</span></button>'+
-          '<button type="button" class="choicecard" id="suKeep"><strong>Keep the sample for now</strong><span class="cc-sub">Keep exploring the sample board. Nothing changes, and the setup banner stays until you set up for real.</span></button>');
-        $('#suFresh').addEventListener('click',()=>{ f.name=$('#suName').value; f.zip=$('#suZip').value; f.step=2; renderSetupStep(); });
-        $('#suKeep').addEventListener('click',()=>{ closeDlg(); });
-        return;
+      if(!setupFlow)setupFlow={step:0,name:'',zip:'',own:'',color:MEMBER_COLORS[0],members:[],mission:'',statement:'',code:genFamilyCode()};
+      const f=setupFlow, step=f.step;
+      document.body.classList.add('onboarding');
+      const titles=['A little setup. A home that works together.','Make room on your screen','Make it your home','Bring your people together','Give your days a direction','One family, every screen'];
+      let h='<section class="wizard" aria-labelledby="wizardTitle"><p class="muted">'+(step?'Step '+step+' of 5':'Welcome to MotherBoard')+'</p><h1 id="wizardTitle" tabindex="-1">'+titles[step]+'</h1>';
+      if(step===0)h+='<p>Here is how it works. In about 5 minutes, you will have a board that belongs to your family.</p><ol class="wizard-preview"><li><h2>Make it yours</h2><p>Name your home and give your days a shared direction.</p></li><li><h2>Add your people</h2><p>A place for everyone, with their own name and colour.</p></li><li><h2>Put it on the family screen</h2><p>Keep the plan where everyone can see it.</p></li></ol>';
+      if(step===1){
+        const ua=navigator.userAgent, ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+        const guide=ios?'In Safari, tap Share, then Add to Home Screen.':/Android/.test(ua)?'In Chrome, open the menu, then tap Add to Home screen or Install app.':/Safari/.test(ua)&&!/Chrome|Chromium|Edg/.test(ua)?'In Safari on Mac, choose File, then Add to Dock. You can also bookmark this page.':/Firefox/.test(ua)?'Bookmark this page for quick access. On a shared screen, keep the browser open to your board.':'In Chrome or Edge, use the install icon in the address bar or the browser menu. On a TV, bookmark this page in its browser.';
+        h+='<p>No app-store download needed. MotherBoard runs in your browser, from an older iPad to a smart TV.</p><div class="wizard-note"><h2>Keep it one tap away</h2><p>'+guide+'</p></div><p class="muted">You can do this later on whichever device becomes your family screen.</p>';
       }
-      if(f.step===2){
-        const nextColor=MEMBER_COLORS[f.members.length%MEMBER_COLORS.length];
-        openDlg(setupHead(2)+
-          '<p class="muted" style="margin:.2rem 0">Add your people one at a time. <strong>Role first</strong>, it decides what each person sees and can do.</p>'+
-          '<label>Role</label>'+rolePickerHTML('suRole','adult')+
-          '<label>Name</label><input id="suPName" placeholder="Their name">'+
-          '<label>Colour</label><input id="suPColor" type="color" value="'+nextColor+'" style="padding:.2rem">'+
-          '<p id="suPErr" class="err"></p>'+
-          '<div class="row"><button type="button" class="primary" id="suPAdd">Add person</button></div>'+
-          (f.members.length?'<h3 style="margin:.8rem 0 .2rem">Your family so far</h3>'+f.members.map((m,i)=>'<div class="litem"><span class="dot" style="background:'+m.color+'"></span><span class="grow"><strong>'+esc(m.name)+'</strong> <span class="tag">'+roleLabel(m.roleKey)+'</span></span><button type="button" class="small danger" data-su-del="'+i+'">Remove</button></div>').join(''):'<p class="muted">Nobody added yet, add at least one person to make the board yours.</p>')+
-          '<div class="row" style="margin-top:12px"><button type="button" id="suBack">‹ Back</button><button type="button" class="primary grow" id="suNext">Continue ›</button></div>');
-        const addFromForm=()=>{
-          const name=$('#suPName').value.trim();
-          if(!name){ $('#suPErr').textContent='Give them a name first.'; return false; }
-          f.members.push({name,roleKey:readRoleKey('suRole'),color:$('#suPColor').value});
-          return true;
+      if(step===2)h+='<p>Start with your home and yourself. You will be the first adult on the board.</p><label for="suName">Household name</label><input id="suName" required value="'+escA(f.name)+'" placeholder="e.g. The Wrights"><label for="suZip">Weather ZIP</label><input id="suZip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required value="'+escA(f.zip)+'" placeholder="e.g. 36801"><label for="suOwn">Your first name</label><input id="suOwn" required autocomplete="given-name" value="'+escA(f.own)+'"><label for="suColor">Your colour</label><input id="suColor" type="color" value="'+f.color+'">';
+      if(step===3)h+='<p>You are already here. Add anyone else now, or come back in Settings.</p><div class="litem"><strong>'+esc(f.own)+'</strong><span class="tag">You · Adult</span></div>'+f.members.map((m,i)=>'<div class="litem"><span class="grow">'+esc(m.name)+' · '+roleLabel(m.roleKey)+'</span><button data-remove="'+i+'">Remove</button></div>').join('')+'<button id="suAdd" style="margin-top:16px">Add someone</button>';
+      if(step===4)h+='<p>Your vision sits at the top of the board because the day should serve it. A few words are enough to begin.</p><label for="suVision">Family vision</label><textarea id="suVision" placeholder="What kind of home are we growing into?">'+esc(f.statement)+'</textarea><label for="suMission">Family mission</label><textarea id="suMission" placeholder="How will we live that out together?">'+esc(f.mission)+'</textarea>';
+      if(step===5)h+='<p>Open MotherBoard on your TV or tablet and enter this same Family Sync code. It connects your family screens without an account.</p><div class="wizard-note"><p>Your family code</p><strong class="wizard-code">'+esc(f.code)+'</strong><p class="muted">Keep all three words and the four digits. Save this code somewhere safe. Anyone with it can join your board.</p></div><h2>Five free days, then yours to keep</h2><p>Your 5-day trial begins when you create your household at the end of setup today. Then unlock once: <strong>$23 founding / $38 regular</strong>. No card. No subscription.</p><p class="muted">Your code is ready. The first sync starts when you create your household and needs an internet connection.</p>';
+      h+='<div class="wizard-actions">'+(step?'<button id="suBack">Back</button>':'')+'<button class="'+(step===4?'':'primary')+'" id="suNext">'+(step===0?'Start':step===5?'Create our household':'Continue')+'</button></div>';
+      if([1,3,4].includes(step))h+='<button class="'+(step===4?'wizard-vision-skip':'wizard-skip')+'" id="suSkip">'+(step===3?'Add later':'Skip for now')+'</button>';
+      if(step===0)h+='<button class="wizard-skip" id="suExample">Explore the example board first</button><button class="wizard-skip" id="suJoin">Already have a family code?</button>';
+      $('#app').innerHTML=h+'</section>';
+      const capture=()=>{if(step===2){f.name=$('#suName').value.trim();f.zip=$('#suZip').value.trim();f.own=$('#suOwn').value.trim();f.color=$('#suColor').value;}if(step===4){f.statement=$('#suVision').value.trim();f.mission=$('#suMission').value.trim();}};
+      const advance=()=>{capture();if(step===2){for(const id of ['suName','suZip','suOwn'])if(!$('#'+id).reportValidity())return;}if(step===5){finishSetup();return;}f.step++;render();window.scrollTo(0,0);$('#wizardTitle').focus();};
+      $('#suNext').onclick=advance;
+      if($('#suBack'))$('#suBack').onclick=()=>{capture();f.step--;render();};
+      if($('#suSkip'))$('#suSkip').onclick=()=>{if(step===4){f.statement='';f.mission='';}f.step++;render();};
+      if($('#suExample'))$('#suExample').onclick=exploreExample;
+      if($('#suJoin'))$('#suJoin').onclick=()=>{
+        openDlg(dlgHead('Open your family board')+'<label for="firstJoinCode">Family code</label><input id="firstJoinCode" autocapitalize="none" placeholder="word-word-word-1234"><p id="firstJoinMsg" role="status"></p><button id="firstJoin" class="primary">Open our board</button>');
+        $('#firstJoin').onclick=async()=>{
+          const code=$('#firstJoinCode').value.trim().toLowerCase(), button=$('#firstJoin'), msg=$('#firstJoinMsg');
+          if(!code){msg.textContent='Enter your family code.';return;}
+          button.disabled=true;msg.textContent='Looking for your board…';
+          try{const srv=await syncGetBoard(code,60000);if(!srv||!srv.doc){msg.textContent='No board found. Check all three words and the four digits.';button.disabled=false;return;}
+            firstRun=false;syncCfg={code,version:0,lastSyncedAt:'',pending:false,forcePush:false};persistSyncCfg();applyServerDoc(srv.doc,srv.version,srv.updatedAt);setupDismissed=!!DB.settings.setupDismissed;closeDlg();startSyncPolling();view='board';render();
+          }catch(e){msg.textContent='Could not reach Family Sync. Check your connection and try again.';button.disabled=false;}
         };
-        $('#suPAdd').addEventListener('click',()=>{ if(addFromForm()) renderSetupStep(); });
-        $$('#dlgBody [data-su-del]').forEach(b=>b.addEventListener('click',()=>{ f.members.splice(+b.dataset.suDel,1); renderSetupStep(); }));
-        $('#suBack').addEventListener('click',()=>{ f.step=1; renderSetupStep(); });
-        $('#suNext').addEventListener('click',()=>{ if($('#suPName').value.trim()&&!addFromForm()) return; f.step=3; renderSetupStep(); });
-        return;
-      }
-      if(f.step===3){
-        openDlg(setupHead(3)+
-          '<p class="muted" style="margin:.2rem 0">Five starter chores, ready to go. Untick any you don\u2019t want, the rest land on your board <strong>unassigned</strong> and earn <strong>no coins</strong>, so you can hand them out in Chores whenever you\u2019re ready.</p>'+
-          STARTER_CHORES.map((t,i)=>'<label class="inline"><input type="checkbox" class="suChore" data-i="'+i+'"'+(f.chores[i]?' checked':'')+'> '+t+'</label>').join('')+
-          '<div class="row" style="margin-top:12px"><button type="button" id="suBack">‹ Back</button><button type="button" class="primary grow" id="suNext">Continue ›</button></div>');
-        const capture=()=>{ $$('#dlgBody .suChore').forEach(c=>{ f.chores[+c.dataset.i]=c.checked; }); };
-        $('#suBack').addEventListener('click',()=>{ capture(); f.step=2; renderSetupStep(); });
-        $('#suNext').addEventListener('click',()=>{ capture(); f.step=4; renderSetupStep(); });
-        return;
-      }
-      const chosen=STARTER_CHORES.filter((_,i)=>f.chores[i]);
-      openDlg(setupHead(4)+
-        '<h3 style="margin:.3rem 0">Here\u2019s your board</h3>'+
-        '<div class="litem"><span class="grow">Household</span><strong>'+(f.name.trim()?esc(f.name.trim()):'Not named yet')+'</strong></div>'+
-        '<div class="litem"><span class="grow">Weather ZIP</span><strong>'+(f.zip.trim()?esc(f.zip.trim()):'Not set')+'</strong></div>'+
-        '<div class="litem"><span class="grow">People</span><strong>'+(f.members.length?f.members.map(m=>esc(m.name)+' ('+roleLabel(m.roleKey)+')').join(', '):'None added yet')+'</strong></div>'+
-        '<div class="litem"><span class="grow">Starter chores</span><strong>'+(chosen.length?chosen.map(t=>esc(t)).join(', '):'None')+'</strong></div>'+
-        '<p class="muted">Finishing clears the sample family and its content away, and your setup counts on the Get started checklist from here on.</p>'+
-        '<div class="row" style="margin-top:12px"><button type="button" id="suBack">‹ Back</button><button type="button" class="primary grow" id="suFinish">Go to our board</button></div>');
-      $('#suBack').addEventListener('click',()=>{ f.step=3; renderSetupStep(); });
-      $('#suFinish').addEventListener('click',finishSetup);
+      };
+      if($('#suAdd'))$('#suAdd').onclick=()=>{
+        openDlg(dlgHead('Choose their role')+rolePickerHTML('suRole','')+'<div id="suMemberForm"></div>');
+        $$('input[name="suRole"]').forEach(r=>r.onchange=()=>{
+          $('#suMemberForm').innerHTML='<label for="suPName">Name</label><input id="suPName" required><label for="suPColor">Colour</label><input id="suPColor" type="color" value="'+MEMBER_COLORS[(f.members.length+1)%MEMBER_COLORS.length]+'"><button id="suPAdd" class="primary">Add to our family</button>';
+          $('#suPAdd').onclick=()=>{if(!$('#suPName').reportValidity()||!$('#suPName').value.trim())return;f.members.push({name:$('#suPName').value.trim(),color:$('#suPColor').value,roleKey:readRoleKey('suRole')});closeDlg();render();};
+        });
+      };
+      $$('[data-remove]').forEach(b=>b.onclick=()=>{f.members.splice(+b.dataset.remove,1);render();});
     }
     function finishSetup(){
-      const f=setupFlow; if(!f)return;
-      DB.settings.householdName=f.name.trim();
-      DB.settings.zip=f.zip.trim();
-      /* Start fresh: every piece of demo content is cleared into a clean empty
-         state; only what the flow collected replaces it. The routine TEMPLATES
-         are code, not data, so the template library stays available. */
-      DB.people=f.members.map(m=>({id:uid(),name:m.name,nickname:'',role:roleKeyToRole(m.roleKey),age:'',color:m.color,avatar:'',care:'',pinnedReward:''}));
-      DB.chores=STARTER_CHORES.filter((_,i)=>f.chores[i]).map(t=>({id:uid(),title:t,people:[],mode:'together',coins:0,date:'',days:[],anytime:false,done:{}}));
-      DB.events=[]; DB.recipes=[]; DB.ledger=[]; DB.rewards=[];
-      DB.vision={framing:'Write the vision and make it plain. — Habakkuk 2:2',mission:'',statement:'',values:[],targets:[],cards:[],cleared:true};
-      DB.bills=[]; DB.debts=[]; DB.meds=[]; DB.routines=[]; DB.habits=[]; DB.duties=[]; DB.handover=[]; DB.lists=[]; DB.meals={}; DB.feelings=[]; DB.approvals=[];
-      DB.discipline={behaviors:[],privileges:[],strikes:[]};
-      DB.settings.handoverHome='';
-      DB.settings.setupStarted=true;
-      viewer='all'; justMe=false;
-      setupFlow=null;
-      save();   /* one save — with sync on, the finished setup pushes like any other save */
-      closeDlg(); view='board'; render(); window.scrollTo({top:0});
-      if(DB.settings.zip){ wxCache=null; loadWeather(); }
-      celebrate('Welcome to your board!','Your family is set up, this board is yours now.','🏠');
+      const f=setupFlow; DB=seedData();
+      DB.settings.householdName=f.name; DB.settings.zip=f.zip; DB.settings.handoverHome='';
+      DB.settings.setupStarted=true; DB.settings.guidedSetup=true; DB.settings.setupDismissed=false;
+      DB.people=[{name:f.own,color:f.color,roleKey:'adult'},...f.members].map(m=>({id:uid(),name:m.name,nickname:'',role:roleKeyToRole(m.roleKey),age:'',color:m.color,avatar:'',care:'',pinnedReward:''}));
+      DB.vision={framing:'',mission:f.mission,statement:f.statement,values:[],targets:[],cards:[],cleared:true};
+      for(const k of ['events','recipes','ledger','rewards','bills','debts','meds','routines','habits','duties','handover','lists','feelings','approvals'])DB[k]=[];
+      DB.meals={}; DB.discipline={behaviors:[],privileges:[],strikes:[]};
+      DB.chores=['Make the bed','Put dishes away','Take out the trash','Tidy the living room','Wipe the table'].map(title=>({id:uid(),title,people:[],mode:'together',coins:0,date:'',days:[],anytime:false,done:{}}));
+      firstRun=false; setupDismissed=false;
+      syncCfg={code:f.code,version:0,lastSyncedAt:'',pending:true,forcePush:false}; persistSyncCfg(); setLastSyncedDoc(null);
+      setupFlow=null; save(); startSyncPolling(); view='board'; render(); if(DB.settings.zip)loadWeather();
     }
 
     /* =============== chore form helpers =============== */
@@ -1721,6 +1730,13 @@
       cards.forEach(card=>entryObserver.observe(card));
     }
     function render(){
+      if(firstRun){renderSetupStep();return;}
+      document.body.classList.remove('onboarding');
+      if(exampleSession&&view==='settings'){
+        $('#app').innerHTML='<div class="card"><h1>Example board</h1><p>This fictional family is for exploring. Settings and sync are available on your own board.</p><button id="exitExample">Leave example</button></div>';
+        $('#exitExample').onclick=leaveExample;return;
+      }
+
       const entering=view!==motionView;
       motionView=view;
       stopEntryMotion();
@@ -1771,9 +1787,10 @@
       }else{
         getStartedHTML='<div style="margin-top:14px"><button type="button" class="small" id="setupChip" style="border-radius:999px">'+(gsComplete?'✓ Setup complete · '+gsReq.done+' of '+gsReq.total+' required steps':'Setup · '+gsDone+' of '+gsSteps.length+', tap to keep going')+'</button></div>';
       }
-      if(isUntouchedDemo()){
+      if(exampleSession||isUntouchedDemo()){
         h+='<div class="samplebanner"><span class="grow">You are looking at a sample family</span><button type="button" class="primary small" id="sampleSetupBtn">Set up my family</button></div>';
       }
+      if(exampleSession)h+='<button id="exitExample">Leave example</button>';
       if(cards.weather) h+='<p id="wxLineSlot" style="margin:.1rem 0 .7rem">'+weatherLineHTML()+'</p>';
       const boardNotices=h; h='';
       /* ---- shared tallies behind the concept cards ---- */
@@ -1842,6 +1859,10 @@
         h+='<button type="button" class="navrow" data-goto="chores">'+avatarHTML(x.p,'sm')+'<span class="grow" style="text-align:left"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><strong class="grow">'+esc(x.p.nickname||x.p.name)+'</strong><span class="muted fixed-count">'+x.done+'/'+x.total+'</span></span><span class="bar" style="display:block;margin-top:4px"><i style="width:'+pct+'%"></i></span></span>'+'<span class="chev" aria-hidden="true">›</span></button>';
 
       });
+      if(DB.settings.guidedSetup){
+        const starters=DB.chores.filter(c=>!c.people.length);
+        if(starters.length)h+='<p class="muted">Starter chores for anyone. Clear them here, or edit and delete in Chores.</p>'+starters.slice(0,5).map(c=>{const done=!!(c.done[T]&&c.done[T].all);return '<button class="titem '+(done?'done':'')+'" data-choretap="'+c.id+'" data-key="all" aria-pressed="'+done+'"><span class="box">'+(done?'✓':'')+'</span><span class="tt grow">'+esc(c.title)+'</span></button>';}).join('');
+      }
       if(cards.duties){
         const dt=dutiesToday();
         if(dt.length) h+='<details class="board-duties"><summary>On duty today ('+dt.length+')</summary>';
@@ -1949,8 +1970,9 @@
     }
     function wireBoard(app){
       wireWx(app);
+      if($('#exitExample'))$('#exitExample').onclick=leaveExample;
       app.querySelectorAll('[data-setup-go]').forEach(b=>b.addEventListener('click',()=>setupGo(b.dataset.setupGo)));
-      const sampleBtn=$('#sampleSetupBtn'); if(sampleBtn) sampleBtn.addEventListener('click',()=>{ if(isUntouchedDemo()&&!(DB.settings&&DB.settings.setupStarted)){ openSetupFlow(); } else { DB.settings.setupStarted=true; save(); gotoSettings('people'); } });
+      const sampleBtn=$('#sampleSetupBtn'); if(sampleBtn) sampleBtn.addEventListener('click',()=>{ if(exampleSession){leaveExample();} else if(isUntouchedDemo()&&!(DB.settings&&DB.settings.setupStarted)){ openSetupFlow(); } else { DB.settings.setupStarted=true; save(); gotoSettings('people'); } });
       app.querySelectorAll('[data-empty-event]').forEach(b=>b.addEventListener('click',()=>eventDialog(null,todayStr())));
       app.querySelectorAll('[data-empty-chore]').forEach(b=>b.addEventListener('click',()=>{view='chores';render();window.scrollTo({top:0});}));
       app.querySelectorAll('[data-routine-open]').forEach(b=>b.addEventListener('click',()=>{routineHighlight=b.dataset.routineOpen;view='routines';render();window.scrollTo({top:0});}));
@@ -3569,7 +3591,8 @@
       /* help */
       h+='<section class="setgroup"><a class="setrow" href="https://mothering.app/help/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="setrow-main"><span class="setrow-title">Help &amp; manual</span><span class="setrow-sub">Guides, how-tos, and the MotherBoard Helper</span></span><span class="setchev" aria-hidden="true">›</span></a></section>';
       h+='<p id="setNoMatch" class="muted" style="display:none;margin-top:12px">No settings match that search.</p>';
-      app.innerHTML=h; wireSettings(app); wireSettingsChrome(app);
+      h+='<div class="card"><h2>Take a look around</h2><button id="exploreExample">Explore the example board</button></div>';
+      app.innerHTML=h; wireSettings(app); wireSettingsChrome(app); $('#exploreExample').onclick=exploreExample;
     }
     function personDialog(p){
       const isNew=!p; p=p||{name:'',nickname:'',role:'child',age:'',color:'#5f7f52',avatar:'',care:''};
@@ -3811,7 +3834,7 @@
     /* idle auto-display after 3 minutes untouched */
     let lastTouch=Date.now();
     ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastTouch=Date.now();},{passive:true}));
-    setInterval(()=>{ if(Date.now()-lastTouch>180000&&licenseState()!=='expired'&&!$('#displayOverlay').classList.contains('show')) openDisplay(DB.settings.idleMode); },20000);
+    setInterval(()=>{ if(!firstRun&&Date.now()-lastTouch>180000&&licenseState()!=='expired'&&!$('#displayOverlay').classList.contains('show')) openDisplay(DB.settings.idleMode); },20000);
 
     /* =============== init =============== */
     $('#syncBtn').addEventListener('click',()=>gotoSettings('sync'));
@@ -3823,6 +3846,7 @@
     updatePinLockBtn();
     updateSyncDot();
     (async()=>{
+      if(firstRun){render();return;}
       if(syncOn()){ try{ await syncOnOpen(); }catch(e){} }
       startSyncPolling();
       render();

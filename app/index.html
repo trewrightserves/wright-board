@@ -580,14 +580,6 @@
       .wizard-actions{display:flex;justify-content:space-between;gap:16px;margin-top:32px}.wizard-actions .primary{margin-left:auto}
       .wizard-vision-skip{display:block;margin:12px 0 0 auto;min-width:120px}.wizard-skip{display:block;margin:12px auto 0;background:transparent;border-color:transparent;color:var(--ink);text-decoration:underline}
       @media(max-width:600px){.wizard{padding:22px;margin:20px auto 48px}.wizard h1{font-size:1.8rem}}
-      .focus-card{margin-bottom:18px;overflow:hidden}
-      .focus-banner{display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:16px}
-      .focus-modes,.focus-controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-      .focus-modes button{border-radius:999px;color:var(--text)}
-      .focus-modes button[aria-pressed="true"]{background:var(--sky);border:2px solid var(--ink);font-weight:700}
-      .focus-controls button{min-width:64px;min-height:44px;color:var(--text)}
-      .focus-progress{display:block;width:100%;height:12px;accent-color:var(--accent)}
-      #focusPart{color:var(--text);overflow-wrap:anywhere}
     </style>
   </head>
   <body>
@@ -701,8 +693,6 @@
 
     /* =============== seed (FICTIONAL demo family only) =============== */
     const LSKEY='wb-founders-v1';
-    const DEFAULT_PAY_LINK='https://buy.stripe.com/7sY14mbt92w79AIdKZg7e03';
-    const DEFAULT_PAY_LINK_REG='https://buy.stripe.com/9B64gy40H7QrbIQ5etg7e04';
     function seedData(){
       const T=todayStr();
       const P=(name,nick,role,age,color,care)=>({id:uid(),name,nickname:nick,role,age,color,avatar:'',care:care||'',pinnedReward:''});
@@ -727,7 +717,7 @@
       return {
         v:1,
         people,
-        license:{trialStart:T,unlocked:false,tier:'',owner:false,paymentLink:'',paymentLinkRegular:''},
+        license:{trialStart:T,unlocked:false,tier:'',owner:false,paymentLink:''},
         settings:{householdName:'',zip:'',unit:'F',weatherFallback:'Check the sky together and dress for the day!',idleMode:'vision',wallpaper:'',displayCards:{vision:true,weather:true,feelings:true,duties:true,handover:true,coins:true},handoverHome:'Grandma Rose\u2019s house',setupStarted:false,setupDismissed:false,sleepTried:false,pinSalt:'',pinDigest:'',calFeeds:[]},
         vision:{
           framing:'Write the vision and make it plain. — Habakkuk 2:2',
@@ -806,8 +796,6 @@
     catch(e){ DB=seedData(); }
     function save(){ if(firstRun||exampleSession)return; try{localStorage.setItem(LSKEY,JSON.stringify(DB));}catch(e){} try{ scheduleSyncPush(); }catch(e){} }
     save();
-    if(!DB.license.paymentLink) DB.license.paymentLink=DEFAULT_PAY_LINK;
-    if(!DB.license.paymentLinkRegular) DB.license.paymentLinkRegular=DEFAULT_PAY_LINK_REG;
 
     /* =============== app state =============== */
     let view='board';
@@ -1055,9 +1043,9 @@
       };
       paint(); clearInterval(lockVisTimer); lockVisTimer=setInterval(paint,5000);
       const pay=$('#lockPayBtns');
-      if(DB.license.paymentLink||DB.license.paymentLinkRegular){
-        pay.innerHTML=(DB.license.paymentLink?'<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button class="primary" type="button">Pay $23, founding launch (one-time)</button></a>':'')+
-                      (DB.license.paymentLinkRegular?'<a href="'+escA(DB.license.paymentLinkRegular)+'" target="_blank" rel="noopener"><button type="button" style="background:var(--card);color:var(--ink);border-color:#cbbd93">Pay $38, regular (one-time)</button></a>':'');
+      if(DB.license.paymentLink){
+        pay.innerHTML='<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button class="primary" type="button">Pay $23, founding launch (one-time)</button></a>'+
+                      '<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button type="button" style="background:var(--card);color:var(--ink);border-color:#cbbd93">Pay $38, regular (one-time)</button></a>';
       }else{
         pay.innerHTML='<button type="button" disabled style="background:transparent;color:var(--ink2);border-color:#cbbd93">Ask the seller for the payment link</button>';
       }
@@ -1560,7 +1548,7 @@
       viewer='all'; justMe=false; view='board'; render();
     }
     function renderSetupStep(){
-      if(!setupFlow)setupFlow={step:0,name:'',zip:'',own:'',color:MEMBER_COLORS[0],members:[],mission:'',statement:'',code:genFamilyCode()};
+      if(!setupFlow)setupFlow={step:0,name:'',zip:'',own:'',color:MEMBER_COLORS[0],members:[],mission:'',statement:'',code:genFamilyCode(),email:''};
       const f=setupFlow, step=f.step;
       document.body.classList.add('onboarding');
       const titles=['A little setup. A home that works together.','Make room on your screen','Make it your home','Bring your people together','Give your days a direction','One family, every screen'];
@@ -1574,13 +1562,13 @@
       if(step===2)h+='<p>Start with your home and yourself. You will be the first adult on the board.</p><label for="suName">Household name</label><input id="suName" required value="'+escA(f.name)+'" placeholder="e.g. The Wrights"><label for="suZip">Weather ZIP</label><input id="suZip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required value="'+escA(f.zip)+'" placeholder="e.g. 36801"><label for="suOwn">Your first name</label><input id="suOwn" required autocomplete="given-name" value="'+escA(f.own)+'"><label for="suColor">Your colour</label><input id="suColor" type="color" value="'+f.color+'">';
       if(step===3)h+='<p>You are already here. Add anyone else now, or come back in Settings.</p><div class="litem"><strong>'+esc(f.own)+'</strong><span class="tag">You · Adult</span></div>'+f.members.map((m,i)=>'<div class="litem"><span class="grow">'+esc(m.name)+' · '+roleLabel(m.roleKey)+'</span><button data-remove="'+i+'">Remove</button></div>').join('')+'<button id="suAdd" style="margin-top:16px">Add someone</button>';
       if(step===4)h+='<p>Your vision sits at the top of the board because the day should serve it. A few words are enough to begin.</p><label for="suVision">Family vision</label><textarea id="suVision" placeholder="What kind of home are we growing into?">'+esc(f.statement)+'</textarea><label for="suMission">Family mission</label><textarea id="suMission" placeholder="How will we live that out together?">'+esc(f.mission)+'</textarea>';
-      if(step===5)h+='<p>Open MotherBoard on your TV or tablet and enter this same Family Sync code. It connects your family screens without an account.</p><div class="wizard-note"><p>Your family code</p><strong class="wizard-code">'+esc(f.code)+'</strong><p class="muted">Keep all three words and the four digits. Save this code somewhere safe. Anyone with it can join your board.</p></div><h2>Five free days, then yours to keep</h2><p>Your 5-day trial begins when you create your household at the end of setup today. Then unlock once: <strong>$23 founding / $38 regular</strong>. No card. No subscription.</p><p class="muted">Your code is ready. The first sync starts when you create your household and needs an internet connection.</p>';
+      if(step===5)h+='<p>Open MotherBoard on your TV or tablet and enter this same Family Sync code. It connects your family screens without an account.</p><div class="wizard-note"><p>Your family code</p><strong class="wizard-code">'+esc(f.code)+'</strong><p class="muted">Keep all three words and the four digits. Save this code somewhere safe. Anyone with it can join your board.</p></div><label for="suEmail">Your email</label><input id="suEmail" type="email" required autocomplete="email" placeholder="you@example.com" value="'+escA(f.email)+'"><p class="muted">Required while MotherBoard is in testing. We email your family code backup and a short setup guide, and check in once during your trial. Nothing else.</p><h2>Five free days, then yours to keep</h2><p>Your 5-day trial begins when you create your household at the end of setup today. Then unlock once: <strong>$23 founding / $38 regular</strong>. No card. No subscription.</p><p class="muted">Your code is ready. The first sync starts when you create your household and needs an internet connection.</p>';
       h+='<div class="wizard-actions">'+(step?'<button id="suBack">Back</button>':'')+'<button class="'+(step===4?'':'primary')+'" id="suNext">'+(step===0?'Start':step===5?'Create our household':'Continue')+'</button></div>';
       if([1,3,4].includes(step))h+='<button class="'+(step===4?'wizard-vision-skip':'wizard-skip')+'" id="suSkip">'+(step===3?'Add later':'Skip for now')+'</button>';
       if(step===0)h+='<button class="wizard-skip" id="suExample">Explore the example board first</button><button class="wizard-skip" id="suJoin">Already have a family code?</button>';
       $('#app').innerHTML=h+'</section>';
-      const capture=()=>{if(step===2){f.name=$('#suName').value.trim();f.zip=$('#suZip').value.trim();f.own=$('#suOwn').value.trim();f.color=$('#suColor').value;}if(step===4){f.statement=$('#suVision').value.trim();f.mission=$('#suMission').value.trim();}};
-      const advance=()=>{capture();if(step===2){for(const id of ['suName','suZip','suOwn'])if(!$('#'+id).reportValidity())return;}if(step===5){finishSetup();return;}f.step++;render();window.scrollTo(0,0);$('#wizardTitle').focus();};
+      const capture=()=>{if(step===2){f.name=$('#suName').value.trim();f.zip=$('#suZip').value.trim();f.own=$('#suOwn').value.trim();f.color=$('#suColor').value;}if(step===4){f.statement=$('#suVision').value.trim();f.mission=$('#suMission').value.trim();}if(step===5){const e=$('#suEmail');if(e)f.email=e.value.trim();}};
+      const advance=()=>{capture();if(step===2){for(const id of ['suName','suZip','suOwn'])if(!$('#'+id).reportValidity())return;}if(step===5){if(!$('#suEmail').reportValidity())return;finishSetup();return;}f.step++;render();window.scrollTo(0,0);$('#wizardTitle').focus();};
       $('#suNext').onclick=advance;
       if($('#suBack'))$('#suBack').onclick=()=>{capture();f.step--;render();};
       if($('#suSkip'))$('#suSkip').onclick=()=>{if(step===4){f.statement='';f.mission='';}f.step++;render();};
@@ -1608,7 +1596,7 @@
     function finishSetup(){
       const f=setupFlow; DB=seedData();
       DB.settings.householdName=f.name; DB.settings.zip=f.zip; DB.settings.handoverHome='';
-      DB.settings.setupStarted=true; DB.settings.guidedSetup=true; DB.settings.setupDismissed=false;
+      DB.settings.setupStarted=true; DB.settings.guidedSetup=true; DB.settings.setupDismissed=false; DB.settings.contactEmail=f.email;
       DB.people=[{name:f.own,color:f.color,roleKey:'adult'},...f.members].map(m=>({id:uid(),name:m.name,nickname:'',role:roleKeyToRole(m.roleKey),age:'',color:m.color,avatar:'',care:'',pinnedReward:''}));
       DB.vision={framing:'',mission:f.mission,statement:f.statement,values:[],targets:[],cards:[],cleared:true};
       for(const k of ['events','recipes','ledger','rewards','bills','debts','meds','routines','habits','duties','handover','lists','feelings','approvals'])DB[k]=[];
@@ -1616,7 +1604,14 @@
       DB.chores=['Make the bed','Put dishes away','Take out the trash','Tidy the living room','Wipe the table'].map(title=>({id:uid(),title,people:[],mode:'together',coins:0,date:'',days:[],anytime:false,done:{}}));
       firstRun=false; setupDismissed=false;
       syncCfg={code:f.code,version:0,lastSyncedAt:'',pending:true,forcePush:false}; persistSyncCfg(); setLastSyncedDoc(null);
-      setupFlow=null; save(); startSyncPolling(); view='board'; render(); if(DB.settings.zip)loadWeather();
+      setupFlow=null; save();
+      try{
+        const lead={email:f.email,name:f.own,household:f.name,code:f.code};
+        fetch(SYNC_API+'/v1/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)}).catch(()=>{});
+        const fd=new FormData(); fd.append('EMAIL',f.email); fd.append('email_address_check',''); fd.append('locale','en');
+        fetch('https://07250c9d.sibforms.com/serve/MUIFALcLAwmqxOUQwrQ_O-icisy15FUg1ceg3LlnPWc0S5p-beUT72QUP35r9bvUQUcdTrfnA-fGM1qUY_tht6UsUs5V7WUJD1sjgC3h2sqjizLi0Am2qQ1N5a-X7EBsVqu1RUNXkpUuNnWNY4hSMIoNOkG-KZ2Fo1Vp_uu1XeT63GjtgagqqWnG3ovgLj9IK9M7j7G9adupI6On',{method:'POST',mode:'no-cors',body:fd}).catch(()=>{});
+      }catch(e){}
+      startSyncPolling(); view='board'; render(); if(DB.settings.zip)loadWeather();
     }
 
     /* =============== chore form helpers =============== */
@@ -3333,54 +3328,6 @@
       app.innerHTML=h;
     }
 
-    /* Focus audio lives outside tab markup so render() cannot interrupt it. */
-    const focusAudio=document.createElement('audio');
-    focusAudio.id='focusAudio'; focusAudio.preload='metadata';
-    document.body.appendChild(focusAudio);
-    const focusParts={
-      guided:['Welcome','Settling and Breath','Body Relaxation','Scripture Reflection','Still Waters','Be Still','Prayer and Gratitude','Silent Rest','Return and Blessing'],
-      immersive:['Arrival','Breath Anchor','Release','Scripture','Still Waters','Gratitude','Return']
-    };
-    let focusMode='guided',focusIndex=0,focusComplete=false,focusError='';
-    function focusPaint(){
-      const part=$('#focusPart'); if(!part)return;
-      part.textContent='Part '+(focusIndex+1)+' of '+focusParts[focusMode].length+' · '+focusParts[focusMode][focusIndex];
-      const fraction=Number.isFinite(focusAudio.duration)&&focusAudio.duration>0?focusAudio.currentTime/focusAudio.duration:0;
-      const progress=$('#focusProgress');
-      progress.value=focusComplete?1:(focusIndex+fraction)/focusParts[focusMode].length;
-      $('#focusToggle').textContent=focusAudio.paused?'Play':'Pause';
-      $('#focusToggle').setAttribute('aria-label',focusAudio.paused?'Play meditation':'Pause meditation');
-      $('#focusPrev').disabled=focusIndex===0;
-      $('#focusNext').disabled=focusIndex===focusParts[focusMode].length-1;
-      $('#focusStatus').textContent=focusError||(focusComplete?'Session complete. Take this peace with you.':focusAudio.paused?'Ready when you are.':'Listening');
-      document.querySelectorAll('[data-focus-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.focusMode===focusMode)));
-    }
-    function focusLoad(index){
-      focusIndex=index;focusComplete=false;focusError='';
-      focusAudio.src='../assets/focus/focus-peace-'+focusMode+'-'+(index+1)+'.mp3';
-      focusPaint();
-    }
-    async function focusPlay(){
-      if(!focusAudio.getAttribute('src')||focusComplete)focusLoad(0);
-      try{await focusAudio.play();}catch(e){focusError='Unable to play. Tap Play to try again.';focusPaint();}
-    }
-    function focusStep(offset){const playing=!focusAudio.paused;focusLoad(Math.max(0,Math.min(focusParts[focusMode].length-1,focusIndex+offset)));if(playing)focusPlay();}
-    function focusStop(){focusAudio.pause();focusLoad(0);}
-    focusAudio.addEventListener('ended',()=>{if(focusIndex+1<focusParts[focusMode].length){focusLoad(focusIndex+1);focusPlay();}else{focusComplete=true;focusPaint();}});
-    ['timeupdate','durationchange','pause','loadedmetadata'].forEach(event=>focusAudio.addEventListener(event,focusPaint));
-    focusAudio.addEventListener('error',()=>{focusError='Audio could not load. Tap Play to try again.';focusPaint();});
-    focusAudio.addEventListener('play',()=>{
-      focusError='';focusPaint();
-      if('mediaSession' in navigator){
-        try{
-          if('MediaMetadata' in window)navigator.mediaSession.metadata=new MediaMetadata({title:'Peace Under Pressure',artist:'Lofi Nia',album:'MotherBoard Focus & Calm',artwork:[{src:new URL('../assets/focus/focus-calm.webp',location.href).href,type:'image/webp'}]});
-          for(const [action,handler] of Object.entries({play:focusPlay,pause:()=>focusAudio.pause(),previoustrack:()=>focusStep(-1),nexttrack:()=>focusStep(1),stop:focusStop})){
-            try{navigator.mediaSession.setActionHandler(action,handler);}catch(e){}
-          }
-        }catch(e){}
-      }
-    });
-
     /* =============== PLAY: wheel + timers =============== */
     let wheelOptions=null, wheelAngle=0, wheelSpinning=false;
     function drawWheel(){
@@ -3400,7 +3347,6 @@
     function vPlay(app){
       if(!wheelOptions) wheelOptions=DB.people.filter(p=>p.role!=='pet').map(p=>p.name);
       let h='<h1 class="secttl">Play</h1><p class="sub">For the questions nobody wants to decide: whose turn, who picks, who goes first.</p>';
-      h+='<section class="card focus-card" aria-labelledby="focusHeading"><img class="focus-banner" src="../assets/focus/focus-calm.webp" alt="" width="1200" height="400"><h2 id="focusHeading">Focus &amp; Calm</h2><h3>Peace Under Pressure</h3><p>A guided meditation from Lofi Nia.</p><div class="focus-modes" role="group" aria-label="Listening mode"><button type="button" data-focus-mode="guided" aria-pressed="true">Guided (15 min)</button><button type="button" data-focus-mode="immersive" aria-pressed="false">Immersive (cues)</button></div><p id="focusPart"></p><progress id="focusProgress" class="focus-progress" max="1" value="0" aria-label="Session progress"></progress><div class="focus-controls"><button type="button" id="focusPrev">Previous part</button><button type="button" id="focusToggle">Play</button><button type="button" id="focusNext">Next part</button><button type="button" id="focusStop">Stop</button></div><p id="focusStatus" class="tiny" role="status"></p></section>';
       h+='<div class="grid cols2"><div class="card"><h2>Decision wheel</h2><div class="wheelwrap"><div style="font-size:1.4rem">▼</div><canvas id="wheel" width="340" height="340" aria-label="Decision wheel"></canvas>'+
         '<button type="button" class="primary" id="spinBtn" style="font-size:1.1rem;padding:.6rem 1.6rem">SPIN</button><div id="spinResult" style="font-weight:800;font-size:1.15rem;min-height:1.4em"></div></div>'+
         '<label>Options, one per line</label><textarea id="wheelOpts">'+esc(wheelOptions.join('\n'))+'</textarea><button type="button" id="wheelSet">Use these options</button></div>';
@@ -3408,12 +3354,6 @@
         '<div class="row" style="margin-top:.6rem"><input id="tmLabel" class="grow" placeholder="Label, e.g. Pasta water"><input id="tmMin" type="number" value="10" min="1" style="max-width:6rem"><span class="muted">min</span><button type="button" class="primary" id="tmAdd">Start timer</button></div>'+
         '<p class="tiny">Timers run while this page is open.</p></div></div>';
       app.innerHTML=h;
-      focusPaint();
-      $('#focusToggle').addEventListener('click',()=>focusAudio.paused?focusPlay():focusAudio.pause());
-      $('#focusPrev').addEventListener('click',()=>focusStep(-1));
-      $('#focusNext').addEventListener('click',()=>focusStep(1));
-      $('#focusStop').addEventListener('click',focusStop);
-      app.querySelectorAll('[data-focus-mode]').forEach(b=>b.addEventListener('click',()=>{if(focusMode===b.dataset.focusMode)return;focusAudio.pause();focusMode=b.dataset.focusMode;focusLoad(0);}));
       drawWheel();
       $('#wheelSet').addEventListener('click',()=>{wheelOptions=$('#wheelOpts').value.split('\n').map(s=>s.trim()).filter(Boolean);drawWheel();});
       $('#spinBtn').addEventListener('click',()=>{
@@ -3522,43 +3462,6 @@
       app.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.goto;render();window.scrollTo({top:0});}));
     }
 
-    /* Portable backups keep the board document intact and carry device sync
-       configuration separately, just as local storage does. */
-    let backupRestored=false;
-    function downloadBoardBackup(){
-      const now=new Date(), pad=n=>String(n).padStart(2,'0');
-      const backup={app:'MotherBoard',kind:'motherboard-backup',version:1,exportedAt:now.toISOString(),board:DB,syncConfig:syncCfg};
-      const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
-      const a=document.createElement('a'); a.href=url;
-      a.download='motherboard-backup-'+now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+'.json';
-      a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000);
-    }
-    async function readBoardBackup(input){
-      const file=input.files[0]; if(!file)return;
-      const fail=()=>{const msg=$('#backupMsg');if(msg){msg.className='err';msg.textContent='That file is not a MotherBoard backup. Nothing was changed.';}};
-      try{
-        const backup=JSON.parse(await file.text()), b=backup&&backup.board;
-        const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
-        const shape=seedData();
-        if(backup.kind!=='motherboard-backup'||!object(b)||!Object.keys(shape).every(k=>Object.hasOwn(b,k)&&
-          (Array.isArray(shape[k])?Array.isArray(b[k]):object(shape[k])?object(b[k]):typeof b[k]===typeof shape[k])))throw new Error('shape');
-        const cfg=backup.syncConfig;
-        if(cfg!=null&&(!object(cfg)||typeof cfg.code!=='string'||!cfg.code||!Number.isFinite(cfg.version)||cfg.version<0))throw new Error('sync');
-        if(syncBusy){$('#backupMsg').textContent='Family Sync is finishing. Please try restoring again in a moment.';return;}
-        openDlg(dlgHead('Restore this backup?')+'<p>It replaces everything on this board on this screen, including settings. Your unlock and family code come from the backup file.</p><div class="row"><button type="button" class="primary" id="backupRestoreYes">Restore</button><button type="button" id="backupRestoreNo">Cancel</button></div>');
-        $('#backupRestoreNo').onclick=closeDlg;
-        $('#backupRestoreYes').onclick=()=>{
-          if(syncBusy){closeDlg();$('#backupMsg').textContent='Family Sync is finishing. Please try restoring again in a moment.';return;}
-          clearTimeout(syncTimer);
-          syncCfg=cfg?JSON.parse(JSON.stringify(cfg)):null;
-          persistSyncCfg(); firstRun=false; exampleSession=null;
-          applyServerDoc(b,cfg?cfg.version:0,cfg?cfg.lastSyncedAt:'');
-          closeDlg(); viewer='all'; justMe=false;
-          backupRestored=true; render(); updateSyncDot();
-        };
-      }catch(e){fail();}finally{input.value='';}
-    }
-
     /* =============== SETTINGS =============== */
     function setGroupOpen(key,title,sub){
       const open=!!settingsOpen[key];
@@ -3570,7 +3473,6 @@
     const SETTINGS_SYNONYMS={
       display:['lock','night','hide','private','privacy','screen','idle','wallpaper','dark'],
       sync:['join','code','share','family','syncing'],
-      backup:['backup','restore','download','file'],
       license:['pay','unlock','price','payment','cost','licence','buy'],
       people:['person','pet','child','parent','family member'],
       pin:['pin','lock','password','parent controls','protect','grown-ups','security'],
@@ -3673,8 +3575,7 @@
       else h+='<p class="err"><strong>Trial ended.</strong> Your data is safe, unlock below to keep going.</p>';
       h+='<div class="row"><div style="border:1px solid var(--line);border-radius:10px;padding:10px 14px"><div class="tiny">FOUNDING LAUNCH</div><strong style="font-size:1.3rem">$23</strong> <span class="muted">one-time</span></div>'+
         '<div style="border:1px solid var(--line);border-radius:10px;padding:10px 14px"><div class="tiny">REGULAR</div><strong style="font-size:1.3rem">$38</strong> <span class="muted">one-time</span></div></div>'+
-        '<label>Payment link, founding $23 (set by the seller)</label><input id="licPay" value="'+escA(L.paymentLink||'')+'" placeholder="Leave empty until the seller gives you a link">'+
-        '<label>Payment link, regular $38 (set by the seller)</label><input id="licPayReg" value="'+escA(L.paymentLinkRegular||'')+'" placeholder="Leave empty until the seller gives you a link">'+
+        '<label>Payment link (set by the seller)</label><input id="licPay" value="'+escA(L.paymentLink||'')+'" placeholder="Leave empty until the seller gives you a link">'+
         '<div class="row" style="margin-top:.4rem"><button type="button" id="licPaySave">Save payment link</button>'+
         (L.paymentLink?'<a href="'+escA(L.paymentLink)+'" target="_blank" rel="noopener"><button type="button" class="primary">Pay & unlock</button></a>':'<button type="button" disabled>Ask the seller for the payment link</button>')+'</div>'+
         '<label>Unlock code</label><div class="row"><input id="licCode" class="grow" placeholder="Enter the code the seller gave you" autocomplete="off"><button type="button" class="primary" id="licUnlock">Unlock</button></div><p id="licMsg"></p>';
@@ -3684,9 +3585,6 @@
           '<button type="button" id="ownTrial">Restart a fresh 5-day trial (demo)</button></div><p id="ownMsg" class="okmsg"></p>';
       }
       h+=setGroupClose();
-      h+=setGroupOpen('backup','Backup and restore','Keep a copy or move your board to another device')+
-        '<div class="row"><button type="button" class="primary" id="backupDownload">Download a backup of this board</button><button type="button" id="backupChoose">Restore from a backup file</button></div><input type="file" id="backupFile" accept=".json,application/json" hidden>'+
-        '<p class="muted">Your backup file holds your family code. Keep it somewhere private, like your own cloud drive or an email to yourself.</p><p id="backupMsg" class="okmsg" role="status" aria-live="polite">'+(backupRestored?'Backup restored. Welcome back.':'')+'</p>'+setGroupClose();
       /* vision reset */
       h+=setGroupOpen('vision','Vision reset', DB.vision.mission?'Vision is written, clear it to start fresh':'Vision is blank')+'<p class="muted">Starting with another family\u2019s example and ready to write your own? This clears only the vision words, targets and cards, nothing else.</p>'+
         '<button type="button" class="danger" id="vsClear">Clear vision and start fresh</button> <span id="vsClearMsg" class="okmsg"></span>'+setGroupClose();
@@ -3741,9 +3639,6 @@
     }
     function wireSettings(app){
       const L=DB.license,S=DB.settings;
-      $('#backupDownload').onclick=downloadBoardBackup;
-      $('#backupChoose').onclick=()=>$('#backupFile').click();
-      $('#backupFile').onchange=e=>readBoardBackup(e.target);
       /* ---- family sync wiring ---- */
       if($('#syncStatusLine')) refreshSyncCardBits();
       const turnOn=$('#syncTurnOn');
@@ -3806,7 +3701,7 @@
           setTimeout(()=>{delete stopBtn.dataset.arm; stopBtn.textContent='Stop syncing on this device';},4000);
         }
       });
-      $('#licPaySave').addEventListener('click',()=>{L.paymentLink=$('#licPay').value.trim();L.paymentLinkRegular=$('#licPayReg').value.trim();save();$('#licMsg').innerHTML='<span class="okmsg">Payment link saved.</span>';});
+      $('#licPaySave').addEventListener('click',()=>{L.paymentLink=$('#licPay').value.trim();save();$('#licMsg').innerHTML='<span class="okmsg">Payment link saved.</span>';});
       $('#licUnlock').addEventListener('click',async()=>{
         const tier=await tryUnlock($('#licCode').value);
         if(tier){L.unlocked=true;L.tier=tier;save();hideLock();celebrate('Unlocked!','This board is yours for good. Welcome, founder.','🔓');render();}

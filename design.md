@@ -85,3 +85,15 @@ Dark action text: #1D2B16; trial pill text: #241A02. Dark warning surfaces (tags
 ## Restraint (Pass 6)
 
 Warm White leads the light board. Pastels belong in quiet header tints, pills and small panels, never equally prominent stacks of large fields. Menus and vision tiles use neutral surfaces; personal tile colors remain small edge accents. Leaf ornament is faint, static and subordinate. Functional controls prefer words or simple marks; family-authored content and celebrations may retain emoji. Preserve logo, verse and circuit traces.
+
+## Code standards (Tré, Dec 5, 2026: applies to ALL code, every pass)
+
+Tré leads this team and walks the code himself; QA audits it. Code is written to be read by them, not just run by a browser.
+
+- Every file opens with a header comment: what the file is, its major parts, and how to run or test it.
+- Every module or section carries a header block: what it does, the flow or loop it implements, the invariants it must never break, and where its tests live.
+- Every function carries a short purpose comment. Non-obvious parameters, return values, and side effects are named in it.
+- Comments explain WHY, in plain language a learner can follow. The code itself shows what.
+- Magic numbers (poll intervals, limits, sizes) become named constants, or carry a comment saying why that value.
+- No commented-out dead code is left behind. No em dashes in comments or UI copy.
+- A clarity-only pass proves behavior is unchanged: strip the comments from before and after and the remaining code must be identical, and the existing verification must still pass.

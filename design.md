@@ -64,7 +64,7 @@ Dark action text: #1D2B16; trial pill text: #241A02. Dark warning surfaces (tags
 
 ## Brand marks
 
-- Logo is concept B, Integrated Home: sage house outline, thin circuit traces with gold nodes inside, converging on a soft gold heart. Header and lock screen.
+- Logo is Concept A, Circuit Heart Home (logo of record, chosen Dec 4, 2026): sage house, gold circuit traces with exactly four nodes, converging on a solid gold heart. Lockup line: FAMILY OPERATING SYSTEM. Production file: assets/logo-a.svg. Header and lock screen.
 - Proverbs 31:27 appears in the header (wide screens), the Faith card, the lock screen, and the Board foot. It is part of the design, not decoration to be pruned.
 - The eight Board cards, in order: Family Vision, Daily Routines, Responsibilities, Meals, Calendar, Faith, Family Sync, Family Pulse. Family Sync is the card's name.
 - Gold circuit-trace divider under the header and above the footer.

@@ -22,7 +22,7 @@ Accent rule: sage is the detail accent, forest is the action accent. Primary but
 
 ### Dark palette (pinned)
 
-The app follows the system dark preference. These warm pine-slate dark tokens are pinned (Pass 6):
+The app defaults to Light. Households can choose Light, Dark, or Follow device in Settings. The choice is stored in `DB.settings.appearance` and syncs with the family board; only Follow device uses the system dark preference. Public landing, setup entry, and help pages stay light. These warm pine-slate dark tokens are pinned (Pass 6):
 
 - `--bg`: `#131e1e`
 - `--bg2`: `#192827`

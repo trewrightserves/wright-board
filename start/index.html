@@ -8,6 +8,7 @@ Page check: open this route in light and dark mode; links keep their existing de
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Set up your MotherBoard | mothering.app/start</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -20,7 +21,9 @@ Numbers: breakpoints switch layouts before content becomes cramped; SVG coordina
 inline sizes preserve the original artwork and card proportions. Zero resets browser spacing.
 Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark route review.
 */
+  /* Public front door stays light on every device; verified in tools/verify/pass20.mjs. */
   :root{/* These dimensions preserve the established component proportions. */
+    color-scheme:light;
     --warm:#FDFBF7; --forest:#46583F; --charcoal:#242923; --gold:#C5A46D;
     --bronze:#8F6D32; --sage:#98B08C; --sky:#DCECF5; --butter:#FBE8A8; --peach:#F5D8C7;
   }
@@ -53,12 +56,7 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
   .note a{/* Weights distinguish headings and controls from supporting text. */color:var(--bronze);font-weight:600}
   footer{/* These dimensions preserve the established component proportions. Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */text-align:center;color:#5a6656;font-size:.88rem;margin-top:34px}
   footer a{color:var(--bronze)}
-  @media(prefers-color-scheme:dark){
-    :root{/* These dimensions preserve the established component proportions. */--warm:#131e1e;--forest:#f4efdc;--charcoal:#f4efdc;--bronze:#f4efdc}
-    .step,.note,.step.s1,.step.s2,.step.s3{/* Gradient stops and alpha values preserve the existing decorative contrast. Borders separate surfaces and focus targets. */background:#1e302e;border-color:#3f554d}
-    .step p,.verse,.cta p,footer{/* These dimensions preserve the established component proportions. */color:#f4efdc}
-    .step .n,.cta a{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. */background:#c4e0aa;color:#1D2B16}
-  }
+
 </style>
 </head>
 <body>

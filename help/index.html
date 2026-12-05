@@ -8,7 +8,7 @@ Page check: open this route in light and dark mode; links keep their existing de
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -20,6 +20,7 @@ Numbers: breakpoints switch layouts before content becomes cramped; SVG coordina
 inline sizes preserve the original artwork and card proportions. Zero resets browser spacing.
 Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark route review.
 */
+      /* Public help stays light on every device; verified in tools/verify/pass20.mjs. */
       :root {/* These dimensions preserve the established component proportions. */
         --bg: #FDFBF7;
         --surface: #ffffff;
@@ -35,23 +36,7 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
         --slot-bg: #ffffff;
         color-scheme: light;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {/* These dimensions preserve the established component proportions. */
-          --bg: #131E1E;
-          --surface: #1E302E;
-          --surface-2: #264036;
-          --ink: #F4EFDC;
-          --ink-soft: #B9C4B0;
-          --line: #3F554D;
-          --accent: #C4E0AA;
-          --accent-ink: #C4E0AA;
-          --accent-soft: #22352C;
-          --gold: #C5A46D;
-          --gold-soft: #4D421F;
-          --slot-bg: #1E302E;
-          color-scheme: dark;
-        }
-      }
+
 
       * { box-sizing: border-box; }
       html { scroll-behavior: auto; }
@@ -162,9 +147,7 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
         text-decoration: none;
         border-radius: 999px;
       }
-      @media (prefers-color-scheme: dark) {
-        .board-link {/* These dimensions preserve the established component proportions. */ color: #1D2B16; }
-      }
+
       .board-link:hover {/* These dimensions preserve the established component proportions. */ filter: brightness(1.07); }
 
       /* Ask the Helper */

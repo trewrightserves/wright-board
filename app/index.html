@@ -8,7 +8,27 @@ Behavior checks: tools/verify/pass18.mjs with a local server on port 8118.
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
+    <script>
+    /* Appearance boot. Purpose: choose the household palette before styles can paint.
+       Flow: read the local family document, resolve its choice, then set the root theme.
+       Invariants: unset or invalid choices are light; palette values and seed data stay intact.
+       Tests: tools/verify/pass20.mjs checks first paint, reloads, device changes, and sync. */
+    const APPEARANCE_STORAGE_KEY='wb-founders-v1';
+    const APPEARANCE_DEFAULT='light';
+    const APPEARANCE_LABELS={light:'Light',dark:'Dark',device:'Follow device'};
+    const appearanceDevice=matchMedia('(prefers-color-scheme: dark)');
+    /* Return a supported stored choice; old households and damaged values start light. */
+    function appearanceChoice(value){ return Object.hasOwn(APPEARANCE_LABELS,value)?value:APPEARANCE_DEFAULT; }
+    /* Apply choice to the root immediately; only Follow device consults the device palette. */
+    function applyAppearance(choice){
+      const preference=appearanceChoice(choice);
+      document.documentElement.dataset.theme=preference==='device'?(appearanceDevice.matches?'dark':'light'):preference;
+    }
+    let bootAppearance=APPEARANCE_DEFAULT;
+    try{ bootAppearance=JSON.parse(localStorage.getItem(APPEARANCE_STORAGE_KEY))?.settings?.appearance; }catch(e){}
+    applyAppearance(bootAppearance);
+    </script>
     <link rel="icon" href="data:," />
     <title>MotherBoard, Founders Edition</title>
     <style>/* Styles. Purpose: preserve the page's existing hierarchy on each screen size.
@@ -38,8 +58,11 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         --radius:18px;
         color-scheme:light;
       }
-      @media (prefers-color-scheme: dark){
-        :root{/* These dimensions preserve the established component proportions. */
+      /* Household dark palette. Purpose: retain the pinned palette behind the saved choice.
+         Flow: scope each former device override without raising component specificity.
+         Invariants: every declaration and its order stays intact in both palettes.
+         Tests: tools/verify/pass20.mjs compares declarations and paired palette screenshots. */
+        [data-theme="dark"]{/* These dimensions preserve the established component proportions. */
           /* after dark, the Concepts dashboard: deep blue-green ground,
              cream type, sage and gold kept, washes deepened *//* Section contract. Purpose: after dark, the Concepts dashboard: deep blue-green ground, cream type, sage and gold kept, washes deepened
 Flow: rules apply in source order, with later media rules overriding matching declarations.
@@ -54,13 +77,13 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
           --shadow:0 2px 8px rgba(0,0,0,.18);
           color-scheme:dark;
         }
-        button.primary{/* These dimensions preserve the established component proportions. */color:#1d2b16}
-        .feelbtn.on,.pchip.on,nav.tabs button.on{/* These dimensions preserve the established component proportions. */color:#1d2b16}
-        .tabbadge{/* These dimensions preserve the established component proportions. */color:#1d2b16}
-        nav.tabs button.on .tabbadge{/* These dimensions preserve the established component proportions. */color:#f7ecc8}
-        .hcell.on,.titem.done .box,.mealsaved{/* These dimensions preserve the established component proportions. */color:#1d2b16}
-        #trialPill .trialpill{/* These dimensions preserve the established component proportions. */color:#241a02}
-      }
+        :where([data-theme="dark"]) button.primary{/* These dimensions preserve the established component proportions. */color:#1d2b16}
+        :where([data-theme="dark"]) .feelbtn.on,:where([data-theme="dark"]) .pchip.on,:where([data-theme="dark"]) nav.tabs button.on{/* These dimensions preserve the established component proportions. */color:#1d2b16}
+        :where([data-theme="dark"]) .tabbadge{/* These dimensions preserve the established component proportions. */color:#1d2b16}
+        :where([data-theme="dark"]) nav.tabs button.on .tabbadge{/* These dimensions preserve the established component proportions. */color:#f7ecc8}
+        :where([data-theme="dark"]) .hcell.on,:where([data-theme="dark"]) .titem.done .box,:where([data-theme="dark"]) .mealsaved{/* These dimensions preserve the established component proportions. */color:#1d2b16}
+        :where([data-theme="dark"]) #trialPill .trialpill{/* These dimensions preserve the established component proportions. */color:#241a02}
+
       *{box-sizing:border-box}
       html{/* These dimensions preserve the established component proportions. */-webkit-text-size-adjust:100%}
       body{/* Spacing leaves breathing room between neighboring content. Gradient stops and alpha values preserve the existing decorative contrast. Type sizes preserve the existing reading hierarchy. Line heights preserve legibility and the established card density. */margin:0;color:var(--text);
@@ -196,7 +219,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .tag{/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Letter spacing preserves the established wordmark and heading proportions. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. */font-size:.875rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--sage);
         border:1px solid transparent;border-radius:999px;padding:.12rem .5rem;color:var(--tagink);white-space:nowrap}
       .tag.warn{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. */background:#f7e3b0;color:#5c4300;border-color:#d9b84a}
-      @media (prefers-color-scheme: dark){.tag.warn{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. */background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
+      :where([data-theme="dark"]) .tag.warn{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. */background:#4a3a10;color:#ffd970;border-color:#8a6d1f}
       /* vision *//* Section contract. Purpose: vision
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
@@ -312,10 +335,10 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .hcell{/* Heights preserve artwork proportions and touch-control space. Corner radii keep related controls and cards visually consistent. Borders separate surfaces and focus targets. Gradient stops and alpha values preserve the existing decorative contrast. Weights distinguish headings and controls from supporting text. Widths preserve the existing artwork proportions and available reading space. */height:2.2rem;border-radius:8px;border:1px solid var(--line);background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:800;cursor:pointer;min-width:2.2rem}
       .hcell.on{background:var(--good);color:#fff;border-color:var(--good)}
       .strike-paused{/* Gradient stops and alpha values preserve the existing decorative contrast. Borders separate surfaces and focus targets. These dimensions preserve the established component proportions. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Weights distinguish headings and controls from supporting text. */background:#f7e3b0;border:1px solid #d9b84a;color:#5c4300;border-radius:10px;padding:.5rem .7rem;font-weight:700}
-      @media (prefers-color-scheme: dark){.strike-paused{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. */background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
+      :where([data-theme="dark"]) .strike-paused{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. */background:#4a3a10;color:#ffd970;border-color:#8a6d1f}
       .banner-sabbath{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. Inner spacing keeps text and touch controls clear of edges. */background:linear-gradient(90deg,var(--butter),#f3e5b8);color:#5c4a12;border:1px solid #d9b84a;padding:12px 16px;border-radius:var(--radius);font-family:Georgia,serif}
       .banner-trial{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. Inner spacing keeps text and touch controls clear of edges. Weights distinguish headings and controls from supporting text. */background:#f7e3b0;color:#5c4300;border:1px solid #d9b84a;border-radius:var(--radius);padding:10px 14px;font-weight:700}
-      @media (prefers-color-scheme: dark){.banner-trial{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. */background:#4a3a10;color:#ffd970}.banner-sabbath{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. */background:linear-gradient(90deg,#4d421f,#463a1a);color:#f3df9e}}
+      :where([data-theme="dark"]) .banner-trial{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. */background:#4a3a10;color:#ffd970}:where([data-theme="dark"]) .banner-sabbath{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. */background:linear-gradient(90deg,#4d421f,#463a1a);color:#f3df9e}
       .kbd{/* Gradient stops and alpha values preserve the existing decorative contrast. Inner spacing keeps text and touch controls clear of edges. Corner radii keep related controls and cards visually consistent. */font-family:ui-monospace,Menlo,monospace;background:var(--bg2);padding:.05rem .35rem;border-radius:5px}
       .footer-note{/* Spacing leaves breathing room between neighboring content. These dimensions preserve the established component proportions. Type sizes preserve the existing reading hierarchy. */margin-top:26px;color:var(--ink2);font-size:.875rem;text-align:center}
       .spin{/* Timing preserves the existing feedback cadence. */transition:transform .2s}
@@ -386,7 +409,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .visionstrip{/* Gaps keep neighboring items distinct without changing their order. Widths preserve the existing artwork proportions and available reading space. Inner spacing keeps text and touch controls clear of edges. Heights preserve artwork proportions and touch-control space. Borders separate surfaces and focus targets. */display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:var(--card);color:var(--ink);border-radius:var(--radius);padding:.65rem .9rem;min-height:2.75rem;border:1px solid var(--line);box-shadow:var(--shadow)}
       .visionstrip .vs-text{/* Flex ratios preserve the existing balance between content and controls. Widths preserve the existing artwork proportions and available reading space. */flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Georgia,serif}
       .samplebanner{/* Gaps keep neighboring items distinct without changing their order. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. Inner spacing keeps text and touch controls clear of edges. Spacing leaves breathing room between neighboring content. Weights distinguish headings and controls from supporting text. */display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--butter);color:#5c4300;border:1px solid #d9b84a;border-radius:var(--radius);padding:.55rem .8rem;margin-bottom:12px;font-weight:700}
-      @media (prefers-color-scheme: dark){.samplebanner{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. */background:#4a3a10;color:#ffd970;border-color:#8a6d1f}}
+      :where([data-theme="dark"]) .samplebanner{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. */background:#4a3a10;color:#ffd970;border-color:#8a6d1f}
       /* Board concept grid , the dashboard arrangement from the Light and
          Airy concept sheet: eight cards in concept order, the Family Vision
          card tall at top-left; on phones the same cards stack in order *//* Section contract. Purpose: Board concept grid , the dashboard arrangement from the Light and Airy concept sheet: eight cards in concept order, the Family Vision card tall at top-left; on phones the same cards stack in order
@@ -496,12 +519,12 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         .caldow,.calblank{display:none}
         .calday .ev{white-space:normal;overflow-wrap:anywhere}
       }
-      @media(prefers-color-scheme:dark){
-        button.primary,.feelbtn.on,.pchip.on,nav.tabs button.on,.tabbadge,.seg:has(input:checked){/* These dimensions preserve the established component proportions. */color:#1d2b16}
-        button.choicecard.primary .cc-sub{/* These dimensions preserve the established component proportions. */color:#1d2b16}
-        .hcell.on,.titem.done .box,.mealsaved{/* These dimensions preserve the established component proportions. */color:#1d2b16}
-        nav.tabs button.on .tabbadge{color:var(--ink)}
-      }
+
+        :where([data-theme="dark"]) button.primary,:where([data-theme="dark"]) .feelbtn.on,:where([data-theme="dark"]) .pchip.on,:where([data-theme="dark"]) nav.tabs button.on,:where([data-theme="dark"]) .tabbadge,:where([data-theme="dark"]) .seg:has(input:checked){/* These dimensions preserve the established component proportions. */color:#1d2b16}
+        :where([data-theme="dark"]) button.choicecard.primary .cc-sub{/* These dimensions preserve the established component proportions. */color:#1d2b16}
+        :where([data-theme="dark"]) .hcell.on,:where([data-theme="dark"]) .titem.done .box,:where([data-theme="dark"]) .mealsaved{/* These dimensions preserve the established component proportions. */color:#1d2b16}
+        :where([data-theme="dark"]) nav.tabs button.on .tabbadge{color:var(--ink)}
+
       /* Pass 6: quiet surfaces and shared auxiliary-view safeguards. *//* Section contract. Purpose: Pass 6: quiet surfaces and shared auxiliary-view safeguards.
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
@@ -912,7 +935,7 @@ Invariants: Fictional example data must not overwrite the real household during 
 Tests: tools/verify/strip-comments.mjs proves comment-only equivalence for this section.
 Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and sync interactions.
 */
-    const LSKEY='wb-founders-v1';
+    const LSKEY=APPEARANCE_STORAGE_KEY;
     /* Build a fresh fictional household so the example never borrows real family information. */function seedData(){
       const T=todayStr();
       const P=/* Build one fictional person; care is optional caregiver guidance and the returned record gets a new id. */(name,nick,role,age,color,care)=>({id:uid(),name,nickname:nick,role,age,color,avatar:'',care:care||'',pinnedReward:''});
@@ -1006,6 +1029,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const out=Object.assign({},s,d||{});
       out.messages=Array.isArray(out.messages)?out.messages:[];
       out.settings=Object.assign({},s.settings,(d&&d.settings)||{});
+      out.settings.appearance=appearanceChoice(out.settings.appearance);
       out.settings.displayCards=Object.assign({},s.settings.displayCards,((d&&d.settings)||{}).displayCards||{});
       out.vision=Object.assign({},s.vision,(d&&d.vision)||{});
       out.license=Object.assign({},s.license,(d&&d.license)||{});
@@ -1016,8 +1040,16 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     let DB;
     try{ const raw=localStorage.getItem(LSKEY); DB=raw?migrate(JSON.parse(raw)):seedData(); firstRun=!raw; }
     catch(e){ DB=seedData(); }
-    /* Persist the family document and schedule sync; skip storage during setup and example sessions. */function save(){ if(firstRun||exampleSession)return; try{localStorage.setItem(LSKEY,JSON.stringify(DB));}catch(e){} try{ scheduleSyncPush(); }catch(e){} }
+    /* Persist the family document and schedule sync; skip storage during setup and example sessions. */function save(){
+      DB.settings.appearance=appearanceChoice(DB.settings.appearance);
+      applyAppearance(DB.settings.appearance);
+      if(firstRun||exampleSession)return;
+      try{localStorage.setItem(LSKEY,JSON.stringify(DB));}catch(e){}
+      try{ scheduleSyncPush(); }catch(e){}
+    }
     save();
+    /* Keep Follow device live without changing the family's stored choice. */
+    appearanceDevice.addEventListener('change',/* Re-resolve the active household choice when the device palette changes. */()=>applyAppearance(DB.settings.appearance));
 
     /* =============== app state =============== *//* Module: app state.
 Purpose: Keep the current view, person filter, and temporary editing state.
@@ -1460,6 +1492,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       syncSuppress=true;
       try{
         DB=migrate(doc);
+        applyAppearance(DB.settings.appearance);
         const serverSnapshot=JSON.stringify(DB);
         messageEdits.forEach(/* Apply this step to each item for applyServerDoc so all matching records or controls are handled. */m=>{const remote=DB.messages.find(/* Find the matching record for applyServerDoc; an absent match leaves the caller to handle missing data. */x=>x.id===m.id);if(!remote)DB.messages.push(m);else{const receipts=remote.seen||[];(m.seen||[]).forEach(/* Apply this step to each item for applyServerDoc so all matching records or controls are handled. */x=>{if(!receipts.some(/* Test whether a matching record exists for applyServerDoc without changing the collection. */r=>r.by===x.by&&r.at===x.at))receipts.push(x);});remote.seen=receipts;}});
         try{ localStorage.setItem(LSKEY,JSON.stringify(DB)); }catch(e){}
@@ -2070,6 +2103,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       cards.forEach(/* Apply this step to each item for animateBoardEntry so all matching records or controls are handled. */card=>entryObserver.observe(card));
     }
     /* Paint the active view and shared controls from current state while keeping access gating consistent. */function render(){
+      applyAppearance(DB.settings.appearance);
       if(firstRun){renderSetupStep();return;}
       document.body.classList.remove('onboarding');
       if(exampleSession&&view==='settings'){
@@ -3960,6 +3994,10 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       }));
       const si=$('#setSearch');
       if(si) si.addEventListener('input',/* Handle this user action for wireSettingsChrome; update the active screen or draft. */()=>{ settingsQuery=si.value; applySettingsFilter(); });
+      const appearance=$('#appearanceChoice');
+      if(appearance) appearance.addEventListener('change',/* Save the household choice and repaint immediately so all current surfaces agree. */()=>{
+        DB.settings.appearance=appearanceChoice(appearance.value); save(); render();
+      });
       applySettingsFilter();
       const sb=$('#setSetupBoard'); if(sb) sb.addEventListener('click',/* Handle this user action for wireSettingsChrome; update the active screen or draft. */()=>{ view='board'; render(); window.scrollTo({top:0}); });
     }
@@ -3969,6 +4007,14 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       let h='<h1 class="secttl">Settings</h1><p class="sub">People, weather, display, your licence, and your data, '+(syncOn()?'this board lives on this device and syncs to your family board (sync is on).':'everything lives on this device only in one document you can download as a backup (sync is off).')+'</p>';
       h+='<input id="setSearch" type="search" placeholder="Search settings…" value="'+escA(settingsQuery)+'" aria-label="Search settings">';
       h+='<div class="row" style="margin:.7rem 0 .3rem"><span class="grow"><strong>Setup: '+scount.done+' of '+scount.total+' done</strong></span>'+(scount.done<scount.total?'<button type="button" class="small" id="setSetupBoard">See the checklist on the Board</button>':'<span class="tag">All set</span>')+'</div><div class="bar"><i style="width:'+Math.round(scount.done/scount.total*100/* Convert completed setup steps to a percentage for the progress bar. */)+'%"></i></div>';
+      /* Appearance settings. Purpose: share one palette choice with the family document.
+         Flow: show the current choice, then save and repaint through the existing Settings path.
+         Invariants: use the existing grouped controls; no new palette or device-only setting.
+         Tests: tools/verify/pass20.mjs exercises all choices, reloads, and another family screen. */
+      h+=setGroupOpen('appearance','Appearance',APPEARANCE_LABELS[appearanceChoice(S.appearance)])+
+        '<label for="appearanceChoice">Appearance</label><select id="appearanceChoice">'+
+        Object.entries(APPEARANCE_LABELS).map(/* Mark the saved choice so the control agrees with the row summary. */([value,label])=>'<option value="'+value+'"'+(appearanceChoice(S.appearance)===value?' selected':'')+'>'+label+'</option>').join('')+
+        '</select>'+setGroupClose();
       /* people */
       h+=setGroupOpen('people','People & Pets', DB.people.length?(DB.people.slice(0,3/* Field width, base, or position follows the existing date, text, or identifier format. */).map(/* Return one derived value per item for vSettings so stored records can be presented or summarized. */p=>p.nickname||p.name).join(', ')+(DB.people.length>3/* Field width, base, or position follows the existing date, text, or identifier format. */?' + '+(DB.people.length-3/* Field width, base, or position follows the existing date, text, or identifier format. */)+' more':'')):'Nobody on the board yet');
       DB.people.forEach(/* Apply this step to each item for vSettings so all matching records or controls are handled. */p=>{

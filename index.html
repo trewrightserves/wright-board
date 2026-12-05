@@ -8,11 +8,74 @@ Page check: open this route in light and dark mode; links keep their existing de
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MotherBoard | Designed for mothers. Built for families.</title>
+<title>MotherBoard | Family Command Center for Intentional Families</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="MotherBoard turns any screen you already own into your family's command center. Vision, routines, meals, calendar, discipline and sync, one-time price, no subscription. Join the founders waitlist.">
+
+<!-- Page discovery and sharing. Keep this summary aligned with the public page.
+Canonical addresses use the same home for every family. Preview artwork never changes page layout.
+Check: serve this page locally and inspect its source and shared preview fields. -->
+<meta name="description" content="Organize your household with MotherBoard: a browser-based family command center for vision, calendars, routines, chores, and meals. No subscription.">
+<link rel="canonical" href="https://mothering.app/">
+<meta property="og:title" content="MotherBoard | Family Command Center for Intentional Families">
+<meta property="og:description" content="Organize your household with MotherBoard: a browser-based family command center for vision, calendars, routines, chores, and meals. No subscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mothering.app/">
+<meta property="og:image" content="https://mothering.app/assets/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MotherBoard | Family Command Center for Intentional Families">
+<meta name="twitter:description" content="Organize your household with MotherBoard: a browser-based family command center for vision, calendars, routines, chores, and meals. No subscription.">
+<meta name="twitter:url" content="https://mothering.app/">
+<meta name="twitter:image" content="https://mothering.app/assets/og-card.png">
+<meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White.">
+<!-- Public product and maker details. Prices describe the two published one-time unlocks.
+Check: parse this block as JSON and compare the offers with the pricing section below. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MotherBoard",
+      "url": "https://mothering.app/",
+      "description": "MotherBoard is a family operating system and family command center for vision, calendars, routines, chores, meals, and shared screens. It runs in the browser with no app download or account.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Founding one-time unlock",
+          "price": "23",
+          "priceCurrency": "USD",
+          "description": "One-time founding unlock with no subscription."
+        },
+        {
+          "@type": "Offer",
+          "name": "Regular one-time unlock",
+          "price": "38",
+          "priceCurrency": "USD",
+          "description": "One-time regular unlock with no subscription."
+        }
+      ],
+      "publisher": {
+        "@id": "https://mothering.app/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mothering.app/#organization",
+      "name": "One Cube Up",
+      "url": "https://mothering.app/",
+      "description": "MotherBoard is a One Cube Up product, built by a family, for families."
+    }
+  ]
+}
+</script>
 <style>/* Styles. Purpose: preserve the page's existing hierarchy on each screen size.
 Flow: base rules, component rules, then responsive and preference overrides.
 Invariants: keep the cascade order, pinned colors, focus cues, and reduced-motion choices.

@@ -101,6 +101,7 @@
       }
       .mark .heart { fill: var(--gold); }
       .mark .node { fill: var(--gold); }
+      .mark .trace { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; }
       .brand h1 {
         font-size: 2.375rem;
         margin: 0;
@@ -328,9 +329,13 @@
       <header class="site">
         <div class="brand">
           <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-            <path class="house" d="M7 23 L24 9 L41 23 M12.5 19.5 V39 H35.5 V19.5" />
-            <path class="heart" transform="translate(14.4 17.5) scale(0.8)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            <circle class="node" cx="24" cy="9" r="1.9" />
+            <path class="house" d="M8.8 20.8 L24 7.2 L39.2 20.8 M12.8 18.4 V40 H35.2 V18.4" />
+            <g class="trace"><path d="M24 18.8 V15.2"/><path d="M18.4 24.8 H16.4"/><path d="M29.6 24.8 H31.6"/><path d="M24 31.6 V34.4"/></g>
+            <circle class="node" cx="24" cy="13.6" r="1.5" />
+            <circle class="node" cx="14.8" cy="24.8" r="1.5" />
+            <circle class="node" cx="33.2" cy="24.8" r="1.5" />
+            <circle class="node" cx="24" cy="36" r="1.5" />
+            <path class="heart" transform="scale(0.4)" d="M60 80 C45 67 40 57 44.5 49.5 C48 44 56 44.5 60 52 C64 44.5 72 44 75.5 49.5 C80 57 75 67 60 80 Z" />
           </svg>
           <div>
             <h1>MotherBoard</h1>

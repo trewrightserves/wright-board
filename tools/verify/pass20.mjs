@@ -64,7 +64,7 @@ async function profile(viewport,device,{html,route='/app/',storage,disableStorag
   await page.setRequestInterception(true);
   page.on('request',/* Answer fake sync locally and keep all optional external services off the network. */request=>{
     const url=request.url(),headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'GET, PUT, POST, OPTIONS'};
-    if(url.includes('wright-board-sync.onrender.com/v1/board')){
+    if(url.includes('sync.mothering.app/v1/board')){
       if(request.method()==='OPTIONS')return request.respond({status:204,headers});
       if(request.method()==='GET'){gets++;return request.respond({status:server?200:404,headers,contentType:'application/json',body:JSON.stringify(server||{})});}
       if(request.method()==='PUT'){

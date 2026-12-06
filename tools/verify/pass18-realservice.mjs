@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
 process.chdir(fileURLToPath(new URL('../../', import.meta.url)));
-const API = 'https://wright-board-sync.onrender.com';
+const API = 'https://sync.mothering.app';
 const APP = 'http://localhost:8118/app/';
 const CODE = 'test-cedar-orbit-7301';
 const ANNOUNCEMENT = 'Real service test: dinner is ready';

@@ -335,6 +335,10 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
       }
+    /* Brand lockup. Keep the complete render with the existing manual label and verse.
+Flow: size only this image. Invariants: preserve the help content and destinations.
+Tests: local route and viewport review. The fourteen-rem cap keeps the tall art balanced on phones. */
+      .brand-lockup{--brand-lockup-max-width:14rem;display:block;width:var(--brand-lockup-max-width);max-width:100%;height:auto}
     </style>
   </head>
   <body>
@@ -346,17 +350,8 @@ Invariants: keep heading order, labels, destinations, and artwork geometry.
 Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
 --><header class="site">
         <div class="brand">
-          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-            <path class="house" d="M8.8 20.8 L24 7.2 L39.2 20.8 M12.8 18.4 V40 H35.2 V18.4" />
-            <g class="trace"><path d="M24 18.8 V15.2"/><path d="M18.4 24.8 H16.4"/><path d="M29.6 24.8 H31.6"/><path d="M24 31.6 V34.4"/></g>
-            <circle class="node" cx="24" cy="13.6" r="1.5" />
-            <circle class="node" cx="14.8" cy="24.8" r="1.5" />
-            <circle class="node" cx="33.2" cy="24.8" r="1.5" />
-            <circle class="node" cx="24" cy="36" r="1.5" />
-            <path class="heart" transform="scale(0.4)" d="M60 80 C45 67 40 57 44.5 49.5 C48 44 56 44.5 60 52 C64 44.5 72 44 75.5 49.5 C80 57 75 67 60 80 Z" />
-          </svg>
           <div>
-            <h1>MotherBoard</h1>
+            <h1><img class="brand-lockup" src="/assets/logo-lockup-light.jpg" alt="MotherBoard, Family Operating System" width="1000" height="1339"></h1>
             <p>Help and user manual</p>
             <p class="verse">&ldquo;She looketh well to the ways of her household.&rdquo; &mdash; Proverbs 31:27</p>
           </div>

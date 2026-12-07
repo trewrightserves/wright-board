@@ -6,6 +6,7 @@ Behavior checks: tools/verify/pass18.mjs and tools/verify/pass29.mjs on port 812
 Pass 31: tools/verify/pass31.mjs measures day columns, durations, shared events and legacy rendering.
 Pass 32: tools/verify/pass32.mjs checks Board fill, equal rows, content growth and phone heights.
 Pass 33: tools/verify/pass33.mjs proves full-page wall fit, saved Focus marks and display preferences.
+Pass 34: tools/verify/pass34.mjs proves responsive shell navigation and full-height wide Board fit.
 Pass 29 keeps setup branding, moves device controls to More, and adds a neutral live Clock card.
 --><!doctype html>
 <html lang="en">
@@ -840,6 +841,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
          Tests: tools/verify/pass28.mjs compares all card boxes and content at both tablet sizes.
          Glow uses the champagne family only as light, with no repeating motion or icon-control halo. */
       :root{
+        --board-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='300' viewBox='0 0 280 300'%3E%3Cg fill='none' stroke='%23c5a46d' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 272V176l8-8V44l22-22h178l12-12h42M20 232v-44l-8-8V50l30-30h112M26 128V56l22-22h130'/%3E%3C/g%3E%3Cg fill='%23fdfbf7' stroke='%23c5a46d' stroke-width='1.5'%3E%3Ccircle cx='6' cy='272' r='3'/%3E%3Ccircle cx='20' cy='232' r='3'/%3E%3Ccircle cx='26' cy='128' r='3'/%3E%3Ccircle cx='178' cy='34' r='3'/%3E%3Ccircle cx='268' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E");
         --action-glow:0 0 0 1px rgba(197,164,109,.24),0 0 10px rgba(197,164,109,.28),0 3px 18px rgba(197,164,109,.22);
       }
       button.primary,nav.tabs button.on{box-shadow:var(--action-glow)}
@@ -853,9 +855,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
          beyond the tablet; larger walls gain columns at a readable 320px basis.
          Corner SVG coordinates describe decorative trace routes, not content dimensions. */
       @media(width > 1180px){
-        :root{--board-gutter:28px;--board-track-min:320px;--board-gap:14px;
-          --board-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='300' viewBox='0 0 280 300'%3E%3Cg fill='none' stroke='%23c5a46d' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 272V176l8-8V44l22-22h178l12-12h42M20 232v-44l-8-8V50l30-30h112M26 128V56l22-22h130'/%3E%3C/g%3E%3Cg fill='%23fdfbf7' stroke='%23c5a46d' stroke-width='1.5'%3E%3Ccircle cx='6' cy='272' r='3'/%3E%3Ccircle cx='20' cy='232' r='3'/%3E%3Ccircle cx='26' cy='128' r='3'/%3E%3Ccircle cx='178' cy='34' r='3'/%3E%3Ccircle cx='268' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E");
-        }
+        :root{--board-gutter:28px;--board-track-min:320px;--board-gap:14px}
         .wrap,#syncNotice{max-width:none;padding-inline:var(--board-gutter)}
         nav.tabs{left:0;transform:none;max-width:none;padding-inline:var(--board-gutter);border-radius:0}
         /* Leave 34px beside trace routes and 42px above cards to clear the corner nodes. */
@@ -960,6 +960,43 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         .boardgrid:has(.bcard-feelings){--board-track-min:240px;grid-auto-rows:auto}
         .boardgrid>.bcard-feelings{grid-column:span 2}
         .boardgrid:has(.bcard-feelings) .pulse .ringlbl{overflow-wrap:anywhere}
+      }
+      /* Pass 34: responsive navigation shell.
+         Flow: reuse the five fixed tabs as a left rail inside the wide circuit frame.
+         Invariants: the setup shell and sub-1180px geometry stay intact; sections retain their layouts.
+         Tests: pass34 checks both palettes, every route, resize boundaries and wall card containment.
+         The rail lane includes trace clearance; remaining width belongs to the existing content. */
+      @media(min-width:1180px){
+        :root{--shell-rail-width:80px;--shell-rail-left:34px;--shell-content-left:128px;--shell-edge:14px;--shell-trace-width:112px}
+        body:not(.onboarding)::before,body:not(.onboarding)::after{
+          content:'';position:fixed;inset:var(--shell-edge);z-index:-1;pointer-events:none;
+          border:1px solid rgba(197,164,109,.42);border-radius:24px;
+          background:var(--board-corner) left top / var(--shell-trace-width) 300px no-repeat;
+        }
+        body:not(.onboarding)::after{inset:21px;transform:rotate(180deg);border-block:0;opacity:.75}
+        body:not(.onboarding) .wrap,body:not(.onboarding) #syncNotice{
+          max-width:none;margin-left:var(--shell-content-left);margin-right:0;
+        }
+        body:not(.onboarding) .wrap{padding-bottom:0}
+        body:not(.onboarding) nav.tabs{
+          top:42px;bottom:28px;left:var(--shell-rail-left);transform:none;
+          width:var(--shell-rail-width);max-width:none;margin:0;padding:8px 4px;
+          display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:12px;
+          border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 12px rgba(70,88,63,.06);
+        }
+        body:not(.onboarding) nav.tabs button{width:100%;min-height:72px;flex-shrink:0}
+        body:not(.onboarding) nav.tabs button.on:hover{background:var(--sage);color:var(--ink)}
+        /* The circuit frame belongs to the shell, enclosing the rail and every section. */
+        .boardgrid::before,.boardgrid::after{content:none}
+        .boardgrid{padding-bottom:var(--shell-edge)}
+        .wrap:has(.boardgrid){padding-bottom:0}
+        /* Retain all footer text above the grid so cards can fill to the lower frame edge. */
+        .board-footer{padding-top:0}
+        .boardgrid .pulse .ringlbl{overflow-wrap:anywhere}
+      }
+      @media(width > 1180px){
+        :root{--board-track-min:260px}
+        .boardgrid:has(.bcard-feelings){--board-track-min:224px}
       }
 </style>
   </head>
@@ -2370,10 +2407,11 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     }
     setInterval(refreshBoardClock,BOARD_CLOCK_REFRESH_MS);
     /* Board fill boundary.
-       Flow: measure the fixed menu and the grid's document position after render or resize.
+       Flow: measure the responsive shell boundary and the grid's document position after render or resize.
        Invariants: minimum height only; scrolling cannot change it; no storage or other-view edits.
        Tests: tools/verify/pass32.mjs covers viewport changes, long content and menu clearance. */
     const BOARD_COMPACT_MIN_WIDTH=1000;
+    const SHELL_WIDE_MIN_WIDTH=1180;
     let boardPlacements=[];
     /* Keep all supplementary Board content in the card grid on landscape screens.
        Flow: remember original slots, move existing nodes, restore them on a phone or portrait tablet.
@@ -2397,17 +2435,23 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
           if(node.parentElement!==target)target.append(node);
         }else{node.classList.remove('board-aux');slot.after(node);}
       }
-      if(!compact)footer?.remove();
+      if(compact){
+        if(innerWidth>=SHELL_WIDE_MIN_WIDTH)grid.before(footer);else app.append(footer);
+      }else footer?.remove();
     }
     /* Refresh a mounted Board's minimum fill using actual shell geometry, including sync notices. */
     function refreshBoardFill(){
       const grid=$('.boardgrid');if(!grid)return;
       arrangeBoardContent();
-      grid.closest('.wrap').style.setProperty('--board-menu-height',$('#tabs').getBoundingClientRect().height+'px');
+      const wide=innerWidth>=SHELL_WIDE_MIN_WIDTH;
+      const menu=$('#tabs').getBoundingClientRect();
+      const menuHeight=wide?0:menu.height;
+      grid.closest('.wrap').style.setProperty('--board-menu-height',menuHeight+'px');
       const gridTop=grid.getBoundingClientRect().top+window.scrollY;
       const footer=$('.board-footer');
-      const footerHeight=footer?footer.getBoundingClientRect().height:0;
-      const availableHeight=Math.max(0,$('#tabs').getBoundingClientRect().top-gridTop-footerHeight);
+      const footerHeight=footer&&!wide?footer.getBoundingClientRect().height:0;
+      const contentBottom=wide?innerHeight:menu.top;
+      const availableHeight=Math.max(0,contentBottom-gridTop-footerHeight);
       grid.style.setProperty('--board-fill-min',availableHeight+'px');
     }
     const boardFillObserver=new ResizeObserver(refreshBoardFill);

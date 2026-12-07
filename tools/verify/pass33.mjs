@@ -68,7 +68,7 @@ async function geometry(page){return page.evaluate(()=>{
     return {title:el.querySelector('h2').textContent,...bounds,escaped,overflow:el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1,actions,previewFlex};
   });
   for(const card of cards){let row=rows.find(row=>Math.abs(row.top-card.top)<1);if(!row){row={top:card.top,heights:[]};rows.push(row);}row.heights.push(card.height);}
-  return {width:innerWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,overflowPx:document.documentElement.scrollHeight-innerHeight,scrollWidth:document.documentElement.scrollWidth,grid:box(grid),menu:box(menu),footer:$('.board-footer')?box($('.board-footer')):null,bottomClearance:box(menu).top-Math.max(...cards.map(card=>card.bottom)),rows,cards};
+  return {width:innerWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,overflowPx:document.documentElement.scrollHeight-innerHeight,scrollWidth:document.documentElement.scrollWidth,grid:box(grid),menu:box(menu),footer:$('.board-footer')?box($('.board-footer')):null,shellBottom:innerWidth>=1180?innerHeight:box(menu).top,bottomClearance:(innerWidth>=1180?innerHeight:box(menu).top)-Math.max(...cards.map(card=>card.bottom)),rows,cards};
 });}
 /* Require every shown descendant to fit; long data may expand the page instead of being clipped. */
 function contained(state){
@@ -116,7 +116,7 @@ try{
   for(const viewport of VIEWPORTS){
     await page.setViewport(viewport);await seed(page,fixture);await settle(page);const state=await geometry(page);contained(state);
     assert(state.cards.some(card=>card.title==="This Week's Focus"));
-    if(viewport.width>=1920){assert.equal(state.scrollHeight,viewport.height,'Document equals viewport height');assert(state.bottomClearance>0);assert(state.footer.bottom<=state.menu.top+TOLERANCE_PX);assert.equal(state.cards.length,DAYTIME_CARD_COUNT,'Eleven default cards plus existing handover');}
+    if(viewport.width>=1920){assert.equal(state.scrollHeight,viewport.height,'Document equals viewport height');assert(state.bottomClearance>0);assert(state.footer.bottom<=state.shellBottom+TOLERANCE_PX);assert.equal(state.cards.length,DAYTIME_CARD_COUNT,'Eleven default cards plus existing handover');}
     else if(viewport.width===390)assert(state.overflowPx>0,'Phone keeps natural scrolling');
     report.measurements.push(state);await page.screenshot({path:`${OUT}/board-${viewport.width}x${viewport.height}.png`});
     if(viewport.width===1920){

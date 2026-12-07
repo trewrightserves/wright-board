@@ -74,7 +74,7 @@ async function measure(page){
     });
     const rows=[];
     for(const card of cards){let row=rows.find(row=>Math.abs(row.top-card.top)<1);if(!row){row={top:card.top,cards:[]};rows.push(row);}row.cards.push(card);}
-    return {grid:box(grid),menu:box(menu),gap:parseFloat(getComputedStyle(grid).rowGap),bottomGap:box(menu).top-Math.max(...cards.map(card=>card.bottom)),horizontalOverflow:document.documentElement.scrollWidth>innerWidth,rows,cards};
+    return {grid:box(grid),menu:box(menu),footerHeight:document.querySelector('.board-footer')?.getBoundingClientRect().height||0,gap:parseFloat(getComputedStyle(grid).rowGap),bottomGap:box(menu).top-Math.max(...cards.map(card=>card.bottom)),horizontalOverflow:document.documentElement.scrollWidth>innerWidth,rows,cards};
   });
 }
 
@@ -87,7 +87,7 @@ function checkGeometry(state,viewport,expectFit=true){
   }
   for(const row of state.rows)assert(Math.max(...row.cards.map(card=>card.height))-Math.min(...row.cards.map(card=>card.height))<=TOLERANCE_PX,'Equal card heights per row');
   for(let index=1;index<state.rows.length;index++)assert(Math.abs(state.rows[index].top-Math.max(...state.rows[index-1].cards.map(card=>card.bottom))-state.gap)<=TOLERANCE_PX,'Only the grid gap separates rows');
-  if(viewport.width>=1920&&expectFit){assert(state.bottomGap>=-TOLERANCE_PX,'Default fixture fits above menu');assert(state.bottomGap<=state.gap+TOLERANCE_PX,'Last row reaches menu within grid gap');}
+  if(viewport.width>=1920&&expectFit){assert(state.bottomGap>=-TOLERANCE_PX,'Default fixture fits above menu');assert(state.bottomGap<=state.gap+state.footerHeight+TOLERANCE_PX,'Last row reaches the reserved Board footer within grid gap');}
 }
 
 /* Compare baseline and current at every requested size, then test content-driven growth. */
@@ -99,8 +99,11 @@ try{
     for(const device of [prior,current]){await device.page.setViewport(viewport);await seed(device.page,fixture);await settle(device.page);}
     const before=await measure(prior.page),after=await measure(current.page);
     checkGeometry(after,viewport);
-    assert.deepEqual(after.cards.map(card=>card.title),before.cards.map(card=>card.title),'Card order and visibility unchanged');
-    if(viewport.width===390)assert.deepEqual(after.cards.map(card=>card.height),before.cards.map(card=>card.height),'Phone retains natural card heights');
+    /* Pass 33 splits Focus from Sync and joins existing auxiliary cards to the landscape grid.
+       Retain the historic ordering and phone-size proof for every unchanged card. */
+    const oldTitles=new Set(before.cards.map(card=>card.title));
+    assert.deepEqual(after.cards.filter(card=>oldTitles.has(card.title)).map(card=>card.title),before.cards.map(card=>card.title),'Existing card order and visibility unchanged');
+    if(viewport.width===390)assert.deepEqual(after.cards.filter(card=>oldTitles.has(card.title)&&card.title!=='Family Sync').map(card=>card.height),before.cards.filter(card=>card.title!=='Family Sync').map(card=>card.height),'Unchanged phone cards retain natural heights');
     await current.page.screenshot({path:`${OUT}/board-${viewport.width}x${viewport.height}.png`});
     await prior.page.screenshot({path:`${OUT}/before-board-${viewport.width}x${viewport.height}.png`});
     report.measurements.push({...viewport,before,after});
